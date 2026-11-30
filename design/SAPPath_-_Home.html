@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-tint":"#005db5","surface-container":"#e6eeff","primary-fixed":"#d6e3ff","secondary-fixed-dim":"#b8c6ee","tertiary-fixed-dim":"#ffb778","secondary-fixed":"#d9e2ff","surface":"#f8f9ff","inverse-primary":"#a8c8ff","primary":"#0056a7","on-secondary-fixed-variant":"#384667","surface-container-highest":"#d5e3fc","surface-container-low":"#eff4ff","primary-container":"#0a6ed1","on-primary":"#ffffff","on-secondary-fixed":"#0a1a39","primary-fixed-dim":"#a8c8ff","on-tertiary-container":"#fff0e7","inverse-surface":"#233144","on-background":"#0d1c2e","outline-variant":"#c1c6d5","on-error":"#ffffff","tertiary-fixed":"#ffdcc1","on-primary-fixed":"#001b3d","tertiary":"#824800","error":"#ba1a1a","surface-variant":"#d5e3fc","on-surface-variant":"#414753","tertiary-container":"#a65c00","on-secondary-container":"#4f5d7f","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","surface-container-high":"#dce9ff","secondary-container":"#c8d7ff","on-tertiary":"#ffffff","outline":"#717784","secondary":"#505e80","on-primary-container":"#eff3ff","on-error-container":"#93000a","on-surface":"#0d1c2e","surface-bright":"#f8f9ff","on-tertiary-fixed-variant":"#6c3a00","inverse-on-surface":"#eaf1ff","error-container":"#ffdad6","on-tertiary-fixed":"#2e1500","background":"#f8f9ff","surface-dim":"#ccdbf3","on-primary-fixed-variant":"#00468a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","gutter-mobile":"1rem","gutter":"1.5rem","margin-mobile":"1rem","space-xl":"2.5rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"2rem"},"fontFamily":{"headline-md":["Inter"],"label-md":["Inter"],"headline-xl-mobile":["Inter"],"body-md":["Inter"],"headline-xl":["Inter"],"display-hero-mobile":["Inter"],"headline-sm":["Inter"],"body-sm":["Inter"],"code-inline":["JetBrains Mono"],"display-hero":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"]},"fontSize":{"headline-md":["22px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-hero-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["14px",{"lineHeight":"22px","fontWeight":"400"}],"code-inline":["14px",{"lineHeight":"20px","fontWeight":"500"}],"display-hero":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"800"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-surface-container-high"><div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><a class="flex items-center gap-3 transition-opacity hover:opacity-90" data-path="home" href="#"><img alt="SAPPath Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDnQpkPGqwOz0slZrGQ6dwRo2wHKQMlueDmW_JvZaiJvZ_UJhMr81O3lSyecPUqjl0Sxc8JOtJuv6ck5wVUn8k7hi6YbEhne2lTKHqofkP9Z2sZHhUcfJs3DkbPtgs0v8hArUqtZOA_Gc4xaYdtsMgQERh6-4FICY3XC525gJnX3oH9paVILq1sHV1on3bMgCJ7sTbZHqgmJMqogNhjYxQGS6gaBWTnqy6QWuIeg4vf"/><span class="font-headline-sm text-headline-sm text-primary tracking-tight">SAPPath</span></a></div><nav class="hidden xl:flex items-center gap-1 shrink-0" data-active-classes="bg-secondary-container text-on-surface font-semibold rounded-lg"><a aria-current="page" class="px-3 py-1.5 transition-colors bg-secondary-container text-on-surface font-semibold rounded-lg" data-path="home" href="#">Home</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="sap-learning" href="#">SAP Learning</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="sap-ewm" href="#">SAP EWM</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="all-modules" href="#">All Modules</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="practice" href="#">Practice</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="progress" href="#">Progress</a></nav><div class="flex items-center gap-3 shrink-0"><div class="relative hidden lg:flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none text-[18px]">search</span><input class="w-64 h-9 pl-9 pr-12 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search transactions, t-codes, modules..." type="text"/><span class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">⌘K</span></div><div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary-fixed-dim"><span class="material-symbols-outlined text-[16px] text-tertiary-container">local_fire_department</span><span class="font-label-sm text-label-sm font-semibold tracking-wide">4 Day Streak</span></div><div class="flex items-center gap-1 pl-1 cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high group-hover:ring-primary transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvlSYOA9fH__FLxEdtKTWX7pTOQ6UIXDjRkjXkfFLLmjhuzeoNqn-zNI0m8GQODX9rmklXYRqv4ZtTjToiPK0KrQsXvevIwuAYbvdwR73hDpQeHDsfdaGcIcNFAxPnXNP9mpeNYx9nZSPR9h5p6r7hlxsUddTtnCfcFnJqMqV7ySDjR5hIm3_cUHSUyHcikU0ulGd4QF0AXTiIgFMmwYpocVFUqQaq75Uyg84JtYY"/><span class="material-symbols-outlined text-outline group-hover:text-on-surface text-[18px] transition-colors">expand_more</span></div><a class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-tertiary-container text-on-tertiary font-label-md text-label-md font-semibold hover:bg-tertiary transition-all shadow-sm" data-path="login" href="#">Start Free</a></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- ================= 1. HERO SECTION ================= -->
+<section class="relative w-full bg-gradient-to-b from-surface via-surface-container-low/40 to-surface pt-8 pb-16 lg:pb-24 overflow-hidden">
+<!-- Ambient subtle background glow rings -->
+<div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 right-0 w-[30rem] h-[30rem] rounded-full bg-tertiary-container/5 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column: Copy & Actions (7 cols) -->
+<div class="lg:col-span-7 flex flex-col items-start space-y-6">
+<!-- Category kicker tag -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/50 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-primary">Enterprise Career Accelerator • S/4HANA 2025</span>
+</div>
+<!-- Hero Headline -->
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight leading-tight">
+            Master <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">SAP &amp; SAP EWM</span> in 90 Days
+          </h1>
+<!-- Hero Subtext -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            The definitive enterprise-grade curriculum designed for beginners. Go from SAP zero to job-ready Logistics &amp; Extended Warehouse Management specialist with hands-on system practice and real-world scenarios.
+          </p>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary font-label-md text-label-md font-bold transition-all shadow-lg hover:shadow-tertiary-container/30 hover:-translate-y-0.5 active:translate-y-0" data-path="sap-learning" href="#">
+<span>Start Learning</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all shadow-sm hover:-translate-y-0.5" href="#roadmap">
+<span class="material-symbols-outlined text-[18px] text-primary">map</span>
+<span>View Roadmap</span>
+</a>
+</div>
+<!-- Trust Proof -->
+<div class="flex flex-wrap items-center gap-3 pt-2 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold">4.9/5</span>
+<span class="text-outline">|</span>
+<span>1,800+ learners</span>
+<span class="text-outline">•</span>
+<span class="inline-flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[16px]">terminal</span> Real SAP S/4HANA GUI &amp; Fiori Guides
+            </span>
+</div>
+</div>
+<!-- Right Column: Visual Stage with Graphic & Floating Glass UI (5 cols) -->
+<div class="lg:col-span-5 relative flex justify-center items-center">
+<!-- Outer image container with soft shadow -->
+<div class="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-inverse-surface aspect-[4/3] group">
+<img alt="High-tech 3D isometric warehouse simulation with real-time glowing SAP ERP logistics analytics" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXZ5QJQdYL3wXhb2PdTaoOgmZaCVvaZYS5VWu_aUyxECd_r6CmIGH7OUBYVThQSvBIYgqnKwOkOUowuiqrdUxqA4-XMTvRDfukuzuJCRpahZ48HtviI9nlqKSNi7EFeTQNm8PemCc1sKGSmWOKxY6-Yo5QqmKLzKQ5PdvAVwjjAYvEDgkVinGUUBRkLT8Z1uzXfsUec_fRDLuiDDWCrWlyGi44WcUfd9ZeQQ9Kv8s"/>
+<!-- Radial depth scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 via-transparent to-transparent pointer-events-none"></div>
+<!-- Floating Glass Card 1: Top Left -->
+<div class="absolute top-4 left-4 p-3 rounded-xl bg-surface/90 backdrop-blur-md shadow-lg flex items-center gap-3 max-w-[210px]">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface font-bold truncate">/SCWM/MON</p>
+<p class="font-code-inline text-[11px] text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span> Warehouse Active
+                </p>
+</div>
+</div>
+<!-- Floating Glass Card 2: Center Bottom Right -->
+<div class="absolute bottom-4 right-4 p-3.5 rounded-xl bg-surface/90 backdrop-blur-md shadow-xl flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div>
+<div class="flex items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Outbound Delivery</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">98.4%</span>
+</div>
+<div class="w-32 h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-1.5">
+<div class="h-full bg-primary-container rounded-full" style="width: 98.4%"></div>
+</div>
+</div>
+</div>
+<!-- Floating Mini Pill: Live Score -->
+<div class="absolute top-1/2 -left-3 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-md">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Simulation: 94% Accuracy</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 2. STATS STRIP ================= -->
+<section class="w-full bg-surface-container-lowest py-8 shadow-sm">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<!-- Stat Item 1 -->
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">view_quilt</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">12</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">SAP ERP Modules Covered</p>
+</div>
+</div>
+<!-- Stat Item 2 -->
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary-container shrink-0">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-xl text-headline-xl text-tertiary-container font-extrabold tracking-tight">90 Days</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Fast-Track Curriculum</p>
+</div>
+</div>
+<!-- Stat Item 3 -->
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[24px]">developer_guide</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-xl text-headline-xl text-on-secondary-fixed font-extrabold tracking-tight">50+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Interactive Lessons &amp; Labs</p>
+</div>
+</div>
+<!-- Stat Item 4 -->
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">quiz</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight">200+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Exam &amp; Interview Questions</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 3. YOUR 3-MONTH JOURNEY SECTION ================= -->
+<section class="w-full py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Section Header -->
+<div class="max-w-3xl mb-14">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-surface-container-high text-primary font-label-sm text-label-sm tracking-wider uppercase font-semibold">
+          Curriculum Architecture
+        </div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-3 tracking-tight">
+          Your 3-Month Journey to SAP Certification
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          Structured phased progression transitioning from foundational ERP architecture to core supply chain logistics, culminating in advanced Extended Warehouse Management (EWM) specialization.
+        </p>
+</div>
+<!-- 3 Large Journey Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Card 1: Month 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-md flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+<div>
+<!-- Header Row with Progress Ring -->
+<div class="flex items-center justify-between pb-6">
+<span class="px-3 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-primary font-semibold">
+                Weeks 1 – 4 • 16 Lessons
+              </span>
+<!-- Circular Progress Ring SVG -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="33, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[11px] font-bold text-on-surface">33%</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Month 1: SAP Foundations &amp; Navigation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              Master enterprise system architecture, organizational levels, and confident GUI/Fiori operations without fear.
+            </p>
+<!-- Key Topics List -->
+<div class="mt-6 space-y-2.5">
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">SAP GUI 8.0 &amp; Fiori Launchpad Mastery</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Enterprise Structure: Client, CoCode, Plant, SLoc</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Master Data: Material (MM01) &amp; Business Partner (BP)</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Standard T-Code execution &amp; user parameters</span>
+</div>
+</div>
+</div>
+<!-- Bottom Milestone Badge -->
+<div class="mt-8 pt-5 bg-surface-container-low -mx-7 -mb-7 px-7 py-4 rounded-b-2xl flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+              Certified SAP Associate Navigator
+            </span>
+<span class="material-symbols-outlined text-outline text-[18px]">lock_open</span>
+</div>
+</div>
+<!-- Card 2: Month 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-md flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+<div>
+<!-- Header Row with Progress Ring -->
+<div class="flex items-center justify-between pb-6">
+<span class="px-3 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-primary font-semibold">
+                Weeks 5 – 8 • 18 Lessons
+              </span>
+<!-- Circular Progress Ring SVG -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="66, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[11px] font-bold text-on-surface">66%</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Month 2: Core Logistics Modules (MM, SD, PP)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              Connect supply chain links from purchasing and material movement to sales fulfillment and manufacture.
+            </p>
+<!-- Key Topics List -->
+<div class="mt-6 space-y-2.5">
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Procure-to-Pay (P2P): PR, PO (ME21N), MIGO &amp; MIRO</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Order-to-Cash (O2C): Inquiry, Sales Order (VA01), Billing</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Inventory movements, physical inventory, batch management</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Production planning overview: BOMs, routings &amp; MRP</span>
+</div>
+</div>
+</div>
+<!-- Bottom Milestone Badge -->
+<div class="mt-8 pt-5 bg-surface-container-low -mx-7 -mb-7 px-7 py-4 rounded-b-2xl flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+              Supply Chain &amp; Logistics Specialist
+            </span>
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+</div>
+</div>
+<!-- Card 3: Month 3 (Highlighted Specialization) -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-xl flex flex-col justify-between ring-2 ring-primary relative hover:-translate-y-1 transition-all duration-300">
+<!-- Highlight Pill -->
+<div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold tracking-wide shadow-md">
+            FLAGSHIP SPECIALIZATION
+          </div>
+<div>
+<!-- Header Row with Progress Ring -->
+<div class="flex items-center justify-between pb-6">
+<span class="px-3 py-1 rounded-full bg-secondary-container font-label-sm text-label-sm text-on-surface font-semibold">
+                Weeks 9 – 12 • 20 Lessons
+              </span>
+<!-- Circular Progress Ring SVG -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-[11px] font-bold text-tertiary-container">100%</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Month 3: SAP EWM Level 1 Deep Dive</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              In-depth technical and operational specialization for enterprise warehousing, RF scanners, and monitor diagnostics.
+            </p>
+<!-- Key Topics List -->
+<div class="mt-6 space-y-2.5">
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Warehouse Structure: Storage Types, Sections &amp; Bins</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Inbound: Inbound Delivery, Putaway Strategies &amp; Tasks</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Outbound: Waves, Picking Strategies &amp; Goods Issue</span>
+</div>
+<div class="flex items-start gap-2.5 text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="text-on-surface font-medium">Warehouse Monitor (/SCWM/MON) &amp; Mobile RF Gun</span>
+</div>
+</div>
+</div>
+<!-- Bottom Milestone Badge -->
+<div class="mt-8 pt-5 bg-surface-container-high -mx-7 -mb-7 px-7 py-4 rounded-b-2xl flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">verified</span>
+              SAP EWM Level 1 Job-Ready Certified
+            </span>
+<span class="material-symbols-outlined text-primary text-[18px]">military_tech</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 4. FEATURED MODULES GRID ================= -->
+<section class="w-full py-20 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Section Heading -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Modular Curriculum</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-1 tracking-tight">Comprehensive ERP Coverage</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Explore the interconnected core modules of modern SAP S/4HANA enterprise environments.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-semibold shrink-0" data-path="all-modules" href="#">
+<span>View All 12 Modules</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- 3x2 Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Module 1: FI -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-code-inline text-[12px] font-bold text-primary">SAP FI</span>
+<span class="font-body-sm text-[13px] text-outline">12 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Financial Accounting</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>General Ledger &amp; Chart of Accounts</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Accounts Payable (AP) &amp; Receivable (AR)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Balance Sheet &amp; Fiscal Period Closings</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 Core Lessons</span>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
+              Explore Module <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Module 2: CO -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-code-inline text-[12px] font-bold text-primary">SAP CO</span>
+<span class="font-body-sm text-[13px] text-outline">10 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">donut_small</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Controlling &amp; Cost Mgmt</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Cost Center Accounting &amp; Internal Orders</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Profitability Analysis (CO-PA) Essentials</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Product Cost Controlling &amp; Variances</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">7 Core Lessons</span>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
+              Explore Module <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Module 3: MM -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-code-inline text-[12px] font-bold text-primary">SAP MM</span>
+<span class="font-body-sm text-[13px] text-outline">18 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Materials Management</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Purchase Requisition to Purchase Order</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Goods Receipt (MIGO) &amp; Invoice Verification</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Inventory Valuation &amp; Stock Types</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">14 Core Lessons</span>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
+              Explore Module <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Module 4: SD -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-code-inline text-[12px] font-bold text-primary">SAP SD</span>
+<span class="font-body-sm text-[13px] text-outline">16 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Sales &amp; Distribution</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Sales Orders, Quotations &amp; Contracts (VA01)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Pricing Conditions &amp; Revenue Account Determination</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Outbound Delivery, Packing &amp; Billing (VF01)</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">11 Core Lessons</span>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
+              Explore Module <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Module 5: PP -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-container font-code-inline text-[12px] font-bold text-primary">SAP PP</span>
+<span class="font-body-sm text-[13px] text-outline">14 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Production Planning</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Bill of Materials (BOM) &amp; Work Centers</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Material Requirements Planning (MRP MD01N)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Production Order Execution &amp; Confirmation</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">9 Core Lessons</span>
+<span class="font-label-sm text-label-sm text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
+              Explore Module <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</span>
+</div>
+</div>
+<!-- Module 6: EWM (Core Focus Hero) -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between group ring-1 ring-primary/20 relative overflow-hidden">
+<div class="absolute -top-1 right-3">
+<span class="px-2.5 py-0.5 rounded-b bg-tertiary-container text-on-tertiary font-label-sm text-[11px] font-bold uppercase tracking-wider">
+              Core Focus
+            </span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-secondary-container font-code-inline text-[12px] font-bold text-on-secondary-fixed">SAP EWM</span>
+<span class="font-body-sm text-[13px] text-tertiary font-bold">28 Hours</span>
+</div>
+<div class="flex items-center gap-3 my-4">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Extended Warehouse Mgmt</h3>
+</div>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">Storage Type Searches, Bin Layout &amp; HU</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">Putaway, Picking Strategies &amp; Wave Orders</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">RF Mobile Framework &amp; /SCWM/MON Deep Dive</span>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold">20 Flagship Lessons</span>
+<a class="font-label-md text-label-md text-primary font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform" data-path="sap-ewm" href="#">
+              Start EWM Track <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 5. "WHY THIS COURSE" SECTION (3 CORE BENEFITS) ================= -->
+<section class="w-full py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+          Pedagogical Excellence
+        </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-3 tracking-tight">Why Choose SAPPath?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          Traditional corporate training is dry, theoretical, and disconnected from the daily workflow of modern supply chain analysts.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Benefit 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[32px]">desktop_windows</span>
+</div>
+<div class="inline-block px-2.5 py-0.5 rounded bg-surface-container font-code-inline text-[11px] text-primary font-semibold mb-3">
+              ZERO CONFIGURATION REQUIRED
+            </div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Hands-on Sandbox Simulation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">
+              Practice inside guided SAP Fiori &amp; GUI simulated environments with real transaction codes. Execute tasks, navigate screens, and fix mistakes with zero risk of database corruption.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center gap-2 text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">fact_check</span>
+<span>Over 40+ Interactive system click-throughs</span>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-tertiary-container mb-6">
+<span class="material-symbols-outlined text-[32px]">inventory_2</span>
+</div>
+<div class="inline-block px-2.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-code-inline text-[11px] font-semibold mb-3">
+              REAL ENTERPRISE SCENARIOS
+            </div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Scenario-Based Logistics Cases</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">
+              Work on actual warehouse problems—simulate urgent replenishment, investigate physical stock discrepancies, manage cross-docking bottlenecks, and execute flawless goods issue.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center gap-2 text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">verified</span>
+<span>6 Real-life capstone operational audits</span>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant mb-6">
+<span class="material-symbols-outlined text-[32px]">workspace_premium</span>
+</div>
+<div class="inline-block px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-inline text-[11px] font-semibold mb-3">
+              CAREER READINESS
+            </div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Job &amp; Interview Preparedness</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">
+              Gain 200+ curated interview flashcards, resume bullet builders tailored for SAP logistics functional analysts, and step-by-step guidance for official Level 1 certification.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex items-center gap-2 text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">school</span>
+<span>Interview bank curated by senior SAP leads</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 6. DETAILED 12-WEEK ROADMAP ================= -->
+<section class="w-full py-20 bg-surface-container-low" id="roadmap">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Section Heading -->
+<div class="max-w-3xl mb-12">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Weekly Syllabus</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-1 tracking-tight">Detailed 12-Week Roadmap</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          Every week maps to concrete competencies, practical exercises, and measurable deliverables.
+        </p>
+</div>
+<!-- Phased 12-Week Grid / Timeline -->
+<div class="space-y-8">
+<!-- Phase 1: Weeks 1 - 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-surface-container-high gap-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-primary">Phase 01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">SAP Foundations &amp; Navigation</h3>
+</div>
+<span class="self-start sm:self-auto px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Weeks 1 – 4</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 01</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Intro &amp; GUI Basics</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">System architecture, logging in, basic commands, favorites, command bar.</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Milestone Quiz 1
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 02</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Master Data Deep Dive</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Material Master views (MM01), Business Partner roles (BP), customer/vendor keys.</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Sandbox Exercise
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 03</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Org Structures &amp; Roles</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Mapping enterprise hierarchy: Company Code, Plants, SLocs, Purchasing Orgs.</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Architecture Lab
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 04</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Navigation Assessment</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Timed speed run through 20 core T-Codes, report variants, and batch export tools.</p>
+<div class="mt-3 text-[12px] font-bold text-primary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">military_tech</span> Phase 1 Certificate
+              </div>
+</div>
+</div>
+</div>
+<!-- Phase 2: Weeks 5 - 8 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-surface-container-high gap-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-primary">Phase 02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Core Logistics Integration (MM, SD, PP)</h3>
+</div>
+<span class="self-start sm:self-auto px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">Weeks 5 – 8</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 05</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">MM Procure-to-Pay</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Create PRs, convert to PO, Goods Receipt (MIGO 101), Invoice Verification (MIRO).</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">task_alt</span> Lab: End-to-End P2P
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 06</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">SD Order-to-Cash</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Sales inquiry, order creation (VA01), shipping schedule, dispatch &amp; billing run.</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">task_alt</span> Lab: Sales Flow
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 07</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">PP Runs &amp; Inventory</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">MRP generation, planned order conversion, goods movement for manufacturing.</p>
+<div class="mt-3 text-[12px] font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">task_alt</span> Production Case
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 08</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Logistics Case Study</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Integrated cross-modular scenario simulating urgent supplier shipment and backorder.</p>
+<div class="mt-3 text-[12px] font-bold text-primary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">military_tech</span> Phase 2 Practical Exam
+              </div>
+</div>
+</div>
+</div>
+<!-- Phase 3: Weeks 9 - 12 (Specialization) -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-md ring-1 ring-primary/30">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-surface-container-high gap-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-tertiary">Phase 03 • Advanced Specialization</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">SAP EWM Level 1 Master Track</h3>
+</div>
+<span class="self-start sm:self-auto px-3 py-1 rounded-full bg-secondary-container text-on-surface font-label-sm text-label-sm font-semibold">Weeks 9 – 12</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 09</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Warehouse Structures</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Warehouse Number, Storage Types, Storage Sections, Bin coordinates, Handling Units.</p>
+<div class="mt-3 text-[12px] font-medium text-tertiary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span> EWM Lab 1
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 10</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Inbound &amp; Putaway</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Inbound Delivery Notification, Putaway Strategies, Warehouse Tasks &amp; Orders.</p>
+<div class="mt-3 text-[12px] font-medium text-tertiary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span> EWM Lab 2
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-outline">WEEK 11</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-semibold mt-1">Outbound, Waves &amp; RF</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Wave templates, Picking strategies, packing station handling, Mobile RF scanner UI.</p>
+<div class="mt-3 text-[12px] font-medium text-tertiary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span> EWM Lab 3
+              </div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-high hover:bg-secondary-container transition-colors">
+<span class="font-code-inline text-[11px] font-bold text-primary">WEEK 12</span>
+<h4 class="font-headline-sm text-[16px] text-on-surface font-bold mt-1">Capstone &amp; Level 1 Exam</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-snug">Full enterprise warehouse simulation in /SCWM/MON followed by the final certification test.</p>
+<div class="mt-3 text-[12px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">military_tech</span> Certified EWM Specialist
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 7. TESTIMONIALS & FAQ SECTION ================= -->
+<section class="w-full py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<!-- Testimonials Header -->
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Alumni Outcomes</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tight">Proven by Enterprise Learners</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">See how early-career professionals and career switchers landed functional SAP roles.</p>
+</div>
+<!-- Testimonial Cards (3 items) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "The hands-on simulations made all the difference. In my DHL interview, they asked specifically about warehouse task confirmations in /SCWM/MON and I answered with complete confidence."
+            </p>
+</div>
+<div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-surface-container-high">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Professional headshot of a female supply chain analyst smiling in a corporate tech office setting, clean natural daylight, soft blue background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdV1ZuTBvZ-klurbG_mjWsD61JfONinmdlxYRKloD0JD8uhNDMi71byuNCpyp5JCpNa5sfv6gzWGe9jm2FAiVCUKnwEk6HKXZb9OGcuXeF3E_xT1gxpavnbML51mhruZhRsakTfxlzokhVF1CgtUuFy6EdbgRNUt1d9NQKyJTVfrQDssW9Dw069hHX73vgCnsnYw5vUh7oeL2IjI86WdjL1S8yCd3BjnW_pj4xzZo"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Elena Rostova</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Supply Chain Analyst @ DHL Supply Chain</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "Transitioning from operations to SAP consulting seemed impossible until I found SAPPath. The 90-day roadmap broke down S/4HANA into manageable, practical daily modules."
+            </p>
+</div>
+<div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-surface-container-high">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Professional portrait of a male junior SAP consultant in smart casual blazer, warm studio lighting with subtle high-tech navy backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGukc2JigeSVaGt_00ygDXe0butH569YlaZV82j4XSEA9B3EzzLIH02vI8ZxtaT5FqJ0R6hpM4TzQB3J_qRDGJHq4cLOL90wNurKERt3XIoDVC8uq6VOn_VFnGAuesVRrHks46C0ARnfxx__jZPYVlM9jBHLf9bIhjtNX2f0I-PgNREXaAbPxfJ__SkqH0n2O770mkT3u0RJ2mVQeaZ2549GLerEzz7GxzERMZ0ss"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Marcus Vance</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Junior SAP Consultant @ Deloitte</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "Other courses just show blurry powerpoint slides. SAPPath has real interactive simulations for MIGO, MIRO, and EWM storage types. Worth every single minute."
+            </p>
+</div>
+<div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-surface-container-high">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="High-resolution portrait photo of a professional woman logistics coordinator in modern warehouse command center office, confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlwdf29MSyzpTZeuaMupVz8AumUYQuoPEIJcZC_IE8_h3RZwap6wu3G8oiA1AxHDvdcJnKGZz9ZQUQDP_JDnLNGCxzAr6HQXfZ8hgIoedrkkDjgF9qLrUgdZ9FiGI6dWYHm7MhlBc5r-7yHflcPzj0cIq3kjoNP3KhMTrvY_N_400G3ejvF53FTRpmAv6Z1k2WmlaYXIVb9SmsrN8-Z183PkO1AAi4wNq8qfU8yWg"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Priya Nair</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Logistics Coordinator @ Maersk Logistics</p>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ Section -->
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-10">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Got Questions?</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 tracking-tight">Frequently Asked Questions</h2>
+</div>
+<div class="space-y-4">
+<!-- FAQ 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-colors">
+<button class="w-full p-5 text-left font-headline-sm text-[16px] text-on-surface font-semibold flex items-center justify-between focus:outline-none" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow-icon').classList.toggle('rotate-180')">
+<span>Do I need prior coding or technical ERP experience to begin?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-200 text-outline text-[20px]">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-high hidden">
+              No technical or coding background is required. This curriculum starts at the very beginning—introducing basic business concepts, enterprise structures, and guiding you click-by-click through both SAP GUI and SAP Fiori interfaces.
+            </div>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-colors">
+<button class="w-full p-5 text-left font-headline-sm text-[16px] text-on-surface font-semibold flex items-center justify-between focus:outline-none" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow-icon').classList.toggle('rotate-180')">
+<span>How does this course prepare me specifically for SAP EWM Level 1?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-200 text-outline text-[20px]">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-high hidden">
+              Month 3 is dedicated exclusively to SAP EWM Level 1 competencies. You will master warehouse hierarchy, inbound/outbound process strategies, storage bin structure, wave management, and the central Warehouse Monitor (/SCWM/MON), with practice exams mirroring real enterprise certification.
+            </div>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-colors">
+<button class="w-full p-5 text-left font-headline-sm text-[16px] text-on-surface font-semibold flex items-center justify-between focus:outline-none" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow-icon').classList.toggle('rotate-180')">
+<span>Will I get access to real SAP transaction simulations?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-200 text-outline text-[20px]">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-high hidden">
+              Yes! All lessons include browser-based interactive guided simulations. You don’t need to install 20GB SAP GUI files or pay for expensive remote server access to start practicing.
+            </div>
+</div>
+<!-- FAQ 4 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-colors">
+<button class="w-full p-5 text-left font-headline-sm text-[16px] text-on-surface font-semibold flex items-center justify-between focus:outline-none" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow-icon').classList.toggle('rotate-180')">
+<span>Can I balance the 90-day roadmap while working full-time?</span>
+<span class="material-symbols-outlined arrow-icon transition-transform duration-200 text-outline text-[20px]">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-high hidden">
+              Absolutely. The lessons are structured into bite-sized 15-to-30 minute micro-learning modules. Dedicating 45–60 minutes a day, 5 days a week, is all you need to complete the entire 90-day roadmap on schedule.
+            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 8. FINAL HIGH-CONVERSION CTA BANNER ================= -->
+<section class="w-full py-16 bg-surface">
+<div class="max-w-7xl mx-auto px-6">
+<div class="relative w-full rounded-3xl bg-inverse-surface text-inverse-on-surface overflow-hidden p-8 sm:p-12 lg:p-16 shadow-2xl">
+<!-- Glowing gradient meshes inside banner -->
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/25 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-tertiary-container/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-variant/20 text-inverse-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-tertiary-fixed text-[16px]">local_fire_department</span>
+<span>NEXT COHORT ENROLLMENT OPEN</span>
+</div>
+<h2 class="font-display-hero-mobile lg:font-display-hero text-display-hero-mobile lg:text-display-hero text-on-primary font-extrabold tracking-tight leading-tight">
+            Ready to Launch Your SAP Career in 90 Days?
+          </h2>
+<p class="font-body-lg text-body-lg text-surface-variant max-w-2xl mx-auto leading-relaxed">
+            Join over 1,800+ aspiring logistics managers, supply chain specialists, and ERP consultants mastering S/4HANA and EWM today.
+          </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-tertiary-container hover:bg-tertiary text-on-tertiary font-label-md text-label-md font-bold transition-all shadow-xl hover:shadow-tertiary-container/40 hover:-translate-y-0.5" data-path="login" href="#">
+<span>Get Instant Access - Start Free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-surface-variant/10 hover:bg-surface-variant/20 text-on-primary font-label-md text-label-md font-semibold transition-all" data-path="sap-ewm" href="#">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Preview Curriculum</span>
+</a>
+</div>
+<!-- Trust Badges & Guarantee -->
+<div class="flex flex-wrap items-center justify-center gap-6 pt-6 text-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">check_circle</span>
+<span>No credit card required for intro modules</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">verified_user</span>
+<span>14-day full satisfaction guarantee</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]">devices</span>
+<span>Lifetime access to simulation updates</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-inverse-surface text-inverse-on-surface pt-16 pb-12"><div class="max-w-7xl mx-auto px-6"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-on-secondary-fixed-variant/40"><div class="lg:col-span-2 space-y-4"><div class="flex items-center gap-3"><img alt="SAPPath Logo" class="h-8 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ALJJyrDnQpkPGqwOz0slZrGQ6dwRo2wHKQMlueDmW_JvZaiJvZ_UJhMr81O3lSyecPUqjl0Sxc8JOtJuv6ck5wVUn8k7hi6YbEhne2lTKHqofkP9Z2sZHhUcfJs3DkbPtgs0v8hArUqtZOA_Gc4xaYdtsMgQERh6-4FICY3XC525gJnX3oH9paVILq1sHV1on3bMgCJ7sTbZHqgmJMqogNhjYxQGS6gaBWTnqy6QWuIeg4vf"/><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">SAPPath</span></div><p class="font-body-sm text-body-sm text-surface-variant max-w-sm leading-relaxed">Empowering the next generation of SAP &amp; Supply Chain ERP specialists through structured, hands-on microlearning and real-world sandbox practice.</p><div class="flex items-center gap-3 pt-2"><a class="w-9 h-9 rounded-lg bg-on-secondary-fixed-variant/50 hover:bg-primary hover:text-on-primary text-surface-variant flex items-center justify-center transition-all" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a><a class="w-9 h-9 rounded-lg bg-on-secondary-fixed-variant/50 hover:bg-primary hover:text-on-primary text-surface-variant flex items-center justify-center transition-all" href="#"><span class="material-symbols-outlined text-[20px]">subscriptions</span></a><a class="w-9 h-9 rounded-lg bg-on-secondary-fixed-variant/50 hover:bg-primary hover:text-on-primary text-surface-variant flex items-center justify-center transition-all" href="#"><span class="material-symbols-outlined text-[20px]">code</span></a><a class="w-9 h-9 rounded-lg bg-on-secondary-fixed-variant/50 hover:bg-primary hover:text-on-primary text-surface-variant flex items-center justify-center transition-all" href="#"><span class="material-symbols-outlined text-[20px]">forum</span></a></div></div><div class="space-y-3"><h4 class="font-label-md text-label-md text-on-primary uppercase tracking-wider">Learning Paths</h4><ul class="space-y-2.5 font-body-sm text-body-sm text-surface-variant"><li data-path="sap-learning"><a class="hover:text-on-primary transition-colors" data-path="sap-learning" href="#">SAP Foundations</a></li><li><a class="hover:text-on-primary transition-colors" data-path="all-modules" href="#">Logistics MM/SD</a></li><li data-path="sap-ewm"><a class="hover:text-on-primary transition-colors" data-path="sap-ewm" href="#">SAP EWM Level 1</a></li><li><a class="hover:text-on-primary transition-colors" data-path="sap-learning" href="#">S/4HANA Migration</a></li></ul></div><div class="space-y-3"><h4 class="font-label-md text-label-md text-on-primary uppercase tracking-wider">Core Modules</h4><ul class="space-y-2.5 font-body-sm text-body-sm text-surface-variant"><li><a class="hover:text-on-primary transition-colors" data-path="all-modules" href="#">FI/CO Finance</a></li><li><a class="hover:text-on-primary transition-colors" data-path="all-modules" href="#">MM Sourcing</a></li><li><a class="hover:text-on-primary transition-colors" data-path="all-modules" href="#">SD Sales</a></li><li><a class="hover:text-on-primary transition-colors" data-path="all-modules" href="#">PP Manufacturing</a></li><li data-path="sap-ewm"><a class="hover:text-on-primary transition-colors" data-path="sap-ewm" href="#">EWM Logistics</a></li></ul></div><div class="space-y-3"><h4 class="font-label-md text-label-md text-on-primary uppercase tracking-wider">Resources</h4><ul class="space-y-2.5 font-body-sm text-body-sm text-surface-variant"><li><a class="hover:text-on-primary transition-colors" data-path="practice" href="#">Cheat Sheets</a></li><li><a class="hover:text-on-primary transition-colors" data-path="practice" href="#">T-Code Directory</a></li><li><a class="hover:text-on-primary transition-colors" data-path="practice" href="#">Practice Sandboxes</a></li><li><a class="hover:text-on-primary transition-colors" data-path="practice" href="#">Community Discord</a></li></ul></div></div><div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-surface-variant font-body-sm text-body-sm"><p>© 2025 SAPPath Platform. All rights reserved. Not affiliated with SAP SE.</p><div class="flex items-center gap-6 font-label-sm text-label-sm"><a class="hover:text-on-primary transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-primary transition-colors" href="#">Terms of Service</a><a class="hover:text-on-primary transition-colors" href="#">Security</a><a class="hover:text-on-primary transition-colors" href="#">Cookie Preferences</a></div></div></div></footer></body></html>

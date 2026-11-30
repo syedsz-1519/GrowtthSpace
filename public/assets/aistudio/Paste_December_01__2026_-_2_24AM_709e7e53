@@ -1,0 +1,955 @@
+!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Learning Hub for Syed</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#0c1d2d", "outline": "#727786", "surface-tint": "#005ac4", "on-error-container": "#93000a", "on-secondary": "#ffffff", "on-primary-fixed": "#001a42", "on-secondary-fixed": "#051d30", "tertiary-fixed": "#93f1fe", "error": "#ba1a1a", "inverse-on-surface": "#e9f1ff", "surface-container-lowest": "#ffffff", "on-background": "#0c1d2d", "tertiary": "#006771", "surface-container": "#e4efff", "secondary-fixed-dim": "#b3c9e2", "inverse-surface": "#223243", "on-primary-fixed-variant": "#004396", "tertiary-container": "#03828e", "secondary": "#4b6076", "on-primary-container": "#fffeff", "on-secondary-fixed-variant": "#34495e", "surface-bright": "#f8f9ff", "inverse-primary": "#aec6ff", "error-container": "#ffdad6", "secondary-fixed": "#cfe5ff", "on-tertiary-fixed": "#001f23", "on-tertiary-fixed-variant": "#004f57", "surface": "#f8f9ff", "primary-container": "#0070f2", "surface-container-low": "#eef4ff", "primary": "#0058c2", "background": "#f8f9ff", "surface-container-high": "#daeaff", "primary-fixed-dim": "#aec6ff", "on-tertiary": "#ffffff", "secondary-container": "#cce2fc", "on-surface-variant": "#414754", "on-primary": "#ffffff", "on-error": "#ffffff", "primary-fixed": "#d8e2ff", "on-secondary-container": "#50657b", "tertiary-fixed-dim": "#76d5e1", "outline-variant": "#c1c6d7", "surface-variant": "#d3e4fb", "on-tertiary-container": "#fcffff", "surface-container-highest": "#d3e4fb", "surface-dim": "#cbdcf2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "margin": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter": "1.25rem" }, "fontFamily": { "title-md": ["Inter"], "label-lg": ["Inter"], "label-md": ["Inter"], "headline-md": ["Inter"], "display-lg": ["Inter"], "body-lg": ["Inter"], "display-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"] }, "fontSize": { "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }] } } } };</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(29,45,62,0.06)]"><div class="h-16 w-full max-w-[1280px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg flex-shrink-0"><div class="flex items-center gap-space-sm"><img alt="Original modern enterprise SVG brand logo for Learning Hub for Syed, featuring a vibrant gradient emblem and custom typography" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAvAnmraOZClsIjeEBKyJrHw03di_XcOQzAbRVGwFo4mNwkpsGt59WEh78yOjhraI5VqSqSRBg4H1-3Q_6K4FZBnRfROsYq0BX80BXQIQ06ZVIUr7Ct3awL1qsfAPQdgrhXNYadEFogLaBkbyd61dFzmCE7PQDBcBaQqt8VXkK_5w-25RsotuEgmUPKNgkq3FfdX-Ge5YAL1HiOmnctJgaX8i-dJ75S_1VXi4XdkhM"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight whitespace-nowrap">Learning Hub</span></div><nav class="hidden xl:flex items-center gap-space-md h-16" data-active-classes="text-primary font-label-lg border-b-2 border-primary"><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="sap-ewm" href="#">SAP EWM</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="languages" href="#">Languages</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="ai-and-web-dev" href="#">AI &amp; Web Dev</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="schedule" href="#">Schedule</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="notes" href="#">Notes</a><a aria-current="page" class="inline-flex items-center h-full px-space-xs transition-colors text-primary font-label-lg border-b-2 border-primary" data-path="resources" href="#">Resources</a><a class="inline-flex items-center h-full px-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="progress" href="#">Progress</a></nav></div><div class="flex items-center gap-space-sm flex-shrink-0"><button aria-label="Search" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><button aria-label="Notifications" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Syed M.</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">EWM Learner</span></div></div></div></div></header><main class="w-full pt-16 flex-1 bg-background"><div class="flex flex-col w-full pb-16">
+<!-- Top Context & Header Banner -->
+<div class="w-full bg-surface-container-low py-space-xl">
+<div class="w-full max-w-[1280px] mx-auto px-margin">
+<!-- Breadcrumb & Badge -->
+<div class="flex items-center gap-space-sm mb-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+          SAP &amp; EWM Level 1 Verified Track
+        </span>
+<span class="font-label-md text-label-md text-on-surface-variant">•</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Syed's 90-Day Trajectory</span>
+<span class="font-label-md text-label-md text-on-surface-variant">•</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Q2 Master Index</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-3xl">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight mb-space-xs">
+            Curated Learning Resources &amp; References
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Official documentation, cheatsheets, interactive sandboxes, and language portals hand-picked for Syed’s 90-day mastery path.
+          </p>
+</div>
+<!-- Quick Stats Chips -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Total:</span>
+<span class="font-title-md text-title-md text-on-surface" id="stat-total">48</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Bookmarked:</span>
+<span class="font-title-md text-title-md text-on-surface" id="stat-bookmarked">12</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Official Docs:</span>
+<span class="font-title-md text-title-md text-on-surface">16</span>
+</div>
+</div>
+</div>
+<!-- Search Bar & Action Row -->
+<div class="mt-space-lg flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-11 pl-11 pr-10 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm outline-none focus:ring-2 focus:ring-primary transition-all" id="resource-search" placeholder="Filter resources by title, domain, or key topic (/SCWM/MON, RAG, A1 German)..." type="text"/>
+<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface" id="clear-search">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="h-11 px-4 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-colors" id="filter-bookmarked-toggle" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">bookmark</span>
+<span>Saved Only</span>
+</button>
+<button class="h-11 px-5 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-lg text-label-lg shadow-sm flex items-center gap-2 transition-all active:scale-[0.98]" id="open-modal-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Add Link</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Categorized Tabs Navigation -->
+<div class="w-full bg-surface-container-lowest shadow-sm sticky top-16 z-30">
+<div class="w-full max-w-[1280px] mx-auto px-margin">
+<div class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar scroll-smooth" id="category-tabs">
+<button class="cat-pill active-tab inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-primary text-on-primary" data-cat="all">
+<span>All Resources</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-container-lowest/20">48</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="sap-ewm">
+<span class="material-symbols-outlined text-[16px]">warehouse</span>
+<span>SAP EWM</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">12</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="arabic">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+<span>Arabic Track</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">8</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="german">
+<span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+<span>German A1/A2</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">7</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="ai-ml">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+<span>AI / ML</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">9</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="web-dev">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span>Web Dev</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">8</span>
+</button>
+<button class="cat-pill inline-flex items-center gap-2 px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex-shrink-0 bg-surface-container text-on-surface-variant hover:text-on-surface" data-cat="coding-practice">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Coding Practice</span>
+<span class="px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-surface-container-highest text-on-surface">4</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Resource Grid Container -->
+<div class="w-full max-w-[1280px] mx-auto px-margin pt-space-xl">
+<!-- Active Category Meta Bar -->
+<div class="flex items-center justify-between mb-space-lg flex-wrap gap-space-sm">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="current-view-title">Displaying All Curated Links</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold" id="results-count">10 shown</span>
+</div>
+<div class="flex items-center gap-space-md text-on-surface-variant font-body-md text-body-md">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 100% Free / Open Access</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span> Syed S/4HANA Certified</span>
+</div>
+</div>
+<!-- Cards 3-Column Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="resource-cards-grid">
+<!-- CARD 1: SAP EWM Help Portal -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="true" data-category="sap-ewm">
+<div>
+<!-- Header: Origin + Bookmark -->
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">corporate_fare</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">help.sap.com</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">SAP Help Portal</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<!-- Title -->
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            SAP S/4HANA 2023 Extended Warehouse Management Documentation
+          </h3>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            The core canonical authority covering Embedded vs. Decentralized EWM architectures, Warehouse Structures, Storage Bin master data, and ERP integration RFC nodes.
+          </p>
+<!-- Badges & Metadata -->
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Beginner</span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Free Docs</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Official Documentation</span>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+            S/4HANA 2023 Core
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md shadow-sm transition-transform active:scale-95" href="https://help.sap.com" rel="noopener noreferrer" target="_blank">
+<span>Open Resource</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 2: SAP EWM Community Wiki -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="true" data-category="sap-ewm">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">community.sap.com</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">SAP Community Wiki</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            SAP EWM /SCWM/MON &amp; Storage Bin Configuration Master Cheatsheet
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Field-tested reference tables mapping Warehouse Management Monitor tree views, node customization, storage section indicators, and staging area determination tables.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-label-sm text-label-sm font-semibold">Intermediate</span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Free Wiki</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Cheatsheet</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+            Recommended by Mentor
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Open Resource</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 3: SAP Press Inbound Processing -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="false" data-category="sap-ewm">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">sap-press.com</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">Rheinwerk SAP Press</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-outline hover:text-primary p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Inbound Processing with SAP EWM: Architecture &amp; Putaway Rules
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Comprehensive PDF excerpt delving into Advanced Shipping Notifications (ASN), Inbound Delivery Notifications (IDN), Handling Unit management, and Slotting strategies.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-label-sm text-label-sm font-semibold">Intermediate</span>
+<span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 font-label-sm text-label-sm font-semibold">Free Chapter</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Guide &amp; Diagrams</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline font-medium">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+            64-Page Preview
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Read PDF</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 4: Madinah Arabic -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="true" data-category="arabic">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">madinaharabic.com</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">Al-Madinah Online</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Madinah Arabic Course Audio Companion &amp; Verb Conjugator
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Interactive drill portal pairing Dr. V. Abdur Rahim’s classical grammar units with native audio pronunciations, nominal sentence breakdown, and noun-case identifiers.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Beginner</span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">100% Free</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Interactive Audio</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[16px]">headphones</span>
+            Audio Included
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Start Drill</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 5: Al-Jazeera Learning Arabic -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="false" data-category="arabic">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">play_circle</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">learning.aljazeera.net</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">Al Jazeera Learning</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-outline hover:text-primary p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Modern Standard Arabic (MSA) Media Vocabulary &amp; Listening Lab
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Curated graded news stories with synchronized transcripts, interactive glossaries, and comprehension quizzes tailored for Syed’s level 1 transition to fluency.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-label-sm text-label-sm font-semibold">Intermediate</span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Free Portal</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Video Series</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline font-medium">
+<span class="material-symbols-outlined text-[16px]">subtitles</span>
+            Bilingual Script
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Watch Episodes</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 6: German Nicos Weg -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="true" data-category="german">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">video_library</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">learngerman.dw.com</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">Deutsche Welle</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Nicos Weg: Interactive A1 Telenovela &amp; Grammar Engine
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            The gold standard German A1 course following Nico through real-world scenarios in Germany, complete with pronunciation drills, grammar tables, and CEFR progress tests.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Beginner A1</span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Free Full Course</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Interactive Video</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-emerald-700 font-semibold">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+            Goethe Aligned
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md shadow-sm transition-transform active:scale-95" href="#">
+<span>Resume A1.3</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 7: Anki German Logistics -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="false" data-category="german">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">view_carousel</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">ankiweb.net</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">AnkiWeb Shared</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-outline hover:text-primary p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Top 1,000 High-Frequency German Words &amp; Logistics Terms
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Spaced repetition deck optimized with native German audio, sample sentences, and special tags for supply chain vocabulary (Lager, Einlagerung, Wareneingang).
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Beginner</span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Open Deck</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Spaced Repetition</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline font-medium">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+            SRS Compatible
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Download Deck</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</a>
+</div>
+</article>
+<!-- CARD 8: DeepLearning.AI RAG & LangChain -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="true" data-category="ai-ml">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">smart_toy</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">deeplearning.ai</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">DeepLearning.AI</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            LangChain &amp; Retrieval Augmented Generation (RAG) for Systems
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Taught by Harrison Chase &amp; Andrew Ng. Construct production enterprise assistants capable of answering complex queries over PDF manuals and SAP architecture sheets.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 font-label-sm text-label-sm font-semibold">Advanced</span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Free Lab</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Hands-on Sandbox</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+            Includes Jupyter
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Launch Lab</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 9: MDN CSS Grid & Modern Layouts -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="false" data-category="web-dev">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">developer_board</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">developer.mozilla.org</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">MDN Web Docs</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-outline hover:text-primary p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            CSS Grid, Flexbox &amp; Enterprise Responsive Layout Deep Dive
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            In-depth guide with interactive visual editors to understand fluid grid systems, subgrid alignments, container queries, and responsive web patterns for dashboard UIs.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Beginner</span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Open Web Docs</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Interactive Spec</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-emerald-700 font-semibold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+            W3C Canonical
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Explore Docs</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+<!-- CARD 10: Exercism Coding Practice -->
+<article class="resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200" data-bookmarked="false" data-category="coding-practice">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">code_blocks</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant block truncate">exercism.org</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">Exercism Track</span>
+</div>
+</div>
+<button aria-label="Toggle Bookmark" class="bookmark-btn text-outline hover:text-primary p-1 rounded transition-colors" title="Toggle Bookmark">
+<span class="material-symbols-outlined text-[22px]">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            Exercism: JavaScript, Python &amp; Data Structures Practice Track
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            Test-driven algorithmic challenges with human mentor code reviews. Essential for strengthening logic foundations before tackling enterprise ABAP/JavaScript extensions.
+          </p>
+<div class="flex flex-wrap items-center gap-2 mb-space-lg">
+<span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-label-sm text-label-sm font-semibold">Intermediate</span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">Free &amp; Open Source</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Mentored Exercises</span>
+</div>
+</div>
+<div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">forum</span>
+            Mentor Feedback
+          </span>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" href="#">
+<span>Solve Exercises</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-16 text-center bg-surface-container-lowest rounded-xl shadow-sm mt-space-lg" id="no-results-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-4">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">No matching resources found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-6">
+        Try broadening your search term or switch to another curriculum category tab.
+      </p>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors" id="reset-filters-btn">
+        Reset All Filters
+      </button>
+</div>
+<!-- Suggested Reference Toolkits Banner -->
+<div class="mt-space-xl p-space-lg rounded-xl bg-surface-container flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">download_for_offline</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold">Offline Study Pack Available</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Export all 48 bookmarks into Markdown, PDF Cheatsheet, or Anki-compatible package for Syed’s portable workstation.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-bright transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+          Export JSON
+        </button>
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md shadow-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+          Download PDF Guide
+        </button>
+</div>
+</div>
+</div>
+<!-- + Add Link Modal -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4" id="add-modal-backdrop">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden transition-all transform scale-95 opacity-0" id="add-modal">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">add_link</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Add Curated Resource</h3>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" id="close-modal-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body / Form -->
+<form class="p-space-lg flex flex-col gap-space-md" id="add-resource-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="res-name">
+            Resource Name *
+          </label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary" id="res-name" placeholder="e.g. SAP EWM Storage Unit Management Guide" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="res-url">
+            Destination URL *
+          </label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary" id="res-url" placeholder="https://help.sap.com/..." required="" type="url"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="res-cat">
+              Category / Track *
+            </label>
+<select class="w-full h-10 px-3 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary" id="res-cat">
+<option value="sap-ewm">SAP EWM</option>
+<option value="arabic">Arabic Track</option>
+<option value="german">German A1/A2</option>
+<option value="ai-ml">AI / ML</option>
+<option value="web-dev">Web Dev</option>
+<option value="coding-practice">Coding Practice</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="res-diff">
+              Difficulty Level
+            </label>
+<select class="w-full h-10 px-3 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary" id="res-diff">
+<option value="Beginner">Beginner</option>
+<option selected="" value="Intermediate">Intermediate</option>
+<option value="Advanced">Advanced</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">
+            Access Type
+          </label>
+<div class="flex items-center gap-space-md">
+<label class="flex items-center gap-1.5 font-body-md text-body-md text-on-surface cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary" name="access_type" type="radio" value="Free"/>
+<span>Free</span>
+</label>
+<label class="flex items-center gap-1.5 font-body-md text-body-md text-on-surface cursor-pointer">
+<input class="text-primary focus:ring-primary" name="access_type" type="radio" value="Freemium"/>
+<span>Freemium</span>
+</label>
+<label class="flex items-center gap-1.5 font-body-md text-body-md text-on-surface cursor-pointer">
+<input class="text-primary focus:ring-primary" name="access_type" type="radio" value="Licensed"/>
+<span>Licensed / Paid</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1" for="res-desc">
+            Short Description &amp; Curriculum Context
+          </label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary" id="res-desc" placeholder="Explain why this resource is useful for Syed's 90-day syllabus..." rows="3"></textarea>
+</div>
+<!-- Modal Footer Actions -->
+<div class="pt-space-sm flex items-center justify-end gap-space-sm">
+<button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" id="cancel-modal-btn" type="button">
+            Cancel
+          </button>
+<button class="px-5 py-2 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-lg text-label-lg shadow-sm transition-colors" type="submit">
+            Save Resource
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Mobile Floating Action Button (Visible on small screens) -->
+<div class="sm:hidden fixed bottom-6 right-6 z-40">
+<button aria-label="Add new link" class="w-14 h-14 rounded-full bg-primary hover:bg-surface-tint text-on-primary shadow-lg flex items-center justify-center transition-transform active:scale-90" id="mobile-fab">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+</div>
+<!-- Vanilla JS for Micro-Interactions, Filtering, Bookmarking, and Modal -->
+<script>
+  (function() {
+    // State
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let bookmarkedOnly = false;
+    let bookmarkedCount = 4; // initially checked
+    let totalCount = 10;
+
+    // Elements
+    const tabs = document.querySelectorAll('.cat-pill');
+    const searchInput = document.getElementById('resource-search');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const cards = document.querySelectorAll('.resource-card');
+    const resultsCountEl = document.getElementById('results-count');
+    const currentViewTitle = document.getElementById('current-view-title');
+    const noResultsState = document.getElementById('no-results-state');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const filterBookmarkBtn = document.getElementById('filter-bookmarked-toggle');
+    const statBookmarkedEl = document.getElementById('stat-bookmarked');
+    const statTotalEl = document.getElementById('stat-total');
+
+    // Modal elements
+    const addModalBackdrop = document.getElementById('add-modal-backdrop');
+    const addModal = document.getElementById('add-modal');
+    const openModalBtn = document.getElementById('open-modal-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const cancelModalBtn = document.getElementById('cancel-modal-btn');
+    const mobileFab = document.getElementById('mobile-fab');
+    const addForm = document.getElementById('add-resource-form');
+    const gridContainer = document.getElementById('resource-cards-grid');
+
+    // Category title map
+    const categoryTitles = {
+      'all': 'Displaying All Curated Links',
+      'sap-ewm': 'SAP EWM Architecture & Warehousing',
+      'arabic': 'Arabic Track - Vocabulary & Grammar',
+      'german': 'German A1/A2 Language Lab',
+      'ai-ml': 'Artificial Intelligence & Machine Learning',
+      'web-dev': 'Modern Web & Dashboard Development',
+      'coding-practice': 'Hands-on Algorithmic Problem Solving'
+    };
+
+    function filterCards() {
+      let visible = 0;
+      const q = searchQuery.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const isBookmarked = card.getAttribute('data-bookmarked') === 'true';
+        const text = card.innerText.toLowerCase();
+
+        const matchCat = (currentCategory === 'all' || cat === currentCategory);
+        const matchSearch = (!q || text.includes(q));
+        const matchBookmark = (!bookmarkedOnly || isBookmarked);
+
+        if (matchCat && matchSearch && matchBookmark) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // Update count & empty state
+      resultsCountEl.innerText = visible + ' shown';
+      currentViewTitle.innerText = categoryTitles[currentCategory] || 'Curated Resources';
+
+      if (visible === 0) {
+        noResultsState.classList.remove('hidden');
+        noResultsState.classList.add('flex');
+      } else {
+        noResultsState.classList.add('hidden');
+        noResultsState.classList.remove('flex');
+      }
+    }
+
+    // Tab interactions
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('active-tab', 'bg-primary', 'text-on-primary');
+          t.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        tab.classList.add('active-tab', 'bg-primary', 'text-on-primary');
+        tab.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+        currentCategory = tab.getAttribute('data-cat');
+        filterCards();
+      });
+    });
+
+    // Search input
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+      }
+      filterCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      filterCards();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      currentCategory = 'all';
+      bookmarkedOnly = false;
+      filterBookmarkBtn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+      filterBookmarkBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      tabs[0].click();
+    });
+
+    // Toggle Bookmarked Only
+    filterBookmarkBtn.addEventListener('click', () => {
+      bookmarkedOnly = !bookmarkedOnly;
+      if (bookmarkedOnly) {
+        filterBookmarkBtn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        filterBookmarkBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+      } else {
+        filterBookmarkBtn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        filterBookmarkBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      }
+      filterCards();
+    });
+
+    // Bookmark button clicks
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.resource-card');
+        const isCurrent = card.getAttribute('data-bookmarked') === 'true';
+        const icon = btn.querySelector('.material-symbols-outlined');
+
+        if (isCurrent) {
+          card.setAttribute('data-bookmarked', 'false');
+          btn.classList.remove('text-primary');
+          btn.classList.add('text-outline');
+          icon.innerText = 'bookmark_border';
+          icon.style.fontVariationSettings = "'FILL' 0";
+          bookmarkedCount = Math.max(0, bookmarkedCount - 1);
+        } else {
+          card.setAttribute('data-bookmarked', 'true');
+          btn.classList.add('text-primary');
+          btn.classList.remove('text-outline');
+          icon.innerText = 'bookmark';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          bookmarkedCount++;
+        }
+        statBookmarkedEl.innerText = bookmarkedCount;
+
+        if (bookmarkedOnly) {
+          filterCards();
+        }
+      });
+    });
+
+    // Modal Show/Hide
+    function openModal() {
+      addModalBackdrop.classList.remove('hidden');
+      addModalBackdrop.classList.add('flex');
+      setTimeout(() => {
+        addModal.classList.remove('scale-95', 'opacity-0');
+        addModal.classList.add('scale-100', 'opacity-100');
+      }, 10);
+      document.getElementById('res-name').focus();
+    }
+
+    function closeModal() {
+      addModal.classList.remove('scale-100', 'opacity-100');
+      addModal.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        addModalBackdrop.classList.remove('flex');
+        addModalBackdrop.classList.add('hidden');
+        addForm.reset();
+      }, 150);
+    }
+
+    openModalBtn.addEventListener('click', openModal);
+    if (mobileFab) mobileFab.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+
+    addModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === addModalBackdrop) closeModal();
+    });
+
+    // Add Form Submit (Appends new dynamic card)
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('res-name').value;
+      const url = document.getElementById('res-url').value;
+      const cat = document.getElementById('res-cat').value;
+      const diff = document.getElementById('res-diff').value;
+      const desc = document.getElementById('res-desc').value || 'User submitted link for Syed\'s syllabus.';
+      const access = document.querySelector('input[name="access_type"]:checked').value;
+
+      // Extract domain
+      let domain = 'web.resource';
+      try {
+        domain = new URL(url).hostname;
+      } catch(err) {}
+
+      // Create new card element
+      const newCard = document.createElement('article');
+      newCard.setAttribute('data-category', cat);
+      newCard.setAttribute('data-bookmarked', 'true');
+      newCard.className = 'resource-card group flex flex-col justify-between rounded-xl bg-surface-container-lowest p-space-lg shadow-sm hover:shadow-md transition-all duration-200';
+      
+      newCard.innerHTML = `
+        <div>
+          <div class="flex items-start justify-between gap-space-sm mb-space-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+                <span class="material-symbols-outlined text-[22px]">link</span>
+              </div>
+              <div class="min-w-0">
+                <span class="font-label-md text-label-md text-on-surface-variant block truncate">${domain}</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate block">${name}</span>
+              </div>
+            </div>
+            <button class="bookmark-btn text-primary hover:text-surface-tint p-1 rounded transition-colors" title="Toggle Bookmark">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+            </button>
+          </div>
+          <h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-snug mb-2">
+            ${name}
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-space-md">
+            ${desc}
+          </p>
+          <div class="flex flex-wrap items-center gap-2 mb-space-lg">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">${diff}</span>
+            <span class="px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">${access}</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Custom Link</span>
+          </div>
+        </div>
+        <div class="pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg pb-space-md rounded-b-xl flex items-center justify-between">
+          <span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+            <span class="material-symbols-outlined text-[16px]">person_add</span>
+            Added by Syed
+          </span>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md shadow-sm transition-transform active:scale-95">
+            <span>Open Resource</span>
+            <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+          </a>
+        </div>
+      `;
+
+      // Bind bookmark toggle on new element
+      newCard.querySelector('.bookmark-btn').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const isCurrent = newCard.getAttribute('data-bookmarked') === 'true';
+        const icon = newCard.querySelector('.bookmark-btn .material-symbols-outlined');
+        if (isCurrent) {
+          newCard.setAttribute('data-bookmarked', 'false');
+          icon.innerText = 'bookmark_border';
+          icon.style.fontVariationSettings = "'FILL' 0";
+          bookmarkedCount = Math.max(0, bookmarkedCount - 1);
+        } else {
+          newCard.setAttribute('data-bookmarked', 'true');
+          icon.innerText = 'bookmark';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          bookmarkedCount++;
+        }
+        statBookmarkedEl.innerText = bookmarkedCount;
+      });
+
+      gridContainer.prepend(newCard);
+
+      // Increment counters
+      totalCount++;
+      bookmarkedCount++;
+      statTotalEl.innerText = totalCount;
+      statBookmarkedEl.innerText = bookmarkedCount;
+
+      closeModal();
+      filterCards();
+    });
+
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest mt-auto shadow-[0_1px_8px_rgba(29,45,62,0.04)]"><div class="w-full max-w-[1280px] mx-auto px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-md text-label-md text-on-surface-variant">© 2025 Learning Hub • SAP &amp; EWM Foundation Track</span></div><div class="flex items-center gap-space-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="schedule" href="#">12-Week Syllabus</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="resources" href="#">SAP Documentation</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="progress" href="#">Milestones</a></div></div></footer></body></html>

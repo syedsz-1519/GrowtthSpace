@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Learning Hub for Syed</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-tertiary":"#ffffff","on-error-container":"#93000a","on-background":"#0c1d2d","surface-container-high":"#daeaff","on-primary-fixed-variant":"#004396","primary-fixed":"#d8e2ff","on-surface-variant":"#414754","surface":"#f8f9ff","tertiary-container":"#03828e","tertiary-fixed-dim":"#76d5e1","on-secondary-fixed":"#051d30","on-secondary-container":"#50657b","on-error":"#ffffff","surface-container-highest":"#d3e4fb","surface-container":"#e4efff","surface-bright":"#f8f9ff","on-surface":"#0c1d2d","outline-variant":"#c1c6d7","surface-container-low":"#eef4ff","outline":"#727786","secondary-container":"#cce2fc","on-secondary":"#ffffff","tertiary":"#006771","primary-fixed-dim":"#aec6ff","on-primary":"#ffffff","secondary-fixed":"#cfe5ff","on-tertiary-container":"#fcffff","secondary-fixed-dim":"#b3c9e2","on-tertiary-fixed":"#001f23","on-primary-fixed":"#001a42","on-tertiary-fixed-variant":"#004f57","surface-container-lowest":"#ffffff","primary":"#0058c2","on-primary-container":"#fffeff","tertiary-fixed":"#93f1fe","secondary":"#4b6076","inverse-primary":"#aec6ff","surface-variant":"#d3e4fb","inverse-on-surface":"#e9f1ff","on-secondary-fixed-variant":"#34495e","primary-container":"#0070f2","error":"#ba1a1a","background":"#f8f9ff","inverse-surface":"#223243","surface-tint":"#005ac4","error-container":"#ffdad6","surface-dim":"#cbdcf2"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","gutter":"1.25rem","margin":"1.5rem","space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem"},"fontFamily":{"headline-md":["Inter"],"label-md":["Inter"],"headline-lg":["Inter"],"display-lg-mobile":["Inter"],"label-sm":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"display-lg":["Inter"],"headline-sm":["Inter"]},"fontSize":{"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#1D2D3E] shadow-[0_2px_6px_rgba(29,45,62,0.12)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm text-decoration-none group" data-path="home" href="#"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm shadow-sm">S</div><div class="flex flex-col leading-tight"><span class="text-on-primary font-title-md text-title-md tracking-tight">Learning Hub</span><span class="text-secondary-fixed-dim font-label-sm text-label-sm">for Syed</span></div></a><nav class="hidden lg:flex items-center gap-space-xs ml-space-md" data-active-classes="bg-primary text-on-primary font-label-lg rounded-lg shadow-sm"><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-secondary-fixed hover:bg-secondary/40 hover:text-on-primary transition-all" data-path="home" href="#">Home</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-secondary-fixed hover:bg-secondary/40 hover:text-on-primary transition-all" data-path="sap-learning" href="#">SAP Learning</a><a aria-current="page" class="px-space-md py-space-sm transition-all bg-primary text-on-primary font-label-lg rounded-lg shadow-sm" data-path="sap-ewm" href="#">SAP EWM</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-secondary-fixed hover:bg-secondary/40 hover:text-on-primary transition-all" data-path="all-modules" href="#">All Modules</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-secondary-fixed hover:bg-secondary/40 hover:text-on-primary transition-all" data-path="practice" href="#">Practice</a><a class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-secondary-fixed hover:bg-secondary/40 hover:text-on-primary transition-all" data-path="progress" href="#">Progress</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-right hidden sm:flex"><div class="flex flex-col leading-tight"><span class="text-on-primary font-label-md text-label-md">Syed M.</span><span class="text-tertiary-fixed font-label-sm text-label-sm">SAP EWM L1</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+<!-- Content Area bounded to max 1280px -->
+<div class="w-full max-w-[1280px] mx-auto px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- 1. HERO BANNER & STATUS STRIP -->
+<section class="w-full bg-surface-container-lowest rounded-lg shadow-md overflow-hidden relative">
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary/5 pointer-events-none blur-3xl"></div>
+<div class="p-space-lg md:p-space-xl flex flex-col gap-space-lg relative z-10">
+<!-- Breadcrumb & Badges -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-secondary font-label-md">
+<span>Learning Hub</span>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+<span class="text-tertiary">Track 02</span>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+<span class="text-on-surface font-title-md">SAP EWM Level 1</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm">
+              Level 1 Track • S/4HANA Embedded EWM 2023
+            </span>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 4 Weeks (40 Hours)
+            </span>
+<span class="px-space-sm py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm">
+              Pass Mark: 70%
+            </span>
+</div>
+</div>
+<!-- Headline & Summary -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-3xl flex flex-col gap-space-xs">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+              SAP EWM Level 1 Roadmap
+            </h1>
+<p class="font-body-lg text-body-lg text-secondary">
+              Comprehensive technical curriculum and execution roadmap for SAP Extended Warehouse Management Level 1 certification and operational readiness.
+            </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<a class="px-space-md py-space-sm bg-primary text-on-primary rounded-lg font-label-lg shadow-sm hover:bg-primary-container transition-all flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+              Resume Active Lab: /SCWM/PRDI
+            </a>
+<button class="px-space-md py-space-sm bg-surface-container text-on-surface rounded-lg font-label-lg hover:bg-surface-container-high transition-all flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+              Download Syllabus PDF
+            </button>
+</div>
+</div>
+<!-- Metric Bar / Overall Readiness Strip -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md pt-space-md mt-space-xs bg-surface-container-low rounded-lg p-space-md">
+<!-- Progress Bar -->
+<div class="md:col-span-2 flex flex-col justify-center gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">Overall Level 1 Readiness</span>
+<span class="font-title-md text-primary font-bold">68%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-700 ease-out" style="width: 68%;"></div>
+</div>
+<span class="font-label-sm text-secondary">27 of 40 Learning Objectives Verified</span>
+</div>
+<!-- Streak Counter -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface">🔥 9 Days</span>
+<span class="font-label-sm text-secondary">Daily Practice Streak</span>
+</div>
+</div>
+<!-- Target Date -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">event_available</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface">July 15, 2025</span>
+<span class="font-label-sm text-secondary">Target Exam Date</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. PREREQUISITES & FOUNDATIONAL ARCHITECTURE -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+            Prerequisites &amp; Enterprise Foundations
+          </h2>
+</div>
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm">
+          Verified: Month 1 Foundations
+        </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-primary font-bold">1</span>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-space-xs">SAP ERP Logistics Basics</h3>
+<p class="font-body-md text-secondary">
+              Plant master configuration, storage locations, material masters (<code class="bg-surface-container px-1 py-0.5 rounded text-on-surface font-label-sm">MM01</code>), valuation classes, and ERP stock types.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between text-secondary font-label-sm bg-surface-container-low px-space-sm py-1 rounded">
+<span>Integration Status</span>
+<span class="text-tertiary font-bold">Active in S/4HANA</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-primary font-bold">2</span>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-space-xs">Document Flow &amp; Triggers</h3>
+<p class="font-body-md text-secondary">
+              Purchase orders, sales orders (<code class="bg-surface-container px-1 py-0.5 rounded text-on-surface font-label-sm">VA01</code>), delivery document generation, and status handoffs between LE and WM layers.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between text-secondary font-label-sm bg-surface-container-low px-space-sm py-1 rounded">
+<span>Verification Status</span>
+<span class="text-tertiary font-bold">100% Passed</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-primary font-bold">3</span>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-space-xs">Organizational Assignment</h3>
+<p class="font-body-md text-secondary">
+              Mapping Plant and Storage Location combos to 4-character EWM Warehouse Numbers, Custodian Business Partners, and Supply Chain Units (SCU).
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between text-secondary font-label-sm bg-surface-container-low px-space-sm py-1 rounded">
+<span>Linkage Check</span>
+<span class="text-tertiary font-bold">Customizing Valid</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. WAREHOUSE STRUCTURE HIERARCHY (Interactive / Visual Breakdown) -->
+<section class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Warehouse Structural Hierarchy</h2>
+<p class="font-body-md text-secondary">
+            Master Data hierarchy that controls stock categorization, putaway rules, and picking activities in SAP EWM.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-secondary">
+<span class="px-space-sm py-1 rounded bg-surface-container-high font-mono">/SCWM/LS01 (Create Bin)</span>
+<span class="px-space-sm py-1 rounded bg-surface-container-high font-mono">/SCWM/MON (Monitor)</span>
+</div>
+</div>
+<!-- 4-Level Interactive Flow Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md relative">
+<!-- Level 1 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-sm relative group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm uppercase">Level 1</span>
+<span class="material-symbols-outlined text-primary text-[20px]">warehouse</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Warehouse Number</h3>
+<p class="font-body-md text-secondary">
+            Top-level organizational unit. Alphanumeric 4-character identifier in S/4HANA (e.g., <code class="bg-surface-container-highest px-1 rounded font-mono font-bold text-on-surface">W001</code>).
+          </p>
+<div class="mt-auto pt-space-xs text-xs text-on-surface-variant font-label-sm">
+            Tied to 1 SCU &amp; 1 Business Partner
+          </div>
+</div>
+<!-- Level 2 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-sm relative group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-secondary text-on-secondary font-label-sm uppercase">Level 2</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">inventory_2</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Storage Type</h3>
+<p class="font-body-md text-secondary">
+            Physical or logical warehouse zone sharing spatial layouts or handling strategies.
+          </p>
+<div class="mt-auto flex flex-wrap gap-1 font-label-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-mono">0010 High Rack</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-mono">0020 Bulk</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-mono">9010 Staging</span>
+</div>
+</div>
+<!-- Level 3 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-sm relative group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-secondary text-on-secondary font-label-sm uppercase">Level 3</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">view_column</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Storage Section</h3>
+<p class="font-body-md text-secondary">
+            Subdivision of a storage type grouping bins with similar physical attributes or turnover speeds.
+          </p>
+<div class="mt-auto flex flex-wrap gap-1 font-label-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">Fast Movers</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">Heavy Pallets</span>
+</div>
+</div>
+<!-- Level 4 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-sm relative group hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm uppercase">Level 4</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">grid_4x4</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Storage Bin</h3>
+<p class="font-body-md text-secondary">
+            Smallest spatial unit where stock is stored. Coordinate convention: <code class="bg-surface-container-highest px-1 rounded font-mono font-bold text-on-surface">01-02-03</code> (Aisle-Stack-Level).
+          </p>
+<div class="mt-auto pt-space-xs text-xs text-on-surface-variant font-label-sm">
+            Has verification digits &amp; bin types
+          </div>
+</div>
+</div>
+</section>
+<!-- 4. INTERACTIVE PROCESS FLOW DIAGRAMS (Inbound & Outbound) -->
+<section class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Interactive EWM Execution Flows</h2>
+<p class="font-body-md text-secondary">
+            Select a logistical pathway to inspect document transformation and execution steps in Level 1 scope.
+          </p>
+</div>
+<!-- Toggle Pills -->
+<div class="inline-flex p-1 bg-surface-container rounded-lg self-start md:self-auto" id="flowToggleWrapper">
+<button class="px-space-md py-1.5 rounded-lg font-label-md transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5" id="toggleInbound" onclick="switchFlow('inbound')">
+<span class="material-symbols-outlined text-[16px]">call_received</span>
+            Inbound Logistics Flow
+          </button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md transition-all text-secondary hover:text-on-surface flex items-center gap-1.5" id="toggleOutbound" onclick="switchFlow('outbound')">
+<span class="material-symbols-outlined text-[16px]">call_made</span>
+            Outbound Execution Flow
+          </button>
+</div>
+</div>
+<!-- INBOUND FLOW CONTAINER -->
+<div class="flex flex-col gap-space-md" id="inboundFlowContainer">
+<div class="grid grid-cols-1 md:grid-cols-6 gap-space-sm items-stretch">
+<!-- Step 1 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">1</span>
+<span class="text-xs font-mono text-secondary">S/4 ERP</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Purchase Order</span>
+<span class="font-body-md text-secondary text-xs">Vendor PO generated</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">ME21N</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">2</span>
+<span class="text-xs font-mono text-secondary">LE-SHP</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Inbound Delivery</span>
+<span class="font-body-md text-secondary text-xs">Shipping notification</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">VL31N</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">3</span>
+<span class="text-xs font-mono text-secondary">EWM Doc</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Delivery Notif.</span>
+<span class="font-body-md text-secondary text-xs">IDN replicate document</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/IDN</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-high p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-sm">4</span>
+<span class="text-xs font-mono text-on-surface">Posting</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Goods Receipt</span>
+<span class="font-body-md text-secondary text-xs">Stock posted in EWM</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-tertiary font-bold">/SCWM/PRDI</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">5</span>
+<span class="text-xs font-mono text-secondary">Task Creation</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Putaway WT</span>
+<span class="font-body-md text-secondary text-xs">Storage strategy run</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">WT (Auto/Manual)</div>
+</div>
+<!-- Step 6 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm relative shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">6</span>
+<span class="text-xs font-mono text-secondary">Finalized</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Confirm WT</span>
+<span class="font-body-md text-secondary text-xs">Placed in destination bin</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/TO_CONF</div>
+</div>
+</div>
+<!-- Inbound Deep Dive Drawer -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface">Putaway Strategy Determination (PACI)</span>
+<span class="font-body-md text-secondary text-xs">Inbound tasks evaluate Putaway Control Indicator (PACI), Storage Section Search, and Bin Type Compatibility rules.</span>
+</div>
+</div>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-primary font-label-md shadow-sm hover:bg-surface-container transition-all shrink-0">
+            Open Putaway Rules Lab
+          </button>
+</div>
+</div>
+<!-- OUTBOUND FLOW CONTAINER (Hidden by default, toggled via JS) -->
+<div class="hidden flex-col gap-space-md" id="outboundFlowContainer">
+<div class="grid grid-cols-1 md:grid-cols-7 gap-space-sm items-stretch">
+<!-- Step 1 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">1</span>
+<span class="text-xs font-mono text-secondary">SD Order</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Sales Order</span>
+<span class="font-body-md text-secondary text-xs">Customer demand</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">VA01</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">2</span>
+<span class="text-xs font-mono text-secondary">Shipping</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Outbound Deliv.</span>
+<span class="font-body-md text-secondary text-xs">ERP delivery note</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">VL01N</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">3</span>
+<span class="text-xs font-mono text-secondary">EWM Order</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Outbound Order</span>
+<span class="font-body-md text-secondary text-xs">Warehouse copy (ODO)</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/ODO</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">4</span>
+<span class="text-xs font-mono text-secondary">Wave Mgmt</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Wave Release</span>
+<span class="font-body-md text-secondary text-xs">Grouped WT creation</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/WAVE</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-high p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-sm">5</span>
+<span class="text-xs font-mono text-on-surface">Picking</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Pick to Resource</span>
+<span class="font-body-md text-secondary text-xs">Pick Handling Unit</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-tertiary font-bold">/SCWM/RFUI</div>
+</div>
+<!-- Step 6 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">6</span>
+<span class="text-xs font-mono text-secondary">Staging</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Pack &amp; Stage</span>
+<span class="font-body-md text-secondary text-xs">Consolidation at door</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/PACK</div>
+</div>
+<!-- Step 7 -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col justify-between gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm">7</span>
+<span class="text-xs font-mono text-secondary">Departure</span>
+</div>
+<div>
+<span class="font-title-md text-on-surface block">Goods Issue</span>
+<span class="font-body-md text-secondary text-xs">PGI &amp; stock update</span>
+</div>
+<div class="mt-space-xs font-mono text-xs text-primary font-bold">/SCWM/GI</div>
+</div>
+</div>
+<!-- Outbound Deep Dive Drawer -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface">Wave Management &amp; Stock Removal Strategies</span>
+<span class="font-body-md text-secondary text-xs">Automatic grouping of Outbound Delivery Order (ODO) items into waves based on cut-off times and route codes.</span>
+</div>
+</div>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-primary font-label-md shadow-sm hover:bg-surface-container transition-all shrink-0">
+            Open Wave Simulator
+          </button>
+</div>
+</div>
+</section>
+<!-- 5. CORE EXECUTION MODULES GRID -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Core Execution Modules Grid</h2>
+<span class="font-label-sm text-secondary">Fundamental Level 1 Competencies</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Module Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">task</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Tasks &amp; Orders</h3>
+<p class="font-body-md text-secondary">
+              Warehouse Tasks (WT) represent singular physical movements. Warehouse Orders (WO) group tasks according to Warehouse Order Creation Rules (WOCR), activity areas, and limits.
+            </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-sm bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>WOCR Rules</span>
+<span class="text-on-surface font-bold">Covered</span>
+</div>
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Consolidation Groups</span>
+<span class="text-on-surface font-bold">Covered</span>
+</div>
+</div>
+</div>
+<!-- Module Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Resource Management</h3>
+<p class="font-body-md text-secondary">
+              Controlling human operators and material handling equipment (forklifts, stackers). Queue determination routes tasks to qualified equipment to prevent warehouse congestion.
+            </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-sm bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Queue Determination</span>
+<span class="text-on-surface font-bold">In Progress</span>
+</div>
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Resource Types</span>
+<span class="text-on-surface font-bold">Verified</span>
+</div>
+</div>
+</div>
+<!-- Module Card 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">RF Framework</h3>
+<p class="font-body-md text-secondary">
+              Radio frequency barcode scanning using transaction <code class="bg-surface-container px-1 py-0.5 rounded text-on-surface font-mono text-xs">/SCWM/RFUI</code>. Verification profiles for bin, handling unit, and quantity validation.
+            </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-sm bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Screen Personalization</span>
+<span class="text-on-surface font-bold">Planned</span>
+</div>
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Menu Hierarchy</span>
+<span class="text-on-surface font-bold">Verified</span>
+</div>
+</div>
+</div>
+<!-- Module Card 4 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Physical Inventory</h3>
+<p class="font-body-md text-secondary">
+              Stock counting procedures: Annual, Cycle Counting, and Continuous Inventory. Difference posting to ERP through the Difference Analyzer (<code class="bg-surface-container px-1 py-0.5 rounded text-on-surface font-mono text-xs">/SCWM/DIFF_ANALYZER</code>).
+            </p>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-sm bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Cycle Count Setup</span>
+<span class="text-on-surface font-bold">Upcoming</span>
+</div>
+<div class="flex justify-between text-xs text-secondary font-label-sm">
+<span>Difference Analyzer</span>
+<span class="text-on-surface font-bold">Upcoming</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. EWM VS CLASSIC WM COMPARISON TABLE -->
+<section class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Architectural Shift: Classic WM vs. SAP EWM</h2>
+<p class="font-body-md text-secondary">
+          Essential exam domain highlighting technical distinctions between legacy LE-WM and S/4HANA EWM Level 1 concepts.
+        </p>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md">
+<thead>
+<tr class="bg-surface-container-low text-on-surface font-label-md">
+<th class="p-space-sm rounded-l-lg">Dimension</th>
+<th class="p-space-sm text-secondary">Classic SAP WM (LE-WM)</th>
+<th class="p-space-sm text-primary rounded-r-lg">SAP Extended Warehouse Mgmt (EWM)</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Architecture</td>
+<td class="p-space-sm text-secondary">3-digit warehouse code directly tied to single ERP client.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Decentralized or S/4HANA Embedded (4-character warehouse number).</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Labor &amp; Resources</td>
+<td class="p-space-sm text-secondary">Static transfer order printouts or rudimentary queues.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Dynamic Resource Management, automatic queue routing, interleaving.</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Material Mapping</td>
+<td class="p-space-sm text-secondary">Quant-based stock tracking inside storage bins.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Handling Units (HU), Storage Bins, and nested packaging specifications.</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">RF Technology</td>
+<td class="p-space-sm text-secondary">SAP Console (character mode) or basic ITSmobile.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Graphical RF Framework (<code class="font-mono text-xs bg-surface-container px-1 rounded">/SCWM/RFUI</code>) with touchscreen and verification fields.</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Process Control</td>
+<td class="p-space-sm text-secondary">Single Transfer Order (TO) directly moves items.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Decoupled Warehouse Tasks (WT) aggregated under Warehouse Orders (WO).</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Deconsolidation &amp; POSC</td>
+<td class="p-space-sm text-secondary">Custom user exits and separate interim storage types.</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Native Process-Oriented &amp; Layout-Oriented Storage Control (POSC / LOSC).</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-title-md text-on-surface">Warehouse Analytics</td>
+<td class="p-space-sm text-secondary">Fragmented reports (LL01, LT22, LX02, LX03).</td>
+<td class="p-space-sm text-on-surface font-semibold bg-surface-container-low/30">Unified Warehouse Management Monitor (<code class="font-mono text-xs bg-surface-container px-1 rounded">/SCWM/MON</code>) central console.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 7. SIDEBAR / LOWER DASHBOARD SECTIONS (Study Plan + Exam Checklist) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- 4-Week Study Plan (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">4-Week Execution Schedule</h2>
+</div>
+<span class="font-label-sm text-secondary">Week 2 Active</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Week 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col gap-0.5 w-full">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface">Week 1: Org Structure &amp; Master Data</span>
+<span class="font-label-sm px-2 py-0.5 rounded bg-surface-container text-primary font-bold">100% Completed</span>
+</div>
+<p class="font-body-md text-secondary text-xs">
+                Warehouse Number mapping, storage types, section indicators, bin coordinate formats, and Embedded EWM activation.
+              </p>
+</div>
+</div>
+<!-- Week 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-high flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5 font-bold">
+              2
+            </div>
+<div class="flex flex-col gap-1 w-full">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface">Week 2: Inbound Execution &amp; Putaway Rules</span>
+<span class="font-label-sm px-2 py-0.5 rounded bg-primary text-on-primary font-bold">In Progress (75%)</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-xs">
+                Goods receipt posting in <code class="font-mono">/SCWM/PRDI</code>, Process-Oriented Storage Control (POSC), and PACI strategies.
+              </p>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Week 3 -->
+<div class="p-space-md rounded-lg bg-surface-container-low opacity-90 flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-surface-container text-secondary flex items-center justify-center shrink-0 mt-0.5 font-bold">
+              3
+            </div>
+<div class="flex flex-col gap-0.5 w-full">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface">Week 3: Outbound Picking, Waves, &amp; Packing</span>
+<span class="font-label-sm text-secondary">Upcoming</span>
+</div>
+<p class="font-body-md text-secondary text-xs">
+                Outbound Delivery Orders (ODO), Warehouse Order Creation Rules (WOCR), wave generation, and packing station setup.
+              </p>
+</div>
+</div>
+<!-- Week 4 -->
+<div class="p-space-md rounded-lg bg-surface-container-low opacity-90 flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-surface-container text-secondary flex items-center justify-center shrink-0 mt-0.5 font-bold">
+              4
+            </div>
+<div class="flex flex-col gap-0.5 w-full">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface">Week 4: RF Mobile, Inventory, &amp; Mock Exam</span>
+<span class="font-label-sm text-secondary">Upcoming</span>
+</div>
+<p class="font-body-md text-secondary text-xs">
+                RF Framework transactions, cycle counting difference posting, and 50-question mock readiness certification drill.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Exam Readiness Checklist & Gauge (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Level 1 Exam Checklist</h2>
+<span class="material-symbols-outlined text-primary">assignment_turned_in</span>
+</div>
+<!-- Gauge Card -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<!-- Radial Meter SVG -->
+<div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="84, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-title-md text-primary font-bold">84%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface">Simulation Score</span>
+<span class="font-label-sm text-secondary">Required Passing: 70%</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm font-bold">
+              Exam Ready
+            </span>
+</div>
+<!-- Checklist Items -->
+<div class="flex flex-col gap-space-xs" id="checklistForm">
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-secondary line-through">Master Org Unit mapping (Plant → SLoc → EWM Warehouse)</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-secondary line-through">Configure Storage Type Search Sequences</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-secondary line-through">Execute Inbound Delivery via /SCWM/PRDI</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Set up Wave Template and Automatic Release</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Simulate RF Picking with /SCWM/RFUI</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Perform Cycle Counting and reconcile differences</span>
+</label>
+<label class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Complete 50-Question Level 1 Mock Assessment</span>
+</label>
+</div>
+</div>
+<button class="w-full py-space-sm bg-primary text-on-primary rounded-lg font-label-lg shadow-sm hover:bg-primary-container transition-all flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+          Launch 50-Question Simulation Exam
+        </button>
+</div>
+</section>
+</div>
+</div>
+<script>
+  function switchFlow(flow) {
+    const inboundContainer = document.getElementById('inboundFlowContainer');
+    const outboundContainer = document.getElementById('outboundFlowContainer');
+    const btnInbound = document.getElementById('toggleInbound');
+    const btnOutbound = document.getElementById('toggleOutbound');
+
+    if (flow === 'inbound') {
+      inboundContainer.classList.remove('hidden');
+      inboundContainer.classList.add('flex');
+      outboundContainer.classList.add('hidden');
+      outboundContainer.classList.remove('flex');
+
+      btnInbound.className = 'px-space-md py-1.5 rounded-lg font-label-md transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5';
+      btnOutbound.className = 'px-space-md py-1.5 rounded-lg font-label-md transition-all text-secondary hover:text-on-surface flex items-center gap-1.5';
+    } else {
+      outboundContainer.classList.remove('hidden');
+      outboundContainer.classList.add('flex');
+      inboundContainer.classList.add('hidden');
+      inboundContainer.classList.remove('flex');
+
+      btnOutbound.className = 'px-space-md py-1.5 rounded-lg font-label-md transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5';
+      btnInbound.className = 'px-space-md py-1.5 rounded-lg font-label-md transition-all text-secondary hover:text-on-surface flex items-center gap-1.5';
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_-1px_6px_rgba(29,45,62,0.04)]"><div class="max-w-[1440px] mx-auto px-margin py-space-xl"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container font-label-md text-label-md">S</div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface">Learning Hub for Syed</span><span class="font-label-sm text-label-sm text-on-surface-variant">Curated 3-Month SAP &amp; EWM Level 1 Curriculum</span></div></div><nav class="flex flex-wrap items-center justify-center gap-space-lg" data-active-classes="text-primary font-label-md"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="curriculum-overview" href="#">Curriculum Overview</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="exam-preparation" href="#">Exam Preparation</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="documentation-glossary" href="#">Documentation &amp; Glossary</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="system-sandbox" href="#">System Sandbox</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="support" href="#">Support</a></nav></div><div class="mt-space-lg pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><p class="font-body-md text-body-md">© 2025 Learning Hub for Syed. All rights reserved.</p><div class="flex items-center gap-space-lg"><span class="font-label-sm text-label-sm text-secondary">SAP Fiori / Horizon Edition</span><span class="font-label-sm text-label-sm text-tertiary">EWM Level 1 Certified Path</span></div></div></div></footer></body></html>

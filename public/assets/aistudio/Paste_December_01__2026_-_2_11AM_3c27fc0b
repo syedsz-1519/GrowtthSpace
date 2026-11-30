@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Hub for Syed - Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0070F2;
+      --primary-hover: #0056BD;
+      --primary-gradient-start: #0070F2;
+      --primary-gradient-end: #0A4DA8;
+      --navy: #1D2D3E;
+      --secondary: #354A5F;
+      --bg: #F5F6F7;
+      --card-bg: #FFFFFF;
+      --border: #D9D9D9;
+      --border-focus: #0070F2;
+      --teal: #07838F;
+      --success: #107E3E;
+      --success-light: #EDF7F1;
+      --error: #BB0000;
+      --error-light: #FDE8E8;
+      --text-muted: #6B7C8E;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-subtle: 0 4px 20px rgba(29, 45, 62, 0.06);
+      --shadow-floating: 0 12px 32px rgba(0, 112, 242, 0.12);
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Outer Wrapper for responsive split presentation */
+    .viewport-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      position: relative;
+    }
+
+    /* LEFT PANEL: 55% Enterprise Gradient Brand Panel */
+    .brand-hero-panel {
+      flex: 0 0 55%;
+      background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+      color: #FFFFFF;
+      padding: 56px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Architectural Floor & Grid Graphics in Background */
+    .brand-hero-panel::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -80px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .brand-hero-panel::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(7, 131, 143, 0.25) 0%, rgba(7, 131, 143, 0) 70%);
+      pointer-events: none;
+    }
+
+    .circuit-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px, 64px 64px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Brand Header with Logo */
+    .panel-brand-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-emblem-svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    }
+
+    .logo-text-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-brand-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .logo-brand-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Main Promo Messaging in Left Panel */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    .hero-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker-pill .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #64E7B4;
+      box-shadow: 0 0 10px #64E7B4;
+    }
+
+    .hero-headline {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtext {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    /* Subject Chips */
+    .subject-chips-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 12px;
+    }
+
+    .subject-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .subject-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-full, 9999px);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+      cursor: default;
+    }
+
+    .subject-chip:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .chip-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* Bottom Trust & Progress Indicators */
+    .panel-footer-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .meta-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .meta-stat-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 2px;
+    }
+
+    /* RIGHT PANEL: 45% Sign In / Sign Up Form Card */
+    .form-interaction-panel {
+      flex: 0 0 45%;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-subtle);
+      padding: 40px 36px;
+      transition: all 0.25s ease;
+    }
+
+    .auth-toggle-tabs {
+      display: flex;
+      background: #EDF1F5;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 28px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .form-header-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .form-header-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Error banner container */
+    .alert-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert-banner.error-mode {
+      display: flex;
+      background-color: var(--error-light);
+      border: 1px solid #F5B5B5;
+      color: var(--error);
+    }
+
+    .alert-banner.success-mode {
+      display: flex;
+      background-color: var(--success-light);
+      border: 1px solid #B8E4C9;
+      color: var(--success);
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--navy);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 112, 242, 0.15);
+    }
+
+    .form-control.has-error {
+      border-color: var(--error);
+      background-color: #FFFDFD;
+    }
+
+    .form-control.has-error:focus {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(187, 0, 0, 0.15);
+    }
+
+    .input-icon-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease;
+    }
+
+    .input-icon-btn:hover {
+      color: var(--navy);
+    }
+
+    .field-error-hint {
+      display: none;
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .field-error-hint.visible {
+      display: block;
+    }
+
+    /* Additional Controls: Remember Me & Forgot Password */
+    .form-row-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .link-subtle {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .link-subtle:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 112, 242, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(0, 112, 242, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* Divider "or" */
+    .divider-row {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .divider-row::before,
+    .divider-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border);
+    }
+
+    .divider-row span {
+      padding: 0 14px;
+    }
+
+    /* Google OAuth Button */
+    .btn-google {
+      width: 100%;
+      height: 48px;
+      background-color: #FFFFFF;
+      color: var(--navy);
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-google:hover {
+      background-color: #F9FAFB;
+      border-color: #C2C8D0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .google-g-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Footer Switch Link */
+    .form-footer-action {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--secondary);
+    }
+
+    /* Demo Quick Fill helper */
+    .demo-bar {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .demo-trigger-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* VIEWPORT PREVIEW CONTROLLER (Sticky bar to toggle Mobile & Error state previews) */
+    .preview-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1D2D3E;
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .preview-bar button {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .preview-bar button:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .preview-bar button.active-preview {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* MOBILE PRESENTATION OVERRIDES (@media query and .mobile-frame-emulation) */
+    @media (max-width: 900px) {
+      .viewport-container {
+        flex-direction: column;
+      }
+
+      .brand-hero-panel {
+        flex: none;
+        padding: 36px 24px 72px 24px;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+      }
+
+      .hero-content {
+        margin-top: 24px;
+        margin-bottom: 12px;
+      }
+
+      .hero-headline {
+        font-size: 32px;
+      }
+
+      .hero-subtext {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .panel-footer-meta {
+        display: none;
+      }
+
+      .form-interaction-panel {
+        flex: none;
+        padding: 0 16px 40px 16px;
+        margin-top: -44px;
+        z-index: 10;
+      }
+
+      .form-card {
+        padding: 28px 20px;
+        box-shadow: var(--shadow-floating);
+      }
+
+      .preview-bar {
+        display: none;
+      }
+    }
+
+    /* Emulated 390px Mobile view class for preview */
+    .mobile-preview-mode {
+      max-width: 390px !important;
+      margin: 20px auto !important;
+      border-radius: 36px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+      border: 8px solid #1D2D3E;
+      overflow: hidden;
+      flex-direction: column !important;
+      min-height: 844px;
+    }
+
+    .mobile-preview-mode .brand-hero-panel {
+      flex: none;
+      padding: 32px 20px 60px 20px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .mobile-preview-mode .hero-headline {
+      font-size: 28px;
+    }
+
+    .mobile-preview-mode .hero-subtext {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-preview-mode .panel-footer-meta {
+      display: none;
+    }
+
+    .mobile-preview-mode .form-interaction-panel {
+      flex: none;
+      padding: 0 14px 28px 14px;
+      margin-top: -38px;
+      z-index: 10;
+    }
+
+    .mobile-preview-mode .form-card {
+      padding: 24px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Viewport Switcher Toolbar (Interactive Inspector for Desktop & Mobile 390px) -->
+  <aside class="preview-bar" aria-label="Layout mode switchers">
+    <span>View Mode:</span>
+    <button id="btn-desktop-view" class="active-preview" onclick="setLayoutMode('desktop')">Desktop (Split 55/45)</button>
+    <button id="btn-mobile-view" onclick="setLayoutMode('mobile')">Mobile (390px)</button>
+    <span style="opacity: 0.4;">|</span>
+    <button id="btn-toggle-error" onclick="toggleErrorState()">Simulate Error State</button>
+  </aside>
+
+  <!-- Responsive Container -->
+  <main class="viewport-container" id="main-viewport">
+    
+    <!-- ==================== LEFT 55% PANEL: SAP HORIZON BRAND HERO ==================== -->
+    <section class="brand-hero-panel" aria-label="Learning Hub for Syed Platform Intro">
+      <div class="circuit-grid-bg"></div>
+
+      <!-- Brand Header with original Logo Mark -->
+      <header class="panel-brand-header">
+        <a href="index.html" class="logo-badge" title="Learning Hub for Syed">
+          <!-- Custom Vector Emblem: Book + Warehouse Box forming 'S' -->
+          <svg class="logo-emblem-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="emblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#E0F2FE" />
+              </linearGradient>
+              <filter id="emblemShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0A4DA8" flood-opacity="0.3"/>
+              </filter>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.18" />
+            <rect x="2" y="2" width="44" height="44" rx="10" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5" />
+            <!-- Isometric open book base & interlocking warehouse cube forming stylized 'S' -->
+            <path d="M14 17C14 14.8 15.8 13 18 13H30C32.2 13 34 14.8 34 17V20C34 22.2 32.2 24 30 24H20C17.8 24 16 25.8 16 28V31C16 33.2 17.8 35 20 35H32C34.2 35 36 33.2 36 31" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Accent learning node dots -->
+            <circle cx="34" cy="15" r="2.5" fill="#64E7B4"/>
+            <circle cx="14" cy="33" r="2.5" fill="#00D2FF"/>
+          </svg>
+          <div class="logo-text-block">
+            <span class="logo-brand-title">Learning Hub</span>
+            <span class="logo-brand-subtitle">for Syed</span>
+          </div>
+        </a>
+      </header>
+
+      <!-- Center Hero Statement -->
+      <div class="hero-content">
+        <div class="hero-kicker-pill">
+          <span class="pulse-dot"></span>
+          Personal Accelerated Curriculum
+        </div>
+
+        <h1 class="hero-headline">Learn. Plan. Grow.</h1>
+        <p class="hero-subtext">
+          SAP EWM, Languages, AI/ML and Web Dev in one place. Master enterprise supply chain execution, linguistic fluency, and modern full-stack development with a structured 90-day trajectory.
+        </p>
+
+        <!-- 5 Subject Chips -->
+        <div class="subject-chips-label">Active Learning Tracks</div>
+        <div class="subject-chips-row">
+          <div class="subject-chip">
+            <span class="chip-icon">📦</span>
+            <span>SAP EWM</span>
+          </div>
+          <div class="subject-chip">
+            <span class="chip-icon">🌙</span>
+            <span>Arabic</span>
+          </div>
+          <div class="subject-chip">
+            <span class="chip-icon">🥨</span>
+            <span>German</span>
+          </div>
+          <div class="subject-chip">
+            <span class="chip-icon">🧠</span>
+            <span>AI / ML</span>
+          </div>
+          <div class="subject-chip">
+            <span class="chip-icon">💻</span>
+            <span>Full-Stack</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Overview -->
+      <footer class="panel-footer-meta">
+        <div class="meta-stat-item">
+          <span class="meta-stat-num">90 Days</span>
+          <span class="meta-stat-desc">Accelerated Roadmap</span>
+        </div>
+        <div class="meta-stat-item">
+          <span class="meta-stat-num">16 Modules</span>
+          <span class="meta-stat-desc">Interactive Curriculum</span>
+        </div>
+        <div class="meta-stat-item">
+          <span class="meta-stat-num">Level 1</span>
+          <span class="meta-stat-desc">Exam-Ready Mastery</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== RIGHT 45% PANEL: AUTH CARD ==================== -->
+    <section class="form-interaction-panel" aria-label="Sign In Authentication Form">
+      <div class="form-card">
+        
+        <!-- Toggle Tabs: Sign In / Create Account -->
+        <nav class="auth-toggle-tabs" aria-label="Authentication type selection">
+          <button type="button" class="auth-tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+        </nav>
+
+        <!-- Form Heading -->
+        <div id="auth-heading-block">
+          <h2 class="form-header-title" id="form-title">Welcome back, Syed</h2>
+          <p class="form-header-sub" id="form-subtitle">Enter your credentials to access your daily study plan.</p>
+        </div>
+
+        <!-- Global Alert Banner for Feedback / Error state -->
+        <div class="alert-banner" id="global-alert" role="alert">
+          <svg style="width: 20px; height: 20px; flex-shrink: 0;" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg>
+          <span id="alert-text">Invalid email or password. Please verify your credentials and try again.</span>
+        </div>
+
+        <!-- Authentication Form -->
+        <form id="auth-form" onsubmit="handleFormSubmit(event)" novalidate>
+          
+          <!-- Full Name Field (Sign Up Only) -->
+          <div class="form-group" id="group-fullname" style="display: none;">
+            <label class="form-label" for="input-fullname">Full Name</label>
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="input-fullname" 
+                class="form-control" 
+                placeholder="Syed" 
+                autocomplete="name"
+              >
+            </div>
+            <span class="field-error-hint" id="error-fullname">Please enter your name</span>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label class="form-label" for="input-email">Email Address</label>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="input-email" 
+                class="form-control" 
+                placeholder="syed@learninghub.com" 
+                value="syed@learninghub.com"
+                required
+                autocomplete="email"
+              >
+            </div>
+            <span class="field-error-hint" id="error-email">Please enter a valid enterprise email</span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label class="form-label" for="input-password">
+              <span>Password</span>
+            </label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="input-password" 
+                class="form-control" 
+                placeholder="••••••••••••" 
+                value="••••••••••••"
+                required
+                autocomplete="current-password"
+              >
+              <button 
+                type="button" 
+                class="input-icon-btn" 
+                id="btn-toggle-pwd" 
+                onclick="togglePasswordVisibility('input-password', this)"
+                aria-label="Show password"
+              >
+                <!-- Eye Icon SVG -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error-hint" id="error-password">Password must be at least 8 characters</span>
+          </div>
+
+          <!-- Confirm Password (Sign Up Only) -->
+          <div class="form-group" id="group-confirm-pwd" style="display: none;">
+            <label class="form-label" for="input-confirm-pwd">Confirm Password</label>
+            <div class="input-wrapper">
+              <input 
+                type="password" 
+                id="input-confirm-pwd" 
+                class="form-control" 
+                placeholder="••••••••••••" 
+                autocomplete="new-password"
+              >
+              <button 
+                type="button" 
+                class="input-icon-btn" 
+                onclick="togglePasswordVisibility('input-confirm-pwd', this)"
+                aria-label="Show confirm password"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error-hint" id="error-confirm-pwd">Passwords do not match</span>
+          </div>
+
+          <!-- Utilities Row: Remember Me & Forgot Password -->
+          <div class="form-row-utility" id="row-utility">
+            <label class="checkbox-container">
+              <input type="checkbox" id="chk-remember" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="#forgot" class="link-subtle" onclick="handleForgotPassword(event)">Forgot password?</a>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button type="submit" class="btn-primary" id="btn-submit">
+            <span>Sign In to Learning Hub</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <!-- Divider -->
+          <div class="divider-row">
+            <span>or</span>
+          </div>
+
+          <!-- Google OAuth Button -->
+          <button type="button" class="btn-google" onclick="handleGoogleSignIn()">
+            <!-- Google Official 4-Color G Logo SVG -->
+            <svg class="google-g-icon" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <!-- Alternative Action Link -->
+          <div class="form-footer-action">
+            <span id="footer-text-prefix">New here?</span>
+            <a href="javascript:void(0)" class="link-subtle" id="footer-action-link" onclick="toggleAuthMode()">Create account</a>
+          </div>
+
+          <!-- Quick Test Helper -->
+          <div class="demo-bar">
+            <span>Demo helper:</span>
+            <button type="button" class="demo-trigger-btn" onclick="fillSyedDemo()">Auto-fill Syed</button>
+            <button type="button" class="demo-trigger-btn" onclick="toggleErrorState()">Trigger Error</button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    let currentMode = 'signin';
+    let isErrorActive = false;
+
+    // Switch between Sign In and Sign Up tabs
+    function switchAuthTab(mode) {
+      currentMode = mode;
+      const tabSignIn = document.getElementById('tab-signin');
+      const tabSignUp = document.getElementById('tab-signup');
+      const groupFullName = document.getElementById('group-fullname');
+      const groupConfirmPwd = document.getElementById('group-confirm-pwd');
+      const rowUtility = document.getElementById('row-utility');
+      const formTitle = document.getElementById('form-title');
+      const formSubtitle = document.getElementById('form-subtitle');
+      const btnSubmit = document.getElementById('btn-submit');
+      const footerPrefix = document.getElementById('footer-text-prefix');
+      const footerLink = document.getElementById('footer-action-link');
+      const alertBanner = document.getElementById('global-alert');
+
+      // Reset alert on tab change
+      alertBanner.className = 'alert-banner';
+      alertBanner.style.display = 'none';
+
+      if (mode === 'signup') {
+        tabSignIn.classList.remove('active');
+        tabSignUp.classList.add('active');
+        groupFullName.style.display = 'flex';
+        groupConfirmPwd.style.display = 'flex';
+        rowUtility.style.display = 'none';
+
+        formTitle.textContent = 'Create your account';
+        formSubtitle.textContent = 'Start your 90-day learning journey across SAP & technical skills.';
+        btnSubmit.innerHTML = `
+          <span>Create My Account</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+        footerPrefix.textContent = 'Already have an account?';
+        footerLink.textContent = 'Sign in';
+      } else {
+        tabSignIn.classList.add('active');
+        tabSignUp.classList.remove('active');
+        groupFullName.style.display = 'none';
+        groupConfirmPwd.style.display = 'none';
+        rowUtility.style.display = 'flex';
+
+        formTitle.textContent = 'Welcome back, Syed';
+        formSubtitle.textContent = 'Enter your credentials to access your daily study plan.';
+        btnSubmit.innerHTML = `
+          <span>Sign In to Learning Hub</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        `;
+        footerPrefix.textContent = 'New here?';
+        footerLink.textContent = 'Create account';
+      }
+    }
+
+    function toggleAuthMode() {
+      switchAuthTab(currentMode === 'signin' ? 'signup' : 'signin');
+    }
+
+    // Toggle Password Visibility
+    function togglePasswordVisibility(fieldId, btn) {
+      const field = document.getElementById(fieldId);
+      if (field.type === 'password') {
+        field.type = 'text';
+        btn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        `;
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        field.type = 'password';
+        btn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        `;
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    // Toggle simulated error state demonstration
+    function toggleErrorState() {
+      isErrorActive = !isErrorActive;
+      const alertBanner = document.getElementById('global-alert');
+      const emailInput = document.getElementById('input-email');
+      const pwdInput = document.getElementById('input-password');
+      const errorEmailHint = document.getElementById('error-email');
+
+      if (isErrorActive) {
+        alertBanner.className = 'alert-banner error-mode';
+        alertBanner.style.display = 'flex';
+        document.getElementById('alert-text').textContent = 'Invalid credentials. User "syed@learninghub.com" password attempt failed (Code: ERR_AUTH_401).';
+        emailInput.classList.add('has-error');
+        pwdInput.classList.add('has-error');
+        errorEmailHint.classList.add('visible');
+      } else {
+        alertBanner.className = 'alert-banner';
+        alertBanner.style.display = 'none';
+        emailInput.classList.remove('has-error');
+        pwdInput.classList.remove('has-error');
+        errorEmailHint.classList.remove('visible');
+      }
+    }
+
+    // Auto-fill demo
+    function fillSyedDemo() {
+      document.getElementById('input-email').value = 'syed@learninghub.com';
+      document.getElementById('input-password').value = 'S4HANA2025!EWM';
+      if (currentMode === 'signup') {
+        document.getElementById('input-fullname').value = 'Syed Ahmed';
+        document.getElementById('input-confirm-pwd').value = 'S4HANA2025!EWM';
+      }
+    }
+
+    // Handle Form Submit
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const alertBanner = document.getElementById('global-alert');
+      const email = document.getElementById('input-email').value;
+
+      // Show success feedback
+      alertBanner.className = 'alert-banner success-mode';
+      alertBanner.style.display = 'flex';
+      document.getElementById('alert-text').textContent = currentMode === 'signin' 
+        ? `Authenticated successfully. Redirecting Syed to Home Dashboard...`
+        : `Account created for ${email}. Initializing 90-day roadmap...`;
+
+      setTimeout(() => {
+        // In full platform navigation:
+        window.location.href = 'index.html';
+      }, 1200);
+    }
+
+    function handleGoogleSignIn() {
+      const alertBanner = document.getElementById('global-alert');
+      alertBanner.className = 'alert-banner success-mode';
+      alertBanner.style.display = 'flex';
+      document.getElementById('alert-text').textContent = 'Connecting with Google Identity Services... Authenticated as Syed.';
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = prompt("Enter your registered email for a password reset token:", "syed@learninghub.com");
+      if (email) {
+        alert("Password reset instructions have been sent to " + email);
+      }
+    }
+
+    // Layout switcher for Desktop & Mobile viewports
+    function setLayoutMode(mode) {
+      const container = document.getElementById('main-viewport');
+      const btnDesk = document.getElementById('btn-desktop-view');
+      const btnMob = document.getElementById('btn-mobile-view');
+
+      if (mode === 'mobile') {
+        container.classList.add('mobile-preview-mode');
+        btnMob.classList.add('active-preview');
+        btnDesk.classList.remove('active-preview');
+      } else {
+        container.classList.remove('mobile-preview-mode');
+        btnDesk.classList.add('active-preview');
+        btnMob.classList.remove('active-preview');
+      }
+    }
+  </script>
+</body>
+</html>
