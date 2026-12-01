@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   ChevronRight,
   ArrowLeft,
@@ -25,9 +25,13 @@ import { useLearning } from '../context/LearningContext';
 import { ProgressRing } from '../components/ProgressRing';
 import { ModuleIcon } from '../components/IconHelper';
 import { ModuleExplainerPlayer } from '../components/ModuleExplainerPlayer';
+import {
+  EWM_PRESS_BOOK_CHAPTER_COUNT,
+  EwmPressBookGuide,
+} from '../components/EwmPressBookGuide';
 import { LessonItem } from '../data/curriculumData';
 
-type DetailTab = 'overview' | 'topics' | 'tcodes' | 'notes' | 'labs';
+type DetailTab = 'overview' | 'topics' | 'tcodes' | 'notes' | 'labs' | 'book-guide';
 type TopicFilter = 'all' | 'completed' | 'in_progress' | 'locked';
 
 export function ModuleDetailPage() {
@@ -48,6 +52,10 @@ export function ModuleDetailPage() {
   const [topicSearch, setTopicSearch] = useState('');
   const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>({});
   const [completedLabs, setCompletedLabs] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (mod.id !== 'EWM' && activeTab === 'book-guide') setActiveTab('topics');
+  }, [mod.id, activeTab]);
 
   const getEffectiveStatus = (lesson: LessonItem): LessonItem['status'] => {
     if (completedLessonIds[lesson.id]) return 'completed';
@@ -308,6 +316,13 @@ export function ModuleDetailPage() {
               { key: 'topics', label: 'Topics', count: moduleStats.unitLessons.length },
               { key: 'tcodes', label: 'T-codes', count: mod.quickTcodes.length },
               { key: 'notes', label: 'Notes & Cheatsheets', count: mod.notesAndCheatsheets.length },
+              ...(mod.id === 'EWM'
+                ? [{
+                    key: 'book-guide' as const,
+                    label: 'EWM Book Guide',
+                    count: EWM_PRESS_BOOK_CHAPTER_COUNT,
+                  }]
+                : []),
               { key: 'labs', label: 'Practice Labs', count: mod.practiceLabs.length },
             ] as const
           ).map((tab) => {
@@ -718,6 +733,8 @@ export function ModuleDetailPage() {
               </div>
             </div>
           )}
+
+          {activeTab === 'book-guide' && mod.id === 'EWM' && <EwmPressBookGuide />}
 
           {activeTab === 'labs' && (
             <div className="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-4">
