@@ -25,7 +25,7 @@ export function Footer() {
             Learning Hub for Syed
           </span>
           <span className="text-[14px] text-on-surface-variant">
-            3-Month SAP &amp; SAP EWM Level 1 Curriculum
+            SAP EWM-first warehouse management learning
           </span>
         </div>
 
@@ -40,6 +40,12 @@ export function Footer() {
               {link.label}
             </button>
           ))}
+          <a
+            href="./ewm-learning-hub/"
+            className="text-[12px] font-semibold text-primary hover:underline whitespace-nowrap"
+          >
+            EWM learning companion
+          </a>
         </div>
 
         <div className="text-[11px] font-semibold text-on-surface-variant">

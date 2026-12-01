@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Hub for Syed - Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0070F2',
+              navy: '#1D2D3E',
+              secondary: '#354A5F',
+              teal: '#07838F',
+              amber: '#E9730C',
+              purple: '#6C4BC1',
+              green: '#107E3E',
+              lime: '#8CC81E',
+              prayerBg: '#1E1F3A',
+              border: '#E2E8F0',
+              surface: '#F5F6F7'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar and animations */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .prayer-card-shadow {
+      box-shadow: 0 16px 36px -10px rgba(30, 31, 58, 0.45);
+    }
+    .pulse-glow {
+      box-shadow: 0 0 0 0 rgba(0, 112, 242, 0.4);
+      animation: pulse-ring 2s infinite cubic-bezier(0.66, 0, 0, 1);
+    }
+    @keyframes pulse-ring {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 112, 242, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(0, 112, 242, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 112, 242, 0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F5F6F7] text-[#1D2D3E] font-sans antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- TOP APP NAVBAR (Desktop 1440px / Responsive) -->
+  <header class="bg-white border-b border-[#E2E8F0] sticky top-0 z-40 transition-all shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo Mark -->
+      <div class="flex items-center gap-3">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0051B3] via-[#0070F2] to-[#38BDF8] flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+              <path d="M6 6h10"/>
+              <path d="M6 10h10"/>
+              <path d="m14 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-base font-extrabold tracking-tight leading-none text-[#1D2D3E] flex items-center gap-1.5">
+              <span>Learning Hub</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#0070F2] px-1.5 py-0.5 rounded">S/4HANA</span>
+            </div>
+            <div class="text-xs font-semibold text-[#0070F2] leading-tight">for Syed</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden xl:flex items-center space-x-1 font-medium text-sm text-[#475569]">
+        <a href="#home" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">Home</a>
+        <a href="#sap-ewm" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">SAP EWM</a>
+        <a href="#languages" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">Languages</a>
+        <a href="#ai-web" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">AI &amp; Web Dev</a>
+        <a href="#schedule" class="px-3 py-2 rounded-lg text-[#0070F2] bg-blue-50/80 font-bold border-b-2 border-[#0070F2] transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Schedule
+        </a>
+        <a href="#notes" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">Notes</a>
+        <a href="#resources" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">Resources</a>
+        <a href="#progress" class="px-3 py-2 rounded-lg hover:text-[#0070F2] hover:bg-slate-50 transition-colors">Progress</a>
+      </nav>
+
+      <!-- Right Header Status & Profile Avatar -->
+      <div class="flex items-center gap-3">
+        <!-- Live Current Mode & Time Pill -->
+        <div class="hidden md:flex items-center gap-2 bg-slate-100/90 text-slate-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span class="font-mono text-slate-900 font-bold" id="live-clock">10:42 AM</span>
+          <span class="text-slate-400">|</span>
+          <span class="text-[#0070F2] font-medium">Session in progress</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <button class="relative p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors" title="Notifications">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-[#E9730C] rounded-full ring-2 ring-white"></span>
+        </button>
+
+        <!-- User Profile Avatar Pill -->
+        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+          <div class="relative cursor-pointer">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#0070F2] to-[#6C4BC1] p-[2px] shadow-sm">
+              <div class="w-full h-full bg-white rounded-full flex items-center justify-center overflow-hidden">
+                <span class="font-bold text-xs text-[#0070F2]">SM</span>
+              </div>
+            </div>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+          <div class="hidden sm:block text-left">
+            <div class="text-xs font-bold leading-tight text-slate-800">Syed M.</div>
+            <div class="text-[11px] font-medium text-emerald-600 leading-tight">Day 24 • Level 1 Fast Track</div>
+          </div>
+        </div>
+
+        <!-- Mobile Viewport Switcher Banner Button for testing -->
+        <button id="viewport-toggle-btn" onclick="toggleViewportMode()" class="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          📱 390px View
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER CONTAINER (Desktop 1440px Container) -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TOP SCHEDULE BANNER & CONTROLS -->
+    <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E8F0] shadow-sm">
+      
+      <!-- Weekday Tabs & Date Header -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#0070F2] flex items-center justify-center font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#1D2D3E] tracking-tight">Today's Timetable</h1>
+            <p class="text-xs text-slate-500 font-medium">Thursday, 18 December 2025 • Week 4 • 6 Focused Sessions Scheduled</p>
+          </div>
+        </div>
+
+        <!-- Week Day Tabs (Mon to Sun) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" id="weekday-tabs">
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">MON</span>
+            <span>15</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">TUE</span>
+            <span>16</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">WED</span>
+            <span>17</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#0070F2] text-white shadow-sm shadow-blue-500/30 flex flex-col items-center min-w-[56px] ring-2 ring-blue-500/20">
+            <span class="text-[10px] text-blue-100">TODAY</span>
+            <span>18 THU</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">FRI</span>
+            <span>19</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">SAT</span>
+            <span>20</span>
+          </button>
+          <button class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex flex-col items-center min-w-[52px]">
+            <span class="text-[10px] text-slate-400">SUN</span>
+            <span>21</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons & View Mode Toggle (Day / Week) -->
+      <div class="flex items-center gap-3 self-end sm:self-center">
+        <!-- Day / Week Segmented Control -->
+        <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+          <button id="view-day-btn" onclick="setViewMode('day')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-[#0070F2] shadow-sm transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+            Day View
+          </button>
+          <button id="view-week-btn" onclick="setViewMode('week')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+            Week Grid
+          </button>
+        </div>
+
+        <!-- Add Session CTA -->
+        <button onclick="openAddSessionModal()" class="px-4 py-2 bg-[#0070F2] hover:bg-[#005ecb] active:scale-95 text-white text-xs font-bold rounded-xl shadow-sm shadow-blue-500/25 flex items-center gap-2 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          <span>+ Add Session</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MAIN TWO-COLUMN SPLIT (Left 65% / Right 35%) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="schedule-container">
+      
+      <!-- LEFT 65% (8 COLS ON LG): DAILY TIMELINE OR WEEK GRID -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        
+        <!-- DAY VIEW CONTAINER -->
+        <div id="day-view-content" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-sm">
+          
+          <!-- Timeline Control Subhead -->
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+              <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Scheduled Learning Blocks &amp; Daily Prayers</h2>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0070F2]"></span> SAP EWM</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#07838F]"></span> Arabic</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E9730C]"></span> German</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6C4BC1]"></span> AI &amp; Web</span>
+            </div>
+          </div>
+
+          <!-- VERTICAL TIMELINE LIST (4:00 AM to 10:30 PM) -->
+          <div class="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
+            
+            <!-- 1. 04:00 - 05:00 AM | SAP EWM (Completed) -->
+            <div class="relative group">
+              <!-- Timeline node dot -->
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#0070F2] ring-4 ring-white shadow-sm"></div>
+              
+              <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-100 hover:border-blue-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <!-- Checkbox -->
+                  <div class="pt-0.5">
+                    <input type="checkbox" checked class="w-4 h-4 rounded text-[#0070F2] focus:ring-blue-400 cursor-pointer accent-[#0070F2]">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-[#0070F2] bg-blue-100/80 px-2 py-0.5 rounded">04:00 - 05:00 AM</span>
+                      <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">60 mins</span>
+                      <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded flex items-center gap-0.5">✓ Done</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#1D2D3E] mt-1">SAP EWM: Architecture &amp; Deployment Foundation</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Decentralized vs. Embedded S/4HANA EWM, qRFC &amp; Core Interface (CIF) review.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-slate-400 bg-white px-2.5 py-1 rounded-md border border-slate-200">Theory / Reading</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRAYER MARKER: 5:13 AM FAJR -->
+            <div class="relative py-1">
+              <div class="absolute -left-6 sm:-left-8 top-3 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-emerald-500 ring-4 ring-white shadow-sm flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200/60 text-emerald-900 text-xs font-semibold">
+                <span class="font-mono font-bold text-emerald-700">05:13 AM</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="flex items-center gap-1.5 font-bold">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                  Fajr Prayer Marker
+                </span>
+                <span class="text-slate-400 text-[11px] ml-auto">Sunrise at 06:30 AM • Secunderabad</span>
+              </div>
+            </div>
+
+            <!-- 2. 07:00 - 09:00 AM | SAP EWM (Completed) -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#0070F2] ring-4 ring-white shadow-sm"></div>
+              <div class="p-4 rounded-xl bg-blue-50/40 border border-blue-100 hover:border-blue-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input type="checkbox" checked class="w-4 h-4 rounded text-[#0070F2] focus:ring-blue-400 cursor-pointer accent-[#0070F2]">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-[#0070F2] bg-blue-100/80 px-2 py-0.5 rounded">07:00 - 09:00 AM</span>
+                      <span class="text-xs font-bold text-slate-500">120 mins</span>
+                      <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">✓ Completed</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#1D2D3E] mt-1">SAP EWM: Warehouse Org Structure &amp; Master Data</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Storage Types, Sections, Bins (/SCWM/LS01), and Product Master (/SCWM/MAT1).</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-blue-700 bg-white px-2.5 py-1 rounded-md border border-blue-200">Hands-on Lab</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. 10:00 AM - 12:00 PM | SAP EWM (CURRENT RUNNING SESSION) -->
+            <div class="relative group">
+              <!-- Glowing Animated Ring for CURRENT Running Block -->
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3.5 sm:w-4 h-3.5 sm:h-4 rounded-full bg-[#0070F2] ring-4 ring-blue-100 pulse-glow flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+              </div>
+              
+              <div class="p-4 sm:p-5 rounded-xl bg-white border-2 border-[#0070F2] shadow-md shadow-blue-500/10 transition-all relative overflow-hidden">
+                <!-- Running indicator line -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0070F2] via-[#38BDF8] to-[#0070F2]"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div class="flex items-start gap-3.5">
+                    <div class="pt-0.5">
+                      <input type="checkbox" class="w-4 h-4 rounded text-[#0070F2] focus:ring-blue-400 cursor-pointer accent-[#0070F2]">
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold font-mono text-white bg-[#0070F2] px-2 py-0.5 rounded shadow-sm">10:00 AM - 12:00 PM</span>
+                        <!-- Pulsing "Now" Badge -->
+                        <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0070F2] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full animate-pulse">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#0070F2]"></span>
+                          Now Active
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">120 mins</span>
+                      </div>
+                      <h3 class="text-base font-extrabold text-[#1D2D3E] mt-1.5">SAP EWM: Inbound Process &amp; Directed Putaway</h3>
+                      <p class="text-xs text-slate-600 mt-1">Purchase Order (ME21N) → Inbound Delivery (VL31N) → /SCWM/PRDI Goods Receipt → Deconsolidation &amp; Warehouse Orders (WO).</p>
+                    </div>
+                  </div>
+
+                  <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                    <span class="text-xs font-bold text-[#0070F2] bg-blue-50 border border-blue-200 px-3 py-1 rounded-lg">High Priority</span>
+                    <span class="text-[11px] font-mono text-slate-500">42m elapsed</span>
+                  </div>
+                </div>
+
+                <!-- Live Progress Bar for the running block -->
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+                    <span class="flex items-center gap-1.5 font-semibold text-[#0070F2]">
+                      <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                      In-Progress Pace (35%)
+                    </span>
+                    <span class="font-mono text-slate-700 font-bold">78 mins remaining</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-[#0070F2] to-[#38BDF8] h-2 rounded-full transition-all duration-500" style="width: 35%"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 4. 12:00 - 12:30 PM | Dhuhr Prayer Break (Green) -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-emerald-600 ring-4 ring-white shadow-sm"></div>
+              <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 hover:border-emerald-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-400 cursor-pointer accent-emerald-600">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">12:00 - 12:30 PM</span>
+                      <span class="text-xs font-bold text-emerald-700">30 mins</span>
+                      <span class="text-[10px] font-bold text-emerald-800 bg-emerald-200/70 px-2 py-0.5 rounded-full">Prayer &amp; Lunch Break</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-emerald-950 mt-1">Dhuhr Prayer Break &amp; Rest</h3>
+                    <p class="text-xs text-emerald-800/80 mt-0.5">Congregational prayer at 12:05 PM, mindful break, nutrition &amp; recharge.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-emerald-700 bg-white px-2.5 py-1 rounded-md border border-emerald-200">Prayer Block</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. 12:30 - 1:00 PM | SAP EWM -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#0070F2] ring-4 ring-white shadow-sm"></div>
+              <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-blue-200 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input type="checkbox" class="w-4 h-4 rounded text-[#0070F2] focus:ring-blue-400 cursor-pointer accent-[#0070F2]">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-[#0070F2] bg-blue-50 px-2 py-0.5 rounded border border-blue-100">12:30 - 01:00 PM</span>
+                      <span class="text-xs font-bold text-slate-500">30 mins</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#1D2D3E] mt-1">SAP EWM: Putaway Strategy Flashcards &amp; T-Codes</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Review /SCWM/MON warehouse monitor queries and handling unit (HU) creation.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">Flashcards</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. 2:00 - 3:00 PM | Arabic (Teal #07838F) -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#07838F] ring-4 ring-white shadow-sm"></div>
+              <div class="p-4 rounded-xl bg-teal-50/40 border border-teal-100 hover:border-teal-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input type="checkbox" class="w-4 h-4 rounded text-[#07838F] focus:ring-teal-400 cursor-pointer accent-[#07838F]">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-[#07838F] bg-teal-100/70 px-2 py-0.5 rounded">02:00 - 03:00 PM</span>
+                      <span class="text-xs font-bold text-teal-700">60 mins</span>
+                      <span class="text-[10px] font-bold text-teal-800 bg-teal-100 px-1.5 py-0.5 rounded">🌙 Language Track</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#1D2D3E] mt-1">Arabic: Madinah Book 2 (Lessons 4-5) &amp; Vocabulary</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Verb conjugations (Past &amp; Present tense), dual noun forms, conversational drills.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-[#07838F] bg-white px-2.5 py-1 rounded-md border border-teal-200">Arabic Grammar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRAYER MARKER: 3:17 PM ASR -->
+            <div class="relative py-1">
+              <div class="absolute -left-6 sm:-left-8 top-3 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-emerald-500 ring-4 ring-white shadow-sm flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+              </div>
+              <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200/60 text-emerald-900 text-xs font-semibold">
+                <span class="font-mono font-bold text-emerald-700">03:17 PM</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="flex items-center gap-1.5 font-bold">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                  Asr Prayer Marker
+                </span>
+                <span class="text-slate-400 text-[11px] ml-auto">Afternoon pause &amp; tea</span>
+              </div>
+            </div>
+
+            <!-- 7. 4:00 - 4:30 PM | German (Amber #E9730C) -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#E9730C] ring-4 ring-white shadow-sm"></div>
+              <div class="p-4 rounded-xl bg-amber-50/40 border border-amber-100 hover:border-amber-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="pt-0.5">
+                    <input type="checkbox" class="w-4 h-4 rounded text-[#E9730C] focus:ring-amber-400 cursor-pointer accent-[#E9730C]">
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold font-mono text-[#E9730C] bg-amber-100/70 px-2 py-0.5 rounded">04:00 - 04:30 PM</span>
+                      <span class="text-xs font-bold text-amber-700">30 mins</span>
+                      <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🥨 A1 German</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#1D2D3E] mt-1">German: Modalverben &amp; Daily Logistics Phrases</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">können, müssen, wollen practice + 20 Anki vocabulary cards review.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <span class="text-[11px] font-semibold text-[#E9730C] bg-white px-2.5 py-1 rounded-md border border-amber-200">Speaking &amp; Anki</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRAYER MARKERS: 5:40 PM MAGHRIB & 6:57 PM ISHA -->
+            <div class="relative py-1 space-y-2">
+              <!-- Maghrib -->
+              <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200/60 text-emerald-900 text-xs font-semibold relative">
+                <div class="absolute -left-6 sm:-left-8 top-3 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-emerald-500 ring-4 ring-white shadow-sm"></div>
+                <span class="font-mono font-bold text-emerald-700">05:40 PM</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="flex items-center gap-1.5 font-bold">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                  Maghrib Prayer Marker
+                </span>
+                <span class="text-slate-400 text-[11px] ml-auto">Sunset prayer &amp; reflection</span>
+              </div>
+
+              <!-- Isha -->
+              <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200/60 text-emerald-900 text-xs font-semibold relative">
+                <div class="absolute -left-6 sm:-left-8 top-3 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-emerald-500 ring-4 ring-white shadow-sm"></div>
+                <span class="font-mono font-bold text-emerald-700">06:57 PM</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="flex items-center gap-1.5 font-bold">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                  Isha Prayer Marker
+                </span>
+                <span class="text-slate-400 text-[11px] ml-auto">Night prayer before evening sprint</span>
+              </div>
+            </div>
+
+            <!-- 8. 7:00 - 10:00 PM | AI/ML & Full-Stack Web Dev (Purple #6C4BC1, Split into Two Editable Sub-slots) -->
+            <div class="relative group">
+              <div class="absolute -left-6 sm:-left-8 top-4 w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#6C4BC1] ring-4 ring-white shadow-sm"></div>
+              
+              <div class="p-4 sm:p-5 rounded-xl bg-purple-50/40 border border-purple-200 hover:border-purple-300 transition-all flex flex-col gap-3.5">
+                
+                <!-- Main Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-purple-100">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-xs font-bold font-mono text-white bg-[#6C4BC1] px-2 py-0.5 rounded">07:00 - 10:00 PM</span>
+                    <span class="text-xs font-bold text-[#6C4BC1]">180 mins total</span>
+                    <span class="text-[10px] font-bold text-purple-900 bg-purple-100 px-2 py-0.5 rounded-full">🧠 Dual Tech Track</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-purple-700 font-semibold">User Editable Split:</span>
+                    <button onclick="toggleSlotEdit()" class="text-[11px] font-bold text-[#6C4BC1] bg-white border border-purple-200 hover:bg-purple-50 px-2 py-0.5 rounded transition-colors flex items-center gap-1">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                      Edit Sub-Slots
+                    </button>
+                  </div>
+                </div>
+
+                <!-- SUB-SLOT 1: AI/ML Track (7:00 - 8:30 PM) -->
+                <div class="p-3.5 rounded-lg bg-white border border-purple-100/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" class="w-4 h-4 mt-0.5 rounded text-[#6C4BC1] focus:ring-purple-400 cursor-pointer accent-[#6C4BC1]">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono font-bold text-[#6C4BC1] bg-purple-50 px-1.5 py-0.5 rounded">07:00 - 08:30 PM (90m)</span>
+                        <span class="text-[11px] font-bold text-slate-700">Sub-Slot A: AI &amp; Machine Learning</span>
+                      </div>
+                      <p class="text-xs text-slate-600 mt-1" id="subslot-a-desc">LLM Prompt Engineering, RAG Architectures, Vector Embeddings with Python &amp; LangChain.</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-100 shrink-0 self-end sm:self-center">Hands-on Code</span>
+                </div>
+
+                <!-- SUB-SLOT 2: Full-Stack Web Development (8:30 - 10:00 PM) -->
+                <div class="p-3.5 rounded-lg bg-white border border-purple-100/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" class="w-4 h-4 mt-0.5 rounded text-[#6C4BC1] focus:ring-purple-400 cursor-pointer accent-[#6C4BC1]">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono font-bold text-[#6C4BC1] bg-purple-50 px-1.5 py-0.5 rounded">08:30 - 10:00 PM (90m)</span>
+                        <span class="text-[11px] font-bold text-slate-700">Sub-Slot B: Full-Stack Web Development</span>
+                      </div>
+                      <p class="text-xs text-slate-600 mt-1" id="subslot-b-desc">Building Learning Hub for Syed project components, API integration &amp; responsive UI styling.</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-100 shrink-0 self-end sm:self-center">Project Build</span>
+                </div>
+
+                <!-- Bedtime / Night Wind Down indicator -->
+                <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+                  <span>10:00 - 10:30 PM: Day Recap, Journaling &amp; Sleep prep</span>
+                  <span class="font-mono text-emerald-600 font-semibold">Goal: 7.5 hrs sleep</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- WEEK GRID VIEW CONTAINER (Hidden by default, toggled via View Switcher) -->
+        <div id="week-view-content" class="hidden bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base font-extrabold text-[#1D2D3E]">Weekly Schedule Matrix (Week 4)</h2>
+              <p class="text-xs text-slate-500">Color-coded time distribution across all 7 days.</p>
+            </div>
+            <div class="text-xs font-bold text-[#0070F2] bg-blue-50 px-2.5 py-1 rounded-lg">Total Target: 42.5 hrs/week</div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                  <th class="p-2.5 font-bold">Time Window</th>
+                  <th class="p-2.5 font-bold text-center">Mon</th>
+                  <th class="p-2.5 font-bold text-center">Tue</th>
+                  <th class="p-2.5 font-bold text-center">Wed</th>
+                  <th class="p-2.5 font-bold text-center bg-blue-50/70 text-[#0070F2]">Thu (Today)</th>
+                  <th class="p-2.5 font-bold text-center">Fri</th>
+                  <th class="p-2.5 font-bold text-center">Sat</th>
+                  <th class="p-2.5 font-bold text-center">Sun</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">04:00 - 05:00 AM</td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-[#0070F2] text-white font-bold py-1 rounded shadow-xs">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-slate-100 text-slate-500 font-semibold py-1 rounded">Review</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-emerald-600 font-bold">05:13 AM Fajr</td>
+                  <td colspan="7" class="p-1.5 text-center bg-emerald-50 text-emerald-800 font-semibold rounded">Fajr Prayer &amp; Morning Quran Recitation</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">07:00 - 09:00 AM</td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-[#0070F2] text-white font-bold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">Mock Exam</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">Weekly Retrospective</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">10:00 - 12:00 PM</td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM Lab</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM Lab</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM Lab</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-blue-600 text-white font-bold py-1 rounded ring-2 ring-blue-300">Active Now</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">SAP EWM Lab</span></td>
+                  <td class="p-2 text-center"><span class="block bg-blue-100 text-[#0070F2] font-semibold py-1 rounded">Config Drills</span></td>
+                  <td class="p-2 text-center"><span class="block bg-slate-100 text-slate-500 font-semibold py-1 rounded">Buffer Time</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-emerald-600 font-bold">12:00 - 12:30 PM</td>
+                  <td colspan="7" class="p-1.5 text-center bg-emerald-50 text-emerald-800 font-semibold">Dhuhr Prayer &amp; Lunch</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">02:00 - 03:00 PM</td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Arabic</span></td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Arabic</span></td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Arabic</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-teal-600 text-white font-bold py-1 rounded">Arabic</span></td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Jummah / Arabic</span></td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Arabic Vocab</span></td>
+                  <td class="p-2 text-center"><span class="block bg-teal-100 text-[#07838F] font-semibold py-1 rounded">Speaking Club</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">04:00 - 04:30 PM</td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-[#E9730C] text-white font-bold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">German</span></td>
+                  <td class="p-2 text-center"><span class="block bg-amber-100 text-[#E9730C] font-semibold py-1 rounded">Podcast</span></td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-mono text-slate-500 font-semibold">07:00 - 10:00 PM</td>
+                  <td class="p-2 text-center"><span class="block bg-purple-100 text-[#6C4BC1] font-semibold py-1 rounded">AI + Web</span></td>
+                  <td class="p-2 text-center"><span class="block bg-purple-100 text-[#6C4BC1] font-semibold py-1 rounded">AI + Web</span></td>
+                  <td class="p-2 text-center"><span class="block bg-purple-100 text-[#6C4BC1] font-semibold py-1 rounded">AI + Web</span></td>
+                  <td class="p-2 text-center bg-blue-50/40"><span class="block bg-[#6C4BC1] text-white font-bold py-1 rounded">AI + Web</span></td>
+                  <td class="p-2 text-center"><span class="block bg-purple-100 text-[#6C4BC1] font-semibold py-1 rounded">AI + Web</span></td>
+                  <td class="p-2 text-center"><span class="block bg-purple-100 text-[#6C4BC1] font-semibold py-1 rounded">Project Hackathon</span></td>
+                  <td class="p-2 text-center"><span class="block bg-slate-100 text-slate-500 font-semibold py-1 rounded">Planning</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT 35% (4 COLS ON LG): SIDEBAR WIDGETS -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+
+        <!-- 1) PRAYER TIMINGS WIDGET (EXACT SPECIFICATION) -->
+        <div class="bg-[#1E1F3A] text-white rounded-[20px] p-5 sm:p-6 prayer-card-shadow relative overflow-hidden border border-indigo-950/40">
+          
+          <!-- Subtle background glow -->
+          <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#8CC81E]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <!-- Small green logo tile -->
+              <div class="w-8 h-8 rounded-lg bg-[#8CC81E] flex items-center justify-center text-[#1E1F3A] shadow-md shadow-lime-500/20">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white tracking-tight leading-snug">Prayer Timings</h3>
+                <div class="text-[11px] text-[#C4B5FD] font-medium flex items-center gap-2">
+                  <span>20 Jumada II 1448</span>
+                  <span class="text-indigo-400">•</span>
+                  <span class="flex items-center gap-1 text-slate-300">
+                    <svg class="w-3 h-3 text-[#8CC81E]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                    Secunderabad
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bell/Mute Icon Button at Top Right -->
+            <button onclick="togglePrayerAudio()" id="prayer-audio-btn" class="p-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition-colors" title="Toggle Adhan Notifications">
+              <svg class="w-4 h-4 text-[#C4B5FD]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            </button>
+          </div>
+
+          <!-- Lime-Green (#8CC81E) Pill Split in Two -->
+          <div class="bg-[#8CC81E] text-[#1E1F3A] rounded-2xl p-3.5 mb-5 flex items-center justify-between shadow-md shadow-lime-900/30">
+            <!-- Left Side: Moon-cloud icon with "Next Prayer / FAJR" -->
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-[#1E1F3A]/15 flex items-center justify-center text-[#1E1F3A]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#1E1F3A]/80 leading-none">Next Prayer</div>
+                <div class="text-sm font-black tracking-tight leading-tight mt-0.5">DHUHR</div>
+              </div>
+            </div>
+
+            <!-- Right Side: Big "12:05" with "Fajr ended • 1h 23m until Dhuhr" -->
+            <div class="text-right">
+              <div class="text-2xl font-black font-mono leading-none tracking-tight">12:05</div>
+              <div class="text-[10px] font-bold text-[#1E1F3A]/80 mt-0.5">in 1h 23m</div>
+            </div>
+          </div>
+
+          <!-- List of Prayer Rows with Thin Dividers -->
+          <div class="space-y-1.5 text-xs">
+            
+            <!-- Fajr -->
+            <div class="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                <span class="font-medium">Fajr</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono font-semibold text-slate-300">05:13 AM</span>
+                <span class="text-[10px] text-emerald-400 font-semibold">Done</span>
+              </div>
+            </div>
+            <div class="border-t border-white/5"></div>
+
+            <!-- Sunrise -->
+            <div class="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                <span class="font-medium">Sunrise</span>
+              </div>
+              <span class="font-mono font-semibold text-slate-400">06:30 AM</span>
+            </div>
+            <div class="border-t border-white/5"></div>
+
+            <!-- Dhuhr (NEXT PRAYER - HIGHLIGHTED WITH LIME-GREEN ROUNDED BAR) -->
+            <div class="flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#8CC81E]/20 border border-[#8CC81E]/40 text-[#8CC81E] font-bold shadow-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#8CC81E] animate-ping"></span>
+                <span class="text-white font-bold">Dhuhr (Next)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-black text-white text-sm">12:05 PM</span>
+                <span class="text-[10px] bg-[#8CC81E] text-[#1E1F3A] font-extrabold px-1.5 py-0.2 rounded">Upcoming</span>
+              </div>
+            </div>
+            <div class="border-t border-white/5"></div>
+
+            <!-- Asr -->
+            <div class="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                <span class="font-medium">Asr</span>
+              </div>
+              <span class="font-mono font-semibold text-slate-200">03:17 PM</span>
+            </div>
+            <div class="border-t border-white/5"></div>
+
+            <!-- Maghrib -->
+            <div class="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                <span class="font-medium">Maghrib</span>
+              </div>
+              <span class="font-mono font-semibold text-slate-200">05:40 PM</span>
+            </div>
+            <div class="border-t border-white/5"></div>
+
+            <!-- Isha -->
+            <div class="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                <span class="font-medium">Isha</span>
+              </div>
+              <span class="font-mono font-semibold text-slate-200">06:57 PM</span>
+            </div>
+
+          </div>
+
+          <!-- Bottom Hijri Hadith / Note -->
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-[#C4B5FD]/70">
+            <span>Qibla: 288° WNW</span>
+            <span class="hover:text-white cursor-pointer transition-colors">Prayer Settings →</span>
+          </div>
+
+        </div>
+
+        <!-- 2) "STUDY HOURS TODAY" DONUT CHART (SPLIT BY SUBJECT, SAP EWM LARGEST) -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-[#1D2D3E]">Study Hours Today</h3>
+            <span class="text-xs font-extrabold text-[#0070F2] bg-blue-50 px-2 py-0.5 rounded">6.5 hrs Planned</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-6 py-2">
+            <!-- SVG Donut Chart with CSS Conic Gradient & Custom Paths -->
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                <!-- Background track -->
+                <path class="text-slate-100" stroke-width="4.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <!-- SAP EWM (4.5 hrs = ~69%) #0070F2 -->
+                <path class="text-[#0070F2]" stroke-dasharray="65, 100" stroke-width="4.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <!-- Arabic (1 hr = 15%) #07838F -->
+                <path class="text-[#07838F]" stroke-dasharray="15, 100" stroke-dashoffset="-66" stroke-width="4.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <!-- German (0.5 hr = ~8%) #E9730C -->
+                <path class="text-[#E9730C]" stroke-dasharray="8, 100" stroke-dashoffset="-82" stroke-width="4.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <!-- AI / Web (3 hrs night slot = proportion) #6C4BC1 -->
+                <path class="text-[#6C4BC1]" stroke-dasharray="10, 100" stroke-dashoffset="-91" stroke-width="4.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+              <!-- Center Metric Text -->
+              <div class="absolute flex flex-col items-center justify-center text-center">
+                <span class="text-xl font-extrabold text-[#1D2D3E] font-mono leading-none">6.5h</span>
+                <span class="text-[10px] text-slate-400 font-semibold mt-0.5">Total Today</span>
+              </div>
+            </div>
+
+            <!-- Legend with percentages -->
+            <div class="flex flex-col gap-1.5 text-xs">
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0070F2]"></span> <span class="font-medium text-slate-700">SAP EWM</span></span>
+                <span class="font-bold text-slate-900 font-mono">4.5h (60%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6C4BC1]"></span> <span class="font-medium text-slate-700">AI / Web</span></span>
+                <span class="font-bold text-slate-900 font-mono">3.0h (25%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#07838F]"></span> <span class="font-medium text-slate-700">Arabic</span></span>
+                <span class="font-bold text-slate-900 font-mono">1.0h (10%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E9730C]"></span> <span class="font-medium text-slate-700">German</span></span>
+                <span class="font-bold text-slate-900 font-mono">0.5h (5%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3) "3-MONTH GOAL" PROGRESS: DAY X OF 90 + SAP EWM LEVEL 1 % -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-[#1D2D3E]">3-Month Fast-Track Goal</h3>
+              <p class="text-[11px] text-slate-500">Target: S/4HANA EWM Level 1 Certified</p>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-extrabold text-[#0070F2] font-mono">Day 24 <span class="text-slate-400 font-normal">/ 90</span></div>
+              <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">On Schedule</span>
+            </div>
+          </div>
+
+          <!-- Overall 90-day progress bar -->
+          <div class="mb-4">
+            <div class="flex items-center justify-between text-xs text-slate-600 mb-1 font-semibold">
+              <span>90-Day Trajectory</span>
+              <span class="font-mono text-slate-800">26.6% Complete</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-[#0070F2] h-2 rounded-full" style="width: 26.6%"></div>
+            </div>
+          </div>
+
+          <!-- SAP EWM Level 1 Module Exam Readiness Specific Percentage -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#0070F2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                SAP EWM Level 1 Mastery
+              </span>
+              <span class="font-mono font-bold text-[#0070F2]">68%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden mb-2">
+              <div class="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full" style="width: 68%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500">Inbound &amp; Storage done; next: Wave Picking &amp; RF Framework (/SCWM/RFUI).</p>
+          </div>
+        </div>
+
+        <!-- 4) QUICK LINKS: NOTES & RESOURCES -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-[#1D2D3E] mb-3">Quick Study Shortcuts</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="#notes" class="p-3 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-200 transition-all flex flex-col gap-1 group">
+              <div class="w-7 h-7 rounded-lg bg-blue-100 text-[#0070F2] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800">Study Notes</span>
+              <span class="text-[10px] text-slate-400">14 saved cheatsheets</span>
+            </a>
+
+            <a href="#resources" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-200 transition-all flex flex-col gap-1 group">
+              <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <span class="text-xs font-bold text-slate-800">Resources</span>
+              <span class="text-[10px] text-slate-400">PDFs, T-Codes &amp; Lab</span>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- MOBILE VIEWPORT PREVIEW CONTAINER (390PX EMULATION DRAWER OR INLINE VIEW) -->
+  <div id="mobile-390-drawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-[390px] h-[92vh] max-h-[844px] bg-[#F5F6F7] rounded-[36px] border-4 border-slate-800 shadow-2xl flex flex-col overflow-hidden relative">
+      
+      <!-- Mobile Notch / Header bar -->
+      <div class="bg-white px-5 pt-3 pb-2 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <span class="text-xs font-bold font-mono">09:41</span>
+        <div class="w-20 h-4 bg-slate-900 rounded-full"></div>
+        <button onclick="toggleViewportMode()" class="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded">Close</button>
+      </div>
+
+      <!-- Scrollable Mobile Content -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        
+        <!-- Mobile Sticky Collapsible Prayer Widget (Collapsed by default, expandable) -->
+        <div class="bg-[#1E1F3A] text-white rounded-2xl p-4 prayer-card-shadow border border-indigo-950">
+          <div class="flex items-center justify-between" onclick="toggleMobilePrayerExpand()" class="cursor-pointer">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#8CC81E] animate-ping"></span>
+              <div>
+                <span class="text-[10px] text-[#C4B5FD] font-extrabold uppercase">Next: Dhuhr</span>
+                <div class="text-base font-black font-mono leading-none">12:05 PM</div>
+              </div>
+            </div>
+            <div class="text-right flex items-center gap-2">
+              <span class="text-xs font-bold text-[#8CC81E] bg-[#8CC81E]/20 px-2 py-0.5 rounded">in 1h 23m</span>
+              <span id="mobile-prayer-chevron" class="text-[#C4B5FD] text-xs">▼</span>
+            </div>
+          </div>
+
+          <!-- Collapsible content -->
+          <div id="mobile-prayer-details" class="hidden mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-[#C4B5FD]">
+            <div class="flex justify-between"><span>Fajr</span><span class="font-mono">05:13 AM (✓)</span></div>
+            <div class="flex justify-between"><span>Sunrise</span><span class="font-mono">06:30 AM</span></div>
+            <div class="flex justify-between font-bold text-[#8CC81E]"><span>Dhuhr</span><span class="font-mono">12:05 PM</span></div>
+            <div class="flex justify-between"><span>Asr</span><span class="font-mono">03:17 PM</span></div>
+            <div class="flex justify-between"><span>Maghrib</span><span class="font-mono">05:40 PM</span></div>
+            <div class="flex justify-between"><span>Isha</span><span class="font-mono">06:57 PM</span></div>
+          </div>
+        </div>
+
+        <!-- Mobile Active Block Card -->
+        <div class="p-4 rounded-2xl bg-white border-2 border-[#0070F2] shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold text-[#0070F2] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">ACTIVE NOW</span>
+            <span class="text-xs font-mono font-bold text-[#0070F2]">10:00 - 12:00</span>
+          </div>
+          <h4 class="text-sm font-bold text-[#1D2D3E]">SAP EWM: Inbound Process &amp; Putaway</h4>
+          <p class="text-xs text-slate-500 mt-1">PO → Inbound Delivery → /SCWM/PRDI Goods Receipt.</p>
+          <div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+            <div class="bg-[#0070F2] h-1.5 rounded-full" style="width: 35%"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Timeline cards summary -->
+        <div class="space-y-2">
+          <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-800">12:00 PM • Dhuhr Prayer Break</div>
+                <div class="text-[10px] text-slate-400">30 mins recharge</div>
+              </div>
+            </div>
+            <input type="checkbox" class="w-4 h-4 rounded text-emerald-600">
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#07838F]"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-800">02:00 PM • Arabic (Madinah Bk 2)</div>
+                <div class="text-[10px] text-slate-400">60 mins grammar drills</div>
+              </div>
+            </div>
+            <input type="checkbox" class="w-4 h-4 rounded text-[#07838F]">
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#E9730C]"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-800">04:00 PM • German (A1 Verbs)</div>
+                <div class="text-[10px] text-slate-400">30 mins speaking &amp; Anki</div>
+              </div>
+            </div>
+            <input type="checkbox" class="w-4 h-4 rounded text-[#E9730C]">
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#6C4BC1]"></span>
+              <div>
+                <div class="text-xs font-bold text-slate-800">07:00 PM • AI/ML &amp; Web Dev</div>
+                <div class="text-[10px] text-slate-400">180 mins split project session</div>
+              </div>
+            </div>
+            <input type="checkbox" class="w-4 h-4 rounded text-[#6C4BC1]">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating "+" Button on Mobile -->
+      <button onclick="openAddSessionModal()" class="absolute bottom-16 right-5 w-12 h-12 rounded-full bg-[#0070F2] text-white flex items-center justify-center shadow-lg shadow-blue-500/40 text-xl font-bold active:scale-95 transition-transform z-20">
+        +
+      </button>
+
+      <!-- Mobile Bottom Tab Bar (Home, Schedule, Learn, Notes, Profile) -->
+      <div class="bg-white border-t border-slate-200 h-14 flex items-center justify-around px-2 shrink-0 z-10 text-[10px] font-bold text-slate-500">
+        <a href="#home" class="flex flex-col items-center gap-0.5 hover:text-[#0070F2]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#schedule" class="flex flex-col items-center gap-0.5 text-[#0070F2]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Schedule</span>
+        </a>
+        <a href="#learn" class="flex flex-col items-center gap-0.5 hover:text-[#0070F2]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Learn</span>
+        </a>
+        <a href="#notes" class="flex flex-col items-center gap-0.5 hover:text-[#0070F2]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span>Notes</span>
+        </a>
+        <a href="#profile" class="flex flex-col items-center gap-0.5 hover:text-[#0070F2]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span>Profile</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD SESSION MODAL DIALOG -->
+  <div id="add-session-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 class="text-base font-bold text-slate-800">Add New Learning Session</h3>
+        <button onclick="closeAddSessionModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+      </div>
+
+      <form onsubmit="handleSessionSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Subject / Track</label>
+          <select id="modal-subject" class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800 font-medium focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <option value="sap-ewm">SAP EWM (#0070F2 Primary Blue)</option>
+            <option value="arabic">Arabic (#07838F Teal)</option>
+            <option value="german">German (#E9730C Amber)</option>
+            <option value="ai-web">AI/ML &amp; Web Dev (#6C4BC1 Purple)</option>
+            <option value="break">Prayer &amp; Personal Break (Green)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Start Time</label>
+            <input type="time" value="13:00" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-slate-800">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">End Time</label>
+            <input type="time" value="14:00" class="w-full p-2.5 rounded-lg border border-slate-200 font-mono text-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Topic / Notes</label>
+          <input type="text" placeholder="e.g. Wave Management & Picking Strategies" class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddSessionModal()" class="px-3.5 py-2 text-slate-600 font-bold hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-[#0070F2] text-white font-bold rounded-lg shadow-sm hover:bg-blue-600">Save to Timetable</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT SUB-SLOT MODAL -->
+  <div id="subslot-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 class="text-base font-bold text-purple-900">Customize Evening Sub-Slots (7-10 PM)</h3>
+        <button onclick="toggleSlotEdit()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Sub-Slot A Topic (07:00 - 08:30 PM)</label>
+          <input id="input-subslot-a" type="text" value="LLM Prompt Engineering, RAG Architectures, Vector Embeddings with Python & LangChain" class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Sub-Slot B Topic (08:30 - 10:00 PM)</label>
+          <input id="input-subslot-b" type="text" value="Building Learning Hub for Syed project components, API integration & responsive UI styling" class="w-full p-2.5 rounded-lg border border-slate-200 text-slate-800">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button onclick="toggleSlotEdit()" class="px-3.5 py-2 text-slate-600 font-bold hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button onclick="saveSubslots()" class="px-4 py-2 bg-[#6C4BC1] text-white font-bold rounded-lg shadow-sm hover:bg-purple-700">Update Sub-Slots</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT CONTROLLERS -->
+  <script>
+    // Live Clock Updater
+    function updateLiveClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.innerText = `${hours}:${minutes} ${ampm}`;
+      }
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    // View Switcher (Day vs Week View)
+    function setViewMode(mode) {
+      const dayView = document.getElementById('day-view-content');
+      const weekView = document.getElementById('week-view-content');
+      const dayBtn = document.getElementById('view-day-btn');
+      const weekBtn = document.getElementById('view-week-btn');
+
+      if (mode === 'day') {
+        dayView.classList.remove('hidden');
+        weekView.classList.add('hidden');
+        dayBtn.className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-[#0070F2] shadow-sm transition-all flex items-center gap-1.5";
+        weekBtn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5";
+      } else {
+        dayView.classList.add('hidden');
+        weekView.classList.remove('hidden');
+        weekBtn.className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-white text-[#0070F2] shadow-sm transition-all flex items-center gap-1.5";
+        dayBtn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5";
+      }
+    }
+
+    // Modal Handlers
+    function openAddSessionModal() {
+      document.getElementById('add-session-modal').classList.remove('hidden');
+    }
+    function closeAddSessionModal() {
+      document.getElementById('add-session-modal').classList.add('hidden');
+    }
+    function handleSessionSubmit(e) {
+      e.preventDefault();
+      alert('New session added to your schedule!');
+      closeAddSessionModal();
+    }
+
+    // Subslot Edit Handlers
+    function toggleSlotEdit() {
+      const modal = document.getElementById('subslot-modal');
+      modal.classList.toggle('hidden');
+    }
+    function saveSubslots() {
+      const a = document.getElementById('input-subslot-a').value;
+      const b = document.getElementById('input-subslot-b').value;
+      document.getElementById('subslot-a-desc').innerText = a;
+      document.getElementById('subslot-b-desc').innerText = b;
+      toggleSlotEdit();
+    }
+
+    // Mobile Viewport Preview Toggle
+    function toggleViewportMode() {
+      const drawer = document.getElementById('mobile-390-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Mobile Prayer Collapsible
+    function toggleMobilePrayerExpand() {
+      const details = document.getElementById('mobile-prayer-details');
+      const chevron = document.getElementById('mobile-prayer-chevron');
+      if (details.classList.contains('hidden')) {
+        details.classList.remove('hidden');
+        chevron.innerText = '▲';
+      } else {
+        details.classList.add('hidden');
+        chevron.innerText = '▼';
+      }
+    }
+
+    // Toggle Prayer Audio Alert
+    let prayerAudioEnabled = false;
+    function togglePrayerAudio() {
+      prayerAudioEnabled = !prayerAudioEnabled;
+      const btn = document.getElementById('prayer-audio-btn');
+      if (prayerAudioEnabled) {
+        btn.classList.add('text-[#8CC81E]', 'bg-white/20');
+        alert('Adhan notifications enabled for Secunderabad prayer times.');
+      } else {
+        btn.classList.remove('text-[#8CC81E]', 'bg-white/20');
+      }
+    }
+  </script>
+</body>
+</html>

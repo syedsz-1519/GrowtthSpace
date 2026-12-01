@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SAP EWM Visual Overview — Learning Hub</title>
+  <!-- Google Fonts: Inter & 72 fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      /* SAP Horizon Official Color Palette */
+      --sap-blue-primary: #0A6ED1;
+      --sap-blue-dark: #004F9E;
+      --sap-blue-light: #EFF4FF;
+      --sap-teal: #07838F;
+      --sap-teal-light: #E0F5F7;
+      --sap-amber: #E9730C;
+      --sap-amber-light: #FFF4E5;
+      --sap-navy: #1D2D3E;
+      --sap-slate: #5A6E85;
+      --sap-gray-bg: #F5F6F7;
+      --sap-surface: #FFFFFF;
+      --sap-border: #DDE2E8;
+      --sap-border-subtle: #EEF1F4;
+      --sap-shadow-lg: 0 12px 36px rgba(29, 45, 62, 0.08), 0 4px 12px rgba(29, 45, 62, 0.04);
+      --sap-shadow-card: 0 8px 24px rgba(10, 110, 209, 0.07), 0 2px 6px rgba(29, 45, 62, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0B1B2B; /* Cinema backdrop */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--sap-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Video Frame Stage (Adaptive 9:16 Reel or 16:9 Landscape Screen) */
+    #video-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100%;
+      max-height: 100%;
+      background: var(--sap-gray-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    }
+
+    /* For desktop screens, constrain to elegant mobile reel proportions if portrait mode preferred or expand smoothly */
+    @media (min-width: 768px) and (orientation: landscape) {
+      #video-viewport {
+        width: min(540px, 92vw);
+        height: min(960px, 96vh);
+        border-radius: 24px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    /* Ambient Subtle Grid & Motion Background */
+    .viewport-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(10, 110, 209, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(7, 131, 143, 0.04) 0%, transparent 40%),
+        linear-gradient(to right, rgba(221, 226, 232, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(221, 226, 232, 0.35) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Subtle Broadcast Channel Header (Zero Player Scrubbers) */
+    .broadcast-chrome {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .badge-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sap-border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sap-blue-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #107E3E;
+      box-shadow: 0 0 0 3px rgba(16, 126, 62, 0.2);
+      animation: livePulse 2s infinite ease-in-out;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    .broadcast-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sap-border);
+    }
+
+    .broadcast-brand span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sap-navy);
+      letter-spacing: -0.2px;
+    }
+
+    .broadcast-brand .tag {
+      background: var(--sap-blue-light);
+      color: var(--sap-blue-primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    /* Live Voice Subtitle Bar at Bottom (Reel Caption Style) */
+    .caption-ticker {
+      position: absolute;
+      bottom: 24px;
+      left: 18px;
+      right: 18px;
+      background: rgba(29, 45, 62, 0.94);
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .soundwave-icon {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .soundwave-bar {
+      width: 3px;
+      height: 100%;
+      background: #00D4FF;
+      border-radius: 2px;
+      animation: soundwave 1.2s infinite ease-in-out;
+    }
+    .soundwave-bar:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+    .soundwave-bar:nth-child(3) { animation-delay: 0.4s; height: 85%; }
+    .soundwave-bar:nth-child(4) { animation-delay: 0.1s; height: 40%; }
+
+    @keyframes soundwave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    .caption-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #F8FAFC;
+      letter-spacing: -0.1px;
+    }
+
+    /* Scene Container Layer */
+    #scenes-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      z-index: 10;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 72px 20px 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Typography & Visual Component Architecture */
+    .scene-header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .scene-pretitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      color: var(--sap-blue-primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .scene-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--sap-navy);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .scene-subtitle {
+      font-size: 13px;
+      color: var(--sap-slate);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Cards & Comparison Columns */
+    .grid-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .flow-card {
+      background: var(--sap-surface);
+      border: 1px solid var(--sap-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--sap-shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-card.accent-blue {
+      border-top: 4px solid var(--sap-blue-primary);
+    }
+    .flow-card.accent-teal {
+      border-top: 4px solid var(--sap-teal);
+    }
+    .flow-card.accent-amber {
+      border-top: 4px solid var(--sap-amber);
+    }
+
+    .flow-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sap-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .flow-card-desc {
+      font-size: 11.5px;
+      color: var(--sap-slate);
+      line-height: 1.4;
+    }
+
+    /* Animated Diagram Stacks */
+    .hierarchy-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .tier-box {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--sap-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      position: relative;
+    }
+
+    .tier-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tier-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--sap-blue-light);
+      color: var(--sap-blue-primary);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tier-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sap-navy);
+    }
+
+    .tier-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--sap-gray-bg);
+      padding: 3px 7px;
+      border-radius: 4px;
+      color: var(--sap-blue-dark);
+      border: 1px solid var(--sap-border-subtle);
+    }
+
+    /* Inbound & Outbound Animated Flow Pipelines */
+    .pipeline-track {
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sap-border);
+      padding: 16px;
+      box-shadow: var(--sap-shadow-card);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--sap-gray-bg);
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .pipeline-step.active-step {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      box-shadow: 0 4px 12px rgba(10, 110, 209, 0.12);
+    }
+
+    .step-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+
+    .step-text-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sap-navy);
+      line-height: 1.2;
+    }
+
+    .step-text-sub {
+      font-size: 10.5px;
+      color: var(--sap-slate);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Start Broadcast Curtain Overlay */
+    #start-curtain {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0A6ED1 0%, #004F9E 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .start-emblem {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .btn-play-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      color: #0A6ED1;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin-top: 24px;
+      transition: transform 0.2s;
+    }
+
+    .btn-play-trigger:hover {
+      transform: scale(1.04);
+    }
+
+    /* SVG Motion Warehouse Floor Canvas */
+    .svg-floor-box {
+      width: 100%;
+      height: 180px;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sap-border);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--sap-shadow-card);
+      position: relative;
+    }
+
+    /* T-Code Cheat Grid */
+    .tcode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tcode-card {
+      background: #FFFFFF;
+      border: 1px solid var(--sap-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .tcode-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sap-blue-primary);
+    }
+
+    .tcode-desc {
+      font-size: 10px;
+      color: var(--sap-slate);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Responsive Reel Viewport -->
+  <main id="video-viewport">
+
+    <!-- Ambient Technical Grid Pattern -->
+    <div class="viewport-grid-bg"></div>
+
+    <!-- Minimal Broadcast Chrome (Chapter Indicator + Syed Learning Brand) -->
+    <header class="broadcast-chrome">
+      <div class="badge-chapter" id="chapter-indicator">
+        <span class="pulse-dot"></span>
+        <span id="chapter-label">01 / 07 • INTRODUCTION</span>
+      </div>
+      <div class="broadcast-brand">
+        <span>Learning Hub</span>
+        <span class="tag">EWM L1</span>
+      </div>
+    </header>
+
+    <!-- Multi-Chapter Motion Graphics Stage -->
+    <section id="scenes-container">
+
+      <!-- SCENE 1: Introduction & Deployment (Embedded vs Decentralized) -->
+      <article class="scene active" id="scene-1">
+        <div class="scene-header">
+          <span class="scene-pretitle">SAP warehouse management</span>
+          <h1 class="scene-title">What is SAP EWM?</h1>
+          <p class="scene-subtitle">Warehouse processes, organization and execution</p>
+        </div>
+
+        <div class="svg-floor-box">
+          <svg viewBox="0 0 360 170" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="170" fill="#F8FAFC"/>
+            <!-- Grid lines -->
+            <line x1="20" y1="120" x2="340" y2="120" stroke="#E2E8F0" stroke-width="2"/>
+            <!-- Warehouse Racks -->
+            <g id="s1-racks" fill="#CBD5E1">
+              <rect x="30" y="30" width="80" height="80" rx="4" fill="#EFF6FF" stroke="#0A6ED1" stroke-width="2"/>
+              <line x1="30" y1="56" x2="110" y2="56" stroke="#0A6ED1" stroke-dasharray="3,3"/>
+              <line x1="30" y1="82" x2="110" y2="82" stroke="#0A6ED1" stroke-dasharray="3,3"/>
+              <text x="70" y="22" font-size="9" font-weight="700" text-anchor="middle" fill="#0A6ED1">S/4HANA ERP</text>
+
+              <rect x="230" y="30" width="100" height="80" rx="4" fill="#F0FDF4" stroke="#107E3E" stroke-width="2"/>
+              <line x1="230" y1="56" x2="330" y2="56" stroke="#107E3E" stroke-dasharray="3,3"/>
+              <line x1="230" y1="82" x2="330" y2="82" stroke="#107E3E" stroke-dasharray="3,3"/>
+              <text x="280" y="22" font-size="9" font-weight="700" text-anchor="middle" fill="#107E3E">SAP EWM Warehouse Ops</text>
+            </g>
+
+            <!-- Animated Forklift / Pallet Transfer -->
+            <g id="s1-pallet" transform="translate(130, 60)">
+              <rect width="32" height="24" rx="3" fill="#E9730C"/>
+              <rect x="4" y="4" width="24" height="16" rx="2" fill="#FFFFFF" opacity="0.3"/>
+              <text x="16" y="16" font-size="8" font-weight="800" text-anchor="middle" fill="#FFFFFF">HU</text>
+            </g>
+
+            <!-- RF Terminal waves -->
+            <path d="M 120 72 C 160 50, 190 50, 225 72" fill="none" stroke="#0A6ED1" stroke-width="2.5" stroke-dasharray="4,4" id="s1-path"/>
+          </svg>
+        </div>
+
+        <div class="grid-duo">
+          <div class="flow-card accent-blue">
+            <div class="flow-card-title">
+              <span>Embedded EWM</span>
+              <span style="font-size:10px; color:#0A6ED1; font-weight:800;">S/4HANA</span>
+            </div>
+            <p class="flow-card-desc">An embedded deployment runs EWM in an S/4HANA landscape. Check the relevant edition and release documentation for its integration model.</p>
+          </div>
+
+          <div class="flow-card accent-teal">
+            <div class="flow-card-title">
+              <span>Decentralized</span>
+              <span style="font-size:10px; color:#07838F; font-weight:800;">Standalone</span>
+            </div>
+            <p class="flow-card-desc">A decentralized deployment uses a separate EWM system. Interfaces and data exchange depend on the target landscape and release.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCENE 2: Warehouse Organizational Hierarchy -->
+      <article class="scene" id="scene-2">
+        <div class="scene-header">
+          <span class="scene-pretitle">Structural Blueprint</span>
+          <h2 class="scene-title">Organizational Hierarchy</h2>
+          <p class="scene-subtitle">Top-to-Bottom Structure of a Warehouse</p>
+        </div>
+
+        <div class="hierarchy-container" id="s2-hierarchy">
+          <div class="tier-box" style="border-left: 4px solid #004F9E;">
+            <div class="tier-left">
+              <span class="tier-num">01</span>
+              <div>
+                <div class="tier-name">Warehouse Number</div>
+                <div style="font-size:10px; color:var(--sap-slate);">Organizational unit for a warehouse</div>
+              </div>
+            </div>
+            <span class="tier-code">WH 100</span>
+          </div>
+
+          <div class="tier-box" style="border-left: 4px solid #0A6ED1;">
+            <div class="tier-left">
+              <span class="tier-num">02</span>
+              <div>
+                <div class="tier-name">Storage Type</div>
+                <div style="font-size:10px; color:var(--sap-slate);">High rack, bulk, cold, fast-mover</div>
+              </div>
+            </div>
+            <span class="tier-code">ST 0010</span>
+          </div>
+
+          <div class="tier-box" style="border-left: 4px solid #07838F;">
+            <div class="tier-left">
+              <span class="tier-num">03</span>
+              <div>
+                <div class="tier-name">Storage Section</div>
+                <div style="font-size:10px; color:var(--sap-slate);">Subdivision by weight, fast/slow</div>
+              </div>
+            </div>
+            <span class="tier-code">SEC 001</span>
+          </div>
+
+          <div class="tier-box" style="border-left: 4px solid #107E3E;">
+            <div class="tier-left">
+              <span class="tier-num">04</span>
+              <div>
+                <div class="tier-name">Storage Bin</div>
+                <div style="font-size:10px; color:var(--sap-slate);">Addressable storage location</div>
+              </div>
+            </div>
+            <span class="tier-code">BIN 01-04-A</span>
+          </div>
+
+          <div class="tier-box" style="border-left: 4px solid #E9730C;">
+            <div class="tier-left">
+              <span class="tier-num">05</span>
+              <div>
+                <div class="tier-name">Stock, Handling Units & Activity Areas</div>
+                <div style="font-size:10px; color:var(--sap-slate);">Related warehouse objects and groupings</div>
+              </div>
+            </div>
+            <span class="tier-code">QUANT #842</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCENE 3: Master Data & Integration -->
+      <article class="scene" id="scene-3">
+        <div class="scene-header">
+          <span class="scene-pretitle">Integration Mechanics</span>
+          <h2 class="scene-title">Master Data & Core Integration</h2>
+          <p class="scene-subtitle">Connecting ERP Foundations to EWM Logic</p>
+        </div>
+
+        <div class="pipeline-track">
+          <div class="pipeline-steps">
+            <div class="pipeline-step active-step" id="md-step-1">
+              <div class="step-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6ED1" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="step-text-title">Business Partner (BP)</div>
+                <div class="step-text-sub">Suppliers, Customers & Carriers</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="md-step-2">
+              <div class="step-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07838F" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </div>
+              <div>
+                <div class="step-text-title">EWM product data</div>
+                <div class="step-text-sub">Putaway & Removal Control Attributes</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="md-step-3">
+              <div class="step-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9730C" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div>
+                <div class="step-text-title">Packaging Specifications (PackSpec)</div>
+                <div class="step-text-sub">Handling Unit (HU) definitions & Pallet limits</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card accent-blue" style="width:100%;">
+          <div class="flow-card-title">Integration depends on deployment</div>
+          <p class="flow-card-desc">Master data and business documents are integrated according to the selected EWM deployment and SAP release. Check SAP Help for the applicable scenario.</p>
+        </div>
+      </article>
+
+      <!-- SCENE 4: Inbound Process Flow (Purchase Order to Putaway) -->
+      <article class="scene" id="scene-4">
+        <div class="scene-header">
+          <span class="scene-pretitle">Warehouse Execution</span>
+          <h2 class="scene-title">Inbound Process Flow</h2>
+          <p class="scene-subtitle">End-to-End Receiving & Putaway Execution</p>
+        </div>
+
+        <div class="pipeline-track" style="margin-bottom:8px;">
+          <div class="pipeline-steps">
+            <div class="pipeline-step active-step" id="in-1">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#0A6ED1;">01</span></div>
+              <div>
+                <div class="step-text-title">Expected receipt → inbound process</div>
+                <div class="step-text-sub">The source document flow depends on the integrated procurement or production scenario.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="in-2">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#0A6ED1;">02</span></div>
+              <div>
+                <div class="step-text-title">Receive and process inbound delivery</div>
+                <div class="step-text-sub">Review arrival, unloading and receipt steps configured for the warehouse.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="in-3">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#07838F;">03</span></div>
+              <div>
+                <div class="step-text-title">Additional inbound activities</div>
+                <div class="step-text-sub">Packing, inspection or deconsolidation may apply to the configured process.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="in-4">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#107E3E;">04</span></div>
+              <div>
+                <div class="step-text-title">Warehouse Task (WT) Creation & Confirm</div>
+                <div class="step-text-sub">Create and confirm warehouse work according to the configured putaway process.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCENE 5: Outbound Process Flow (Sales Order to Goods Issue) -->
+      <article class="scene" id="scene-5">
+        <div class="scene-header">
+          <span class="scene-pretitle">Fulfillment & Shipping</span>
+          <h2 class="scene-title">Outbound Process Flow</h2>
+          <p class="scene-subtitle">From Customer Demand to Goods Issue</p>
+        </div>
+
+        <div class="pipeline-track" style="margin-bottom:8px;">
+          <div class="pipeline-steps">
+            <div class="pipeline-step active-step" id="out-1">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#E9730C;">01</span></div>
+              <div>
+                <div class="step-text-title">Sales Order → Outbound Delivery (ODO)</div>
+                <div class="step-text-sub">Delivery integration and follow-on warehouse documents depend on the landscape.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="out-2">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#0A6ED1;">02</span></div>
+              <div>
+                <div class="step-text-title">Wave Management & Task Grouping</div>
+                <div class="step-text-sub">Wave grouping and release rules depend on warehouse configuration.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="out-3">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#07838F;">03</span></div>
+              <div>
+                <div class="step-text-title">Picking Strategies & Warehouse Order</div>
+                <div class="step-text-sub">Pick stock using the removal rules and execution method configured for the process.</div>
+              </div>
+            </div>
+
+            <div class="pipeline-step" id="out-4">
+              <div class="step-icon-wrap"><span style="font-weight:800; font-size:11px; color:#107E3E;">04</span></div>
+              <div>
+                <div class="step-text-title">Packing, Staging & Post Goods Issue (GI)</div>
+                <div class="step-text-sub">Complete the applicable packing, staging, loading and goods-issue steps.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SCENE 6: Internal Logistics & RF Terminal Framework -->
+      <article class="scene" id="scene-6">
+        <div class="scene-header">
+          <span class="scene-pretitle">Shopfloor Mobility</span>
+          <h2 class="scene-title">Internal Moves & Mobile Execution</h2>
+          <p class="scene-subtitle">Inventory, storage control, replenishment and mobile execution</p>
+        </div>
+
+        <div class="grid-duo">
+          <div class="flow-card accent-teal">
+            <div class="flow-card-title">Storage Control</div>
+            <p class="flow-card-desc">Process- and layout-oriented storage control can support multi-step warehouse flows when configured. Confirm the supported process in SAP Help.</p>
+          </div>
+
+          <div class="flow-card accent-amber">
+            <div class="flow-card-title">Replenishment</div>
+            <p class="flow-card-desc">Replenishment processes move stock to support demand. Trigger and control methods depend on configuration.</p>
+          </div>
+        </div>
+
+        <div class="flow-card accent-blue" style="width:100%; margin-top:4px;">
+          <div class="flow-card-title">
+            <span>RF Handheld Terminal Framework</span>
+            <span class="tier-code">SAP Help • RF framework</span>
+          </div>
+          <p class="flow-card-desc">The RF framework supports mobile warehouse work. Supported devices, screens and functions depend on product release and setup.</p>
+        </div>
+      </article>
+
+      <!-- SCENE 7: Review & SAP references -->
+      <article class="scene" id="scene-7">
+        <div class="scene-header">
+          <span class="scene-pretitle">Continue learning</span>
+          <h2 class="scene-title">Review & Official SAP References</h2>
+          <p class="scene-subtitle">Verify process details against your product and release.</p>
+        </div>
+
+        <div class="tcode-grid">
+          <div class="tcode-card">
+            <div class="tcode-label">Warehouse structure</div>
+            <div class="tcode-desc">Review the organization and master data relevant to the process.</div>
+          </div>
+
+          <div class="tcode-card">
+            <div class="tcode-label">Warehouse execution</div>
+            <div class="tcode-desc">Understand how warehouse tasks and orders support work execution.</div>
+          </div>
+
+          <div class="tcode-card">
+            <div class="tcode-label">Process monitoring</div>
+            <div class="tcode-desc">Use the monitor and views available in your system and user role.</div>
+          </div>
+
+          <div class="tcode-card">
+            <div class="tcode-label">SAP Help Portal</div>
+            <div class="tcode-desc"><a href="https://help.sap.com/s4_op_ewm" target="_blank" rel="noopener">Open current S/4HANA EWM documentation</a></div>
+          </div>
+
+          <div class="tcode-card">
+            <div class="tcode-label">SAP EWM 9.5 archive</div>
+            <div class="tcode-desc"><a href="https://help.sap.com/doc/f4c44d4a6deb46e381bd047eb8bd47eb/9.5.0.2/en-US/EWM950_Master_Guide.pdf" target="_blank" rel="noopener">Open official SAP Master Guide</a></div>
+          </div>
+
+          <div class="tcode-card">
+            <div class="tcode-label">SAP Learning</div>
+            <div class="tcode-desc"><a href="https://learning.sap.com/" target="_blank" rel="noopener">Explore official learning resources</a></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; text-align:center; background:#EFF6FF; border:1px solid #BFDBFE; padding:10px; border-radius:10px; width:100%;">
+          <span style="font-size:12px; font-weight:800; color:#0A6ED1;">Use SAP Help and SAP Learning to confirm current product and certification requirements.</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Subtitle Reel Caption Ticker (Synchronized Speech Output) -->
+    <footer class="caption-ticker">
+      <div class="soundwave-icon">
+        <div class="soundwave-bar"></div>
+        <div class="soundwave-bar"></div>
+        <div class="soundwave-bar"></div>
+        <div class="soundwave-bar"></div>
+      </div>
+      <div class="caption-text" id="live-caption">
+        Open the SAP EWM visual overview...
+      </div>
+    </footer>
+
+    <!-- Browser Audio Unlock Curtain Overlay -->
+    <div id="start-curtain">
+      <div class="start-emblem">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      </div>
+      <h2 style="font-size:24px; font-weight:800; margin-bottom:8px; letter-spacing:-0.4px;">SAP EWM Visual Overview</h2>
+      <p style="font-size:13.5px; opacity:0.9; max-width:280px; line-height:1.45;">
+        A Learning Hub-created motion explainer. Use SAP Help for current, release-specific product guidance.
+      </p>
+      <button class="btn-play-trigger" id="btn-start" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A6ED1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Start Visual Overview</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    // --- Narration Script & Scene Timeline Definition ---
+    const scenesData = [
+      {
+        id: "scene-1",
+        label: "01 / 07 • INTRODUCTION & DEPLOYMENT",
+        narration: "Welcome to this SAP Extended Warehouse Management overview. SAP EWM supports warehouse operations and execution. Deployment choices and available functions vary by SAP product, edition and release, so check the current SAP documentation for your landscape.",
+        caption: "Use SAP Help to compare supported EWM deployment options for your product and release."
+      },
+      {
+        id: "scene-2",
+        label: "02 / 07 • WAREHOUSE STRUCTURE",
+        narration: "Let's explore warehouse organization in EWM. Warehouse numbers, storage types, sections and bins provide structural context for warehouse processes. Other objects, such as stock, handling units and activity areas, support execution in ways that depend on the configured process.",
+        caption: "Warehouse structure and related execution objects are defined in the EWM product documentation."
+      },
+      {
+        id: "scene-3",
+        label: "03 / 07 • MASTER DATA & INTEGRATION",
+        narration: "Warehouse processes use product and warehouse master data, plus packaging or partner data where required. Integration and maintenance steps differ by deployment and release. Follow the relevant SAP Help documentation rather than assuming a single transaction path.",
+        caption: "Master data and integration requirements vary by SAP EWM product version and deployment."
+      },
+      {
+        id: "scene-4",
+        label: "04 / 07 • INBOUND PROCESS FLOW",
+        narration: "Inbound processing manages expected receipts and the warehouse activities used to receive goods. The upstream document flow, arrival activities, optional packing or inspection steps and putaway execution depend on the integrated scenario and configuration.",
+        caption: "Inbound processing: expected receipt, warehouse receipt activities and configured follow-on work."
+      },
+      {
+        id: "scene-5",
+        label: "05 / 07 • OUTBOUND PROCESS FLOW",
+        narration: "Outbound processing handles warehouse work for dispatch demand. Depending on the process, work may include wave planning, picking, packing, staging, loading and goods issue. Document flow and stock-removal rules depend on configuration.",
+        caption: "Outbound execution: delivery demand and the configured warehouse steps through dispatch."
+      },
+      {
+        id: "scene-6",
+        label: "06 / 07 • INTERNAL MOVES & RF FRAMEWORK",
+        narration: "Internal warehouse processes can include stock movements, replenishment and storage control. The RF framework supports mobile execution. Which functions and devices are available depends on the system release and configuration.",
+        caption: "Internal movements, replenishment, storage control and mobile execution depend on the configured scope."
+      },
+      {
+        id: "scene-7",
+        label: "07 / 07 • REVIEW & OFFICIAL REFERENCES",
+        narration: "This visual lesson is a short learning overview, not official SAP training or certification preparation. For current product behavior, process details and certification requirements, use SAP Help and SAP Learning for the relevant product release.",
+        caption: "Continue with official SAP Help and SAP Learning; verify release-specific requirements."
+      }
+    ];
+
+    let currentSceneIdx = 0;
+    let selectedVoice = null;
+    const synth = window.speechSynthesis;
+
+    // --- High-Quality Energetic TTS Voice Selector ---
+    function initVoices() {
+      if (!synth) return;
+      const voices = synth.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      // Priority list: Natural neural voices, Google UK/US, Microsoft Natural, Samantha/Daniel
+      const preferred = [
+        "Microsoft Ryan Online (Natural)",
+        "Google UK English Male",
+        "Microsoft Guy Online (Natural)",
+        "Google US English",
+        "Daniel",
+        "Oliver",
+        "Arthur",
+        "en-US",
+        "en-GB"
+      ];
+
+      for (let pref of preferred) {
+        const found = voices.find(v => v.name.includes(pref) || v.lang.includes(pref));
+        if (found) {
+          selectedVoice = found;
+          break;
+        }
+      }
+      if (!selectedVoice) selectedVoice = voices[0];
+    }
+
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = initVoices;
+    }
+    initVoices();
+
+    // --- Dynamic GSAP Scene Transition Orchestration ---
+    function playScene(idx) {
+      if (idx >= scenesData.length) {
+        // Loop back or finish
+        idx = 0;
+      }
+      currentSceneIdx = idx;
+      const data = scenesData[idx];
+
+      // Update Top Chrome & Bottom Captions
+      document.getElementById("chapter-label").textContent = data.label;
+      const captionEl = document.getElementById("live-caption");
+      captionEl.textContent = data.caption;
+
+      // Deactivate all scenes
+      document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+      const activeSceneEl = document.getElementById(data.id);
+      activeSceneEl.classList.add("active");
+
+      // GSAP Entrance Animations for current scene elements
+      gsap.fromTo(activeSceneEl.querySelector(".scene-header"),
+        { opacity: 0, y: -16 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+      );
+
+      // Micro-animations tailored to scene content
+      if (data.id === "scene-1") {
+        gsap.to("#s1-pallet", {
+          x: 200,
+          duration: 3,
+          repeat: -1,
+          yoyo: true,
+          ease: "power1.inOut"
+        });
+      } else if (data.id === "scene-2") {
+        gsap.fromTo("#s2-hierarchy .tier-box",
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, stagger: 0.15, duration: 0.5, ease: "power2.out" }
+        );
+      } else if (data.id === "scene-3") {
+        gsap.fromTo("#scene-3 .pipeline-step",
+          { opacity: 0, scale: 0.95 },
+          { opacity: 1, scale: 1, stagger: 0.25, duration: 0.5, ease: "back.out(1.2)" }
+        );
+      } else if (data.id === "scene-4" || data.id === "scene-5") {
+        gsap.fromTo(activeSceneEl.querySelectorAll(".pipeline-step"),
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, stagger: 0.2, duration: 0.5, ease: "power2.out" }
+        );
+      } else if (data.id === "scene-7") {
+        gsap.fromTo("#scene-7 .tcode-card",
+          { opacity: 0, scale: 0.9 },
+          { opacity: 1, scale: 1, stagger: 0.1, duration: 0.4, ease: "power2.out" }
+        );
+      }
+
+      // Voiceover Speech Generation with Strict Audio-Visual Sync
+      speakNarration(data.narration, () => {
+        // When speech ends, wait natural pause (800ms) then advance
+        setTimeout(() => {
+          playScene(currentSceneIdx + 1);
+        }, 800);
+      });
+    }
+
+    function speakNarration(text, onComplete) {
+      if (!('speechSynthesis' in window)) {
+        // Fallback timer if speech synth unavailable
+        setTimeout(onComplete, 7000);
+        return;
+      }
+
+      synth.cancel(); // Stop prior speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.pitch = 1.0;
+      utterance.rate = 0.96; // Instructional energetic cadence
+
+      utterance.onend = function() {
+        onComplete();
+      };
+
+      utterance.onerror = function() {
+        onComplete();
+      };
+
+      synth.speak(utterance);
+    }
+
+    // --- User Interaction Trigger to Unlock Audio ---
+    document.getElementById("btn-start").addEventListener("click", function() {
+      initVoices();
+      gsap.to("#start-curtain", {
+        opacity: 0,
+        duration: 0.5,
+        onComplete: () => {
+          document.getElementById("start-curtain").style.display = "none";
+          playScene(0);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

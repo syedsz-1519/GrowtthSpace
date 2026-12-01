@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SAP & SAP EWM Level 1 Masterclass - Learning Hub for Syed</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- GSAP Animation Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      /* SAP Horizon Official Enterprise Theme Palette */
+      --sap-brand: #0070F2;
+      --sap-brand-hover: #0056BD;
+      --sap-brand-light: #EFF4FF;
+      --sap-brand-border: #CBDCF2;
+      --sap-dark-navy: #1D2D3E;
+      --sap-slate: #354A5F;
+      --sap-gray-bg: #F5F6F7;
+      --sap-white: #FFFFFF;
+      --sap-teal: #07838F;
+      --sap-teal-light: #E0F5F7;
+      --sap-amber: #E9730C;
+      --sap-amber-light: #FDF3E9;
+      --sap-success: #107E3E;
+      --sap-danger: #BB0000;
+      
+      --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-subtle: 0 4px 20px rgba(29, 45, 62, 0.08);
+      --shadow-elevated: 0 12px 36px rgba(0, 112, 242, 0.14);
+      --shadow-card: 0 8px 24px rgba(29, 45, 62, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #0b141e;
+      font-family: var(--font-stack);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fixed Stage Scaling Container */
+    #viewport-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Target Fixed Stages */
+    #stage {
+      position: absolute;
+      transform-origin: center center;
+      background-color: var(--sap-gray-bg);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* Portrait 9:16 Mode (Default) */
+    .portrait-stage {
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Landscape 16:9 Mode */
+    .landscape-stage {
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* Subtle Architectural Grid Background */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(var(--sap-brand-border) 1px, transparent 1px),
+        linear-gradient(to bottom, #FFFFFF 0%, #F5F6F7 100%);
+      background-size: 36px 36px, 100% 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Instagram Reel Safe Zones:
+       Top Safe Zone: 250px
+       Bottom Safe Zone: 340px
+       Usable vertical height: 1330px in portrait
+    */
+    .safe-zone {
+      position: absolute;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .portrait-stage .safe-zone {
+      padding: 260px 64px 350px 64px;
+    }
+
+    .landscape-stage .safe-zone {
+      padding: 90px 100px 90px 100px;
+    }
+
+    /* Minimal Corner Broadcast Chapter Tag */
+    .corner-tag {
+      position: absolute;
+      top: 140px;
+      right: 64px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sap-brand-border);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .landscape-stage .corner-tag {
+      top: 36px;
+      right: 60px;
+    }
+
+    .corner-tag .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sap-brand);
+      animation: pulseIndicator 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseIndicator {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .corner-tag .tag-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sap-dark-navy);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* Original Brand Header in Top Safe Zone */
+    .brand-mark {
+      position: absolute;
+      top: 136px;
+      left: 64px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--sap-brand-border);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .landscape-stage .brand-mark {
+      top: 36px;
+      left: 60px;
+    }
+
+    .brand-mark svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-mark .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sap-dark-navy);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-mark .brand-badge {
+      background: var(--sap-brand-light);
+      color: var(--sap-brand);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Scene Layouts */
+    .scene-viewport {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portrait-stage .scene-viewport {
+      padding: 250px 60px 340px 60px;
+      justify-content: space-between;
+    }
+
+    .landscape-stage .scene-viewport {
+      padding: 100px 80px 80px 80px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+
+    .scene-viewport.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Scene Content Typography */
+    .scene-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .landscape-stage .scene-header {
+      width: 45%;
+    }
+
+    .scene-category {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sap-brand);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scene-category::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--sap-brand);
+    }
+
+    .scene-title {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--sap-dark-navy);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+    }
+
+    .landscape-stage .scene-title {
+      font-size: 52px;
+    }
+
+    .scene-subtitle {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--sap-slate);
+      line-height: 1.4;
+    }
+
+    /* Scene Graphic Stage Area */
+    .scene-graphic-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .landscape-stage .scene-graphic-area {
+      width: 52%;
+      height: 100%;
+      margin: 0;
+    }
+
+    /* Subtitle Live Narration Card */
+    .narration-ticker {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--sap-brand-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 30px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+    }
+
+    .landscape-stage .narration-ticker {
+      margin-top: 24px;
+      padding: 20px 24px;
+    }
+
+    .narration-ticker .label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sap-teal);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .narration-ticker .text {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--sap-dark-navy);
+      line-height: 1.45;
+    }
+
+    /* Cards, Grids & Interactive SVG Diagrams */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .grid-4x2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .portrait-stage .grid-4x2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .module-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--sap-brand);
+    }
+
+    .module-card.teal::after { background: var(--sap-teal); }
+    .module-card.amber::after { background: var(--sap-amber); }
+
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--sap-brand-light);
+      color: var(--sap-brand);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .module-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--sap-dark-navy);
+    }
+
+    .module-desc {
+      font-size: 16px;
+      color: var(--sap-slate);
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    /* Step-by-Step Flow Pipeline */
+    .flow-pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #FFFFFF;
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sap-brand-border);
+      box-shadow: var(--shadow-subtle);
+      position: relative;
+    }
+
+    .flow-step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--sap-brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .flow-step-content {
+      flex: 1;
+    }
+
+    .flow-step-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sap-dark-navy);
+    }
+
+    .flow-step-tcode {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--sap-brand-light);
+      color: var(--sap-brand);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flow-step-sub {
+      font-size: 15px;
+      color: var(--sap-slate);
+      margin-top: 4px;
+    }
+
+    /* Warehouse Animated SVG Canvas Container */
+    .warehouse-diagram {
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .landscape-stage .warehouse-diagram {
+      max-height: 600px;
+    }
+
+    /* Start Curtain Overlay */
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #1D2D3E 0%, #0B141E 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+    }
+
+    #start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .start-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+      padding: 48px 56px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 680px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .play-btn-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0070F2, #07838F);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 112, 242, 0.5);
+      margin-bottom: 24px;
+      transition: transform 0.25s ease;
+    }
+
+    .start-box:hover .play-btn-circle {
+      transform: scale(1.08);
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 16px solid transparent;
+      border-bottom: 16px solid transparent;
+      border-left: 26px solid #FFFFFF;
+      margin-left: 6px;
+    }
+
+    .start-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .start-sub {
+      font-size: 20px;
+      color: #CBDCF2;
+      line-height: 1.45;
+      margin-bottom: 28px;
+    }
+
+    .start-action-pill {
+      background: #FFFFFF;
+      color: var(--sap-dark-navy);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 16px 42px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    .audio-mode-indicator {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #8C9BA5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="viewport-container">
+    <!-- Stage will scale dynamically via JS transform -->
+    <div id="stage" class="portrait-stage">
+      <div class="stage-bg"></div>
+
+      <!-- Persistent Corner Tag -->
+      <div class="corner-tag">
+        <div class="pulse-dot"></div>
+        <div class="tag-text" id="corner-tag-text">01 / 09 • WHAT IS SAP & ERP</div>
+      </div>
+
+      <!-- Brand Identity (Original "Learning Hub for Syed" Mark) -->
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="url(#brandGrad)"/>
+          <path d="M11 12H29V15H11V12Z" fill="white"/>
+          <path d="M11 18C11 16.5 13 16 15 16H27C28.5 16 29 17 29 18.5V28C29 29.5 27.5 30 26 30H14C12.5 30 11 29 11 27.5V18Z" fill="white" fill-opacity="0.25"/>
+          <path d="M14 20H26M14 24H22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="27" cy="27" r="2" fill="#E9730C"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0070F2"/>
+              <stop offset="1" stop-color="#07838F"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="brand-title">Learning Hub for Syed</div>
+          <span class="brand-badge">SAP & EWM Level 1</span>
+        </div>
+      </div>
+
+      <!-- SCENE 1: WHAT IS SAP & ERP -->
+      <div class="scene-viewport active" id="scene-ch1">
+        <div class="scene-header">
+          <div class="scene-category">Enterprise Architecture Foundation</div>
+          <div class="scene-title">What is SAP & ERP?</div>
+          <div class="scene-subtitle">Systems, Applications & Products in Data Processing</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <svg class="warehouse-diagram" viewBox="0 0 800 600" fill="none">
+            <!-- Central ERP Core Hub -->
+            <circle cx="400" cy="300" r="110" fill="#0070F2" fill-opacity="0.1" stroke="#0070F2" stroke-width="3" stroke-dasharray="6 6"/>
+            <circle cx="400" cy="300" r="85" fill="#FFFFFF" stroke="#0070F2" stroke-width="4" filter="drop-shadow(0 8px 24px rgba(0,112,242,0.2))"/>
+            <text x="400" y="295" text-anchor="middle" font-size="24" font-weight="900" fill="#1D2D3E" font-family="Inter">S/4HANA</text>
+            <text x="400" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#0070F2" font-family="Inter">CENTRAL ERP</text>
+
+            <!-- Connected Nodes -->
+            <!-- Node: Finance -->
+            <g class="erp-node" transform="translate(180, 140)">
+              <rect width="160" height="70" rx="12" fill="#FFFFFF" stroke="#CBDCF2" stroke-width="2"/>
+              <circle cx="35" cy="35" r="18" fill="#EFF4FF"/>
+              <text x="35" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#0070F2">FI</text>
+              <text x="70" y="32" font-size="15" font-weight="800" fill="#1D2D3E">Finance</text>
+              <text x="70" y="50" font-size="12" font-weight="600" fill="#5A6E85">General Ledger</text>
+            </g>
+            <line x1="330" y1="180" x2="360" y2="230" stroke="#0070F2" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Node: Sales (SD) -->
+            <g class="erp-node" transform="translate(460, 140)">
+              <rect width="160" height="70" rx="12" fill="#FFFFFF" stroke="#CBDCF2" stroke-width="2"/>
+              <circle cx="35" cy="35" r="18" fill="#EFF4FF"/>
+              <text x="35" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#0070F2">SD</text>
+              <text x="70" y="32" font-size="15" font-weight="800" fill="#1D2D3E">Sales</text>
+              <text x="70" y="50" font-size="12" font-weight="600" fill="#5A6E85">Order to Cash</text>
+            </g>
+            <line x1="470" y1="185" x2="440" y2="230" stroke="#0070F2" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Node: Procurement (MM) -->
+            <g class="erp-node" transform="translate(180, 390)">
+              <rect width="160" height="70" rx="12" fill="#FFFFFF" stroke="#CBDCF2" stroke-width="2"/>
+              <circle cx="35" cy="35" r="18" fill="#E0F5F7"/>
+              <text x="35" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#07838F">MM</text>
+              <text x="70" y="32" font-size="15" font-weight="800" fill="#1D2D3E">Procurement</text>
+              <text x="70" y="50" font-size="12" font-weight="600" fill="#5A6E85">Procure to Pay</text>
+            </g>
+            <line x1="330" y1="415" x2="360" y2="370" stroke="#07838F" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Node: Warehouse (EWM) -->
+            <g class="erp-node" transform="translate(460, 390)">
+              <rect width="160" height="70" rx="12" fill="#FFFFFF" stroke="#E9730C" stroke-width="2.5"/>
+              <circle cx="35" cy="35" r="18" fill="#FDF3E9"/>
+              <text x="35" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#E9730C">EWM</text>
+              <text x="70" y="32" font-size="15" font-weight="800" fill="#1D2D3E">Warehouse</text>
+              <text x="70" y="50" font-size="12" font-weight="700" fill="#E9730C">Level 1 Mastery</text>
+            </g>
+            <line x1="470" y1="415" x2="440" y2="370" stroke="#E9730C" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch1">SAP is an Enterprise Resource Planning system providing a single centralized source of truth across Finance, Procurement, Sales, and Warehouses in real time.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: CORE MODULE INTEGRATION -->
+      <div class="scene-viewport" id="scene-ch2">
+        <div class="scene-header">
+          <div class="scene-category">Modular Business Ecosystem</div>
+          <div class="scene-title">Core SAP Modules</div>
+          <div class="scene-subtitle">How enterprise departments interconnect flawlessly</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="grid-4x2" style="width: 100%;">
+            <div class="module-card">
+              <div class="module-badge">FI</div>
+              <div class="module-name">Financials</div>
+              <div class="module-desc">General Ledger, Balance Sheets & Tax compliance</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge">CO</div>
+              <div class="module-name">Controlling</div>
+              <div class="module-desc">Cost Centers, Profit Centers & Internal Orders</div>
+            </div>
+            <div class="module-card teal">
+              <div class="module-badge" style="background:#E0F5F7; color:#07838F;">MM</div>
+              <div class="module-name">Materials Mgmt</div>
+              <div class="module-desc">Purchasing, Vendor Master & Inventory Movement</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge">SD</div>
+              <div class="module-name">Sales & Dist.</div>
+              <div class="module-desc">Order processing, Pricing, Shipping & Billing</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge">PP</div>
+              <div class="module-name">Production</div>
+              <div class="module-desc">BOM, Work Centers & Manufacturing Orders</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge">QM</div>
+              <div class="module-name">Quality Mgmt</div>
+              <div class="module-desc">Goods Receipt inspection lots & Certificate control</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge">PM</div>
+              <div class="module-name">Plant Maint.</div>
+              <div class="module-desc">Equipment upkeep & Preventive calibration</div>
+            </div>
+            <div class="module-card amber">
+              <div class="module-badge" style="background:#FDF3E9; color:#E9730C;">EWM</div>
+              <div class="module-name">Ext. Warehouse</div>
+              <div class="module-desc">Bin-level control, Waves, POSC & Mobile RF</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch2">From Finance and Procurement to Manufacturing and Warehousing, every module feeds real-time transaction data directly into the logistics core.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 3: EWM INTRO & ARCHITECTURE -->
+      <div class="scene-viewport" id="scene-ch3">
+        <div class="scene-header">
+          <div class="scene-category">Architectural Evolution</div>
+          <div class="scene-title">EWM vs MM-IM vs WM</div>
+          <div class="scene-subtitle">Embedded S/4HANA vs Decentralized Deployment</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="grid-2x2">
+            <div class="module-card">
+              <div class="module-badge" style="background:#F5F6F7; color:#5A6E85;">IM</div>
+              <div class="module-name">MM-IM Inventory</div>
+              <div class="module-desc">Tracks total quantities by Storage Location. No bin coordinates or RF tasks.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge" style="background:#EFF4FF; color:#0070F2;">WM</div>
+              <div class="module-name">Classic WM</div>
+              <div class="module-desc">Introduced physical rack bins and transfer orders, but limited automation.</div>
+            </div>
+            <div class="module-card teal">
+              <div class="module-badge" style="background:#E0F5F7; color:#07838F;">EWM</div>
+              <div class="module-name">Embedded EWM</div>
+              <div class="module-desc">Runs directly inside S/4HANA. Direct database read, zero latency, no CIF needed.</div>
+            </div>
+            <div class="module-card amber">
+              <div class="module-badge" style="background:#FDF3E9; color:#E9730C;">DEC</div>
+              <div class="module-name">Decentralized EWM</div>
+              <div class="module-desc">Standalone instance for 24/7 automated high-volume hubs via qRFC and CIF.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch3">EWM replaces classic WM with advanced wave management and robotics control, deployable as an embedded service or high-velocity decentralized system.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: WAREHOUSE STRUCTURE -->
+      <div class="scene-viewport" id="scene-ch4">
+        <div class="scene-header">
+          <div class="scene-category">Organizational Cascade</div>
+          <div class="scene-title">Warehouse Structure</div>
+          <div class="scene-subtitle">Warehouse No > Storage Type > Section > Bin > Quant</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="flow-pipeline">
+            <div class="flow-step">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Warehouse Number (4-Digit) <span class="flow-step-tcode">WH01</span></div>
+                <div class="flow-step-sub">Highest organizational unit representing the entire physical facility.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#07838F;">2</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Storage Type <span class="flow-step-tcode">0010 / High Rack</span></div>
+                <div class="flow-step-sub">Physical or logical area (High-rack, Bulk, Cold storage, Mezzanine).</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#E9730C;">3</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Storage Section & Bin <span class="flow-step-tcode">/SCWM/LS01</span></div>
+                <div class="flow-step-sub">Precise coordinate: Aisle-Stack-Level (e.g. 01-12-04) where pallets reside.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#1D2D3E;">4</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Quant & Activity Area</div>
+                <div class="flow-step-sub">Specific stock batch inside a bin, logically grouped for pick & putaway tasks.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch4">The warehouse hierarchy cascades from Warehouse Number down to Storage Type, Section, Bin coordinate, and the physical Quant batch.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 5: MASTER DATA -->
+      <div class="scene-viewport" id="scene-ch5">
+        <div class="scene-header">
+          <div class="scene-category">Data Architecture</div>
+          <div class="scene-title">Master Data & Integration</div>
+          <div class="scene-subtitle">Business Partners, Packaging Specs & CIF</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="grid-2x2">
+            <div class="module-card">
+              <div class="module-badge">BP</div>
+              <div class="module-name">Business Partner</div>
+              <div class="module-desc">Unified master record representing suppliers, customers, and transport carriers.</div>
+            </div>
+            <div class="module-card teal">
+              <div class="module-badge" style="background:#E0F5F7; color:#07838F;">MAT</div>
+              <div class="module-name">Product Master <span class="flow-step-tcode">/SCWM/MAT1</span></div>
+              <div class="module-desc">Warehouse attributes: putaway rules, process type indicators, and handling units.</div>
+            </div>
+            <div class="module-card amber">
+              <div class="module-badge" style="background:#FDF3E9; color:#E9730C;">PKG</div>
+              <div class="module-name">Packaging Spec <span class="flow-step-tcode">PackSpec</span></div>
+              <div class="module-desc">Defines multi-level packing: items into boxes, boxes onto shrink-wrapped pallets.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge" style="background:#F5F6F7; color:#1D2D3E;">CIF</div>
+              <div class="module-name">Core Interface (CIF)</div>
+              <div class="module-desc">High-speed integration channel transferring master data from ERP to Decentralized EWM.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch5">Master data synchronizes via Business Partners, Warehouse Product Masters, and Packaging Specifications to govern automated material handling.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 6: INBOUND PROCESS -->
+      <div class="scene-viewport" id="scene-ch6">
+        <div class="scene-header">
+          <div class="scene-category">Logistics Execution Flow</div>
+          <div class="scene-title">Inbound Process & Putaway</div>
+          <div class="scene-subtitle">PO > Inbound Delivery > GR > Deconsolidation > WT/WO</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="flow-pipeline">
+            <div class="flow-step">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Purchase Order & Inbound Delivery <span class="flow-step-tcode">ME21N • VL31N</span></div>
+                <div class="flow-step-sub">Vendor ships cargo; ERP transmits Inbound Delivery to EWM (/SCWM/PRDI).</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#07838F;">2</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Goods Receipt at Receiving Staging Area</div>
+                <div class="flow-step-sub">Pallets unloaded at dock door; stock posted to 'GR-ZONE' in real time.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#E9730C;">3</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Deconsolidation & Work Center Sorting</div>
+                <div class="flow-step-sub">Mixed handling units unpacked and sorted into destination-specific storage boxes.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#1D2D3E;">4</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Directed Putaway via Warehouse Tasks (WT / WO)</div>
+                <div class="flow-step-sub">EWM strategy locates optimal high-rack bin; RF driver confirms task completion.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch6">Goods arrival triggers Goods Receipt at the dock, deconsolidation at work centers, and directed putaway into target rack storage bins.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 7: OUTBOUND PROCESS -->
+      <div class="scene-viewport" id="scene-ch7">
+        <div class="scene-header">
+          <div class="scene-category">Customer Order Fulfillment</div>
+          <div class="scene-title">Outbound Process & Waves</div>
+          <div class="scene-subtitle">Sales Order > ODO > Waves > Picking > Packing > GI</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="flow-pipeline">
+            <div class="flow-step">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Sales Order to Outbound Delivery Order <span class="flow-step-tcode">/SCWM/PRDO</span></div>
+                <div class="flow-step-sub">Customer order released; EWM creates Outbound Delivery Orders ready for waves.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#07838F;">2</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Wave Management & Picking Strategies</div>
+                <div class="flow-step-sub">Deliveries grouped by truck departure time; FIFO/LIFO rules create Warehouse Orders.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#E9730C;">3</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Packing & Staging at Shipping Bay</div>
+                <div class="flow-step-sub">Handling units weighed, barcoded with SSCC labels, and staged at outbound dock.</div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-num" style="background:#1D2D3E;">4</div>
+              <div class="flow-step-content">
+                <div class="flow-step-title">Post Goods Issue (PGI)</div>
+                <div class="flow-step-sub">Truck loaded; inventory clears from warehouse; ERP updates billing and tracking.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch7">Outbound orders are grouped into waves, picked with precision strategies, packed with shipping labels, and cleared with Post Goods Issue.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 8: INTERNAL WAREHOUSE PROCESSES -->
+      <div class="scene-viewport" id="scene-ch8">
+        <div class="scene-header">
+          <div class="scene-category">Facility Operations</div>
+          <div class="scene-title">Internal Moves & RF Framework</div>
+          <div class="scene-subtitle">POSC / LOSC, Replenishment, Physical Inventory & RFUI</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="grid-2x2">
+            <div class="module-card">
+              <div class="module-badge">POSC</div>
+              <div class="module-name">Process Storage Control</div>
+              <div class="module-desc">Orchestrates multi-step paths (Unload -> Inspection -> Decon -> Putaway).</div>
+            </div>
+            <div class="module-card teal">
+              <div class="module-badge" style="background:#E0F5F7; color:#07838F;">LOSC</div>
+              <div class="module-name">Layout Storage Control</div>
+              <div class="module-desc">Routes pallets through conveyors, lifters, and physical building checkpoints.</div>
+            </div>
+            <div class="module-card amber">
+              <div class="module-badge" style="background:#FDF3E9; color:#E9730C;">RF</div>
+              <div class="module-name">RF Framework <span class="flow-step-tcode">/SCWM/RFUI</span></div>
+              <div class="module-desc">Mobile scanner terminal for paperless barcode execution by floor operators.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge" style="background:#EFF4FF; color:#0070F2;">REP</div>
+              <div class="module-name">Replenishment & Inventory</div>
+              <div class="module-desc">Automatic top-up of picking bins & cycle count verification for stock fidelity.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch8">Storage control coordinates multi-step moves, while mobile RF scanners and auto-replenishment keep inventory rolling smoothly across the floor.</div>
+        </div>
+      </div>
+
+      <!-- SCENE 9: T-CODES CHEAT SHEET -->
+      <div class="scene-viewport" id="scene-ch9">
+        <div class="scene-header">
+          <div class="scene-category">Level 1 Certification Mastery</div>
+          <div class="scene-title">Essential EWM T-Codes</div>
+          <div class="scene-subtitle">Critical transactions for daily operational control</div>
+        </div>
+
+        <div class="scene-graphic-area">
+          <div class="grid-2x2">
+            <div class="module-card">
+              <div class="module-badge">MON</div>
+              <div class="module-name">/SCWM/MON</div>
+              <div class="module-desc"><strong>Warehouse Monitor</strong>: The central cockpit to track inbound, outbound, waves & stock.</div>
+            </div>
+            <div class="module-card teal">
+              <div class="module-badge" style="background:#E0F5F7; color:#07838F;">INB</div>
+              <div class="module-name">/SCWM/PRDI</div>
+              <div class="module-desc"><strong>Inbound Delivery</strong>: Process receiving, assign doors, and trigger putaway tasks.</div>
+            </div>
+            <div class="module-card amber">
+              <div class="module-badge" style="background:#FDF3E9; color:#E9730C;">OUT</div>
+              <div class="module-name">/SCWM/PRDO</div>
+              <div class="module-desc"><strong>Outbound Delivery</strong>: Maintain pick orders, waves, loading, and Post Goods Issue.</div>
+            </div>
+            <div class="module-card">
+              <div class="module-badge" style="background:#1D2D3E; color:#FFFFFF;">RF</div>
+              <div class="module-name">/SCWM/RFUI</div>
+              <div class="module-desc"><strong>Mobile RF Terminal</strong>: Gun screen for warehouse pickers, putaway, and cycle counts.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="narration-ticker">
+          <div class="label">Narrator Audio Sync</div>
+          <div class="text" id="narration-ch9">Mastering MON, PRDI, PRDO, and RFUI gives you complete operational command of SAP Extended Warehouse Management. Congratulations, Syed!</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Start Presentation Audio Unlock Overlay -->
+  <div id="start-overlay">
+    <div class="start-box">
+      <div class="play-btn-circle">
+        <div class="play-icon"></div>
+      </div>
+      <div class="start-title">SAP & SAP EWM Level 1</div>
+      <div class="start-sub">Automated Motion-Graphic Explainer Series for Syed<br>Broadcast-Ready • Dual-Mode Audio • Responsive 9:16 & 16:9</div>
+      <div class="start-action-pill">Start Presentation</div>
+      <div class="audio-mode-indicator" id="audio-status-label">
+        <span>●</span> Primary: Edge-TTS MP3 Audio | Fallback: Neural WebSpeech API
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CHAPTER & SCENE METADATA DEFINITION
+       ===================================================================== */
+    const CHAPTERS = [
+      {
+        id: 1,
+        code: "01 / 09",
+        title: "WHAT IS SAP & ERP",
+        elementId: "scene-ch1",
+        audioSrc: "audio/ch1_s1.mp3",
+        narration: "Welcome to the Learning Hub for Syed! SAP is an Enterprise Resource Planning system providing a single centralized source of truth across Finance, Procurement, Sales, and Warehouses in real time."
+      },
+      {
+        id: 2,
+        code: "02 / 09",
+        title: "CORE MODULES ANIMATED",
+        elementId: "scene-ch2",
+        audioSrc: "audio/ch2_s1.mp3",
+        narration: "From Finance and Procurement to Manufacturing and Warehousing, every module feeds real-time transaction data directly into the logistics core."
+      },
+      {
+        id: 3,
+        code: "03 / 09",
+        title: "EWM INTRO & DEPLOYMENT",
+        elementId: "scene-ch3",
+        audioSrc: "audio/ch3_s1.mp3",
+        narration: "EWM replaces classic WM with advanced wave management and robotics control, deployable as an embedded service or high-velocity decentralized system."
+      },
+      {
+        id: 4,
+        code: "04 / 09",
+        title: "STORAGE STRUCTURE & BINS",
+        elementId: "scene-ch4",
+        audioSrc: "audio/ch4_s1.mp3",
+        narration: "The warehouse hierarchy cascades from Warehouse Number down to Storage Type, Section, Bin coordinate, and the physical Quant batch."
+      },
+      {
+        id: 5,
+        code: "05 / 09",
+        title: "MASTER DATA & CIF",
+        elementId: "scene-ch5",
+        audioSrc: "audio/ch5_s1.mp3",
+        narration: "Master data synchronizes via Business Partners, Warehouse Product Masters, and Packaging Specifications to govern automated material handling."
+      },
+      {
+        id: 6,
+        code: "06 / 09",
+        title: "INBOUND PROCESS & PUTAWAY",
+        elementId: "scene-ch6",
+        audioSrc: "audio/ch6_s1.mp3",
+        narration: "Goods arrival triggers Goods Receipt at the dock, deconsolidation at work centers, and directed putaway into target rack storage bins."
+      },
+      {
+        id: 7,
+        code: "07 / 09",
+        title: "OUTBOUND PROCESS & WAVES",
+        elementId: "scene-ch7",
+        audioSrc: "audio/ch7_s1.mp3",
+        narration: "Outbound orders are grouped into waves, picked with precision strategies, packed with shipping labels, and cleared with Post Goods Issue."
+      },
+      {
+        id: 8,
+        code: "08 / 09",
+        title: "INTERNAL & RF EXECUTION",
+        elementId: "scene-ch8",
+        audioSrc: "audio/ch8_s1.mp3",
+        narration: "Storage control coordinates multi-step moves, while mobile RF scanners and auto-replenishment keep inventory rolling smoothly across the floor."
+      },
+      {
+        id: 9,
+        code: "09 / 09",
+        title: "ESSENTIAL T-CODES RECAP",
+        elementId: "scene-ch9",
+        audioSrc: "audio/ch9_s1.mp3",
+        narration: "Mastering MON, PRDI, PRDO, and RFUI gives you complete operational command of SAP Extended Warehouse Management. Congratulations, Syed!"
+      }
+    ];
+
+    /* =====================================================================
+       RESPONSIVE STAGE AUTO-FIT & ORIENTATION CONTROLLER
+       ===================================================================== */
+    const stage = document.getElementById("stage");
+    let currentOrientation = "portrait";
+
+    function resizeStage() {
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      const isLandscape = windowWidth > windowHeight;
+
+      if (isLandscape) {
+        // Landscape 1920x1080 Mode
+        stage.className = "landscape-stage";
+        currentOrientation = "landscape";
+        const baseWidth = 1920;
+        const baseHeight = 1080;
+        const scale = Math.min(windowWidth / baseWidth, windowHeight / baseHeight);
+        stage.style.transform = `scale(${scale})`;
+      } else {
+        // Portrait 1080x1920 Mode (Reel)
+        stage.className = "portrait-stage";
+        currentOrientation = "portrait";
+        const baseWidth = 1080;
+        const baseHeight = 1920;
+        const scale = Math.min(windowWidth / baseWidth, windowHeight / baseHeight);
+        stage.style.transform = `scale(${scale})`;
+      }
+    }
+
+    window.addEventListener("resize", resizeStage);
+    window.addEventListener("orientationchange", resizeStage);
+    resizeStage();
+
+    /* =====================================================================
+       AUDIO ENGINE: DUAL-MODE (MP3 PRIMARY + WEBSPEECH FALLBACK)
+       ===================================================================== */
+    let audioPlayer = new Audio();
+    let isWebSpeechFallback = false;
+    let availableVoices = [];
+
+    // Preload speech synthesis voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        availableVoices = window.speechSynthesis.getVoices();
+      };
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+
+    // Voice selection priority filter
+    function getBestVoice() {
+      const preferredVoices = [
+        "Google UK English Male",
+        "Microsoft Guy Online (Natural) - English (United States)",
+        "Microsoft Ryan Online (Natural) - English (United States)",
+        "Google US English",
+        "Daniel",
+        "Samantha"
+      ];
+      for (const name of preferredVoices) {
+        const found = availableVoices.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
+        if (found) return found;
+      }
+      return availableVoices.find(v => v.lang.startsWith("en")) || availableVoices[0];
+    }
+
+    // Web Speech API with sentence chunking & Chrome 15s cutoff guard
+    function speakTextWithFallback(text, onComplete) {
+      if (!('speechSynthesis' in window)) {
+        setTimeout(onComplete, 5000);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      // Chunk text into sentence fragments < 180 chars
+      const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
+      let currentIndex = 0;
+
+      // Chrome 15-second cutoff guard
+      const resumeInterval = setInterval(() => {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        } else {
+          clearInterval(resumeInterval);
+        }
+      }, 10000);
+
+      function speakNextChunk() {
+        if (currentIndex >= sentences.length) {
+          clearInterval(resumeInterval);
+          setTimeout(onComplete, 600);
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(sentences[currentIndex].trim());
+        utterance.voice = getBestVoice();
+        utterance.rate = 0.95;
+        utterance.pitch = 1.0;
+
+        utterance.onend = () => {
+          currentIndex++;
+          speakNextChunk();
+        };
+
+        utterance.onerror = () => {
+          currentIndex++;
+          speakNextChunk();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextChunk();
+    }
+
+    function playSceneAudio(sceneData, onComplete) {
+      // Attempt primary MP3 playback
+      audioPlayer.src = sceneData.audioSrc;
+      const playPromise = audioPlayer.play();
+
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          // MP3 file found and playing
+          audioPlayer.onended = () => {
+            setTimeout(onComplete, 600);
+          };
+        }).catch(() => {
+          // Fallback to Web Speech API
+          console.warn(`[Audio] Primary MP3 (${sceneData.audioSrc}) not reachable. Switching to SpeechSynthesis fallback.`);
+          isWebSpeechFallback = true;
+          speakTextWithFallback(sceneData.narration, onComplete);
+        });
+      }
+    }
+
+    /* =====================================================================
+       SCENE SEQUENCER & CINEMATIC GSAP TIMELINES
+       ===================================================================== */
+    let currentChapterIndex = 0;
+    const cornerTag = document.getElementById("corner-tag-text");
+
+    // Check URL parameters for ?chapter=N
+    const urlParams = new URLSearchParams(window.location.search);
+    const chapterParam = parseInt(urlParams.get("chapter"), 10);
+    const autostartParam = urlParams.get("autostart");
+
+    if (!isNaN(chapterParam) && chapterParam >= 1 && chapterParam <= CHAPTERS.length) {
+      currentChapterIndex = chapterParam - 1;
+    }
+
+    function animateSceneIn(scene) {
+      const el = document.getElementById(scene.elementId);
+      cornerTag.textContent = `${scene.code} • ${scene.title}`;
+
+      // Reset all viewports
+      document.querySelectorAll(".scene-viewport").forEach(vp => {
+        vp.classList.remove("active");
+        gsap.set(vp, { opacity: 0 });
+      });
+
+      el.classList.add("active");
+
+      // GSAP entrance timeline
+      const tl = gsap.timeline();
+      tl.fromTo(el, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" })
+        .fromTo(el.querySelectorAll(".scene-category, .scene-title, .scene-subtitle"), 
+          { y: 30, opacity: 0 }, 
+          { y: 0, opacity: 1, stagger: 0.12, duration: 0.6, ease: "power2.out" }, "-=0.4")
+        .fromTo(el.querySelectorAll(".module-card, .flow-step, .erp-node"), 
+          { y: 35, opacity: 0, scale: 0.95 }, 
+          { y: 0, opacity: 1, scale: 1, stagger: 0.08, duration: 0.5, ease: "back.out(1.2)" }, "-=0.3")
+        .fromTo(el.querySelector(".narration-ticker"), 
+          { y: 20, opacity: 0 }, 
+          { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.2");
+
+      return tl;
+    }
+
+    function advanceToNextScene() {
+      // Check if user requested a single chapter only via URL
+      if (!isNaN(chapterParam) && !urlParams.get("loop")) {
+        console.log(`Single chapter playback complete for Chapter ${chapterParam}.`);
+        return;
+      }
+
+      currentChapterIndex++;
+      if (currentChapterIndex >= CHAPTERS.length) {
+        currentChapterIndex = 0; // Loop presentation
+      }
+      playCurrentChapter();
+    }
+
+    function playCurrentChapter() {
+      const currentScene = CHAPTERS[currentChapterIndex];
+      animateSceneIn(currentScene);
+      playSceneAudio(currentScene, advanceToNextScene);
+    }
+
+    /* =====================================================================
+       START OVERLAY & INTERACTION UNLOCK
+       ===================================================================== */
+    const startOverlay = document.getElementById("start-overlay");
+
+    function startPresentation() {
+      startOverlay.classList.add("hidden");
+      playCurrentChapter();
+    }
+
+    startOverlay.addEventListener("click", startPresentation);
+
+    // Support headless automation recording flags (e.g. ?autostart=1)
+    if (autostartParam === "1" || autostartParam === "true") {
+      setTimeout(startPresentation, 500);
+    }
+  </script>
+</body>
+</html>

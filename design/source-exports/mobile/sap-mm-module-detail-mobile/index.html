@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary": "#ffffff", "on-error-container": "#93000a", "on-background": "#0c1d2d", "surface-container-high": "#daeaff", "on-primary-fixed-variant": "#004396", "primary-fixed": "#d8e2ff", "on-surface-variant": "#414754", "surface": "#f8f9ff", "tertiary-container": "#03828e", "tertiary-fixed-dim": "#76d5e1", "on-secondary-fixed": "#051d30", "on-secondary-container": "#50657b", "on-error": "#ffffff", "surface-container-highest": "#d3e4fb", "surface-container": "#e4efff", "surface-bright": "#f8f9ff", "on-surface": "#0c1d2d", "outline-variant": "#c1c6d7", "surface-container-low": "#eef4ff", "outline": "#727786", "secondary-container": "#cce2fc", "on-secondary": "#ffffff", "tertiary": "#006771", "primary-fixed-dim": "#aec6ff", "on-primary": "#ffffff", "secondary-fixed": "#cfe5ff", "on-tertiary-container": "#fcffff", "secondary-fixed-dim": "#b3c9e2", "on-tertiary-fixed": "#001f23", "on-primary-fixed": "#001a42", "on-tertiary-fixed-variant": "#004f57", "surface-container-lowest": "#ffffff", "primary": "#0058c2", "on-primary-container": "#fffeff", "tertiary-fixed": "#93f1fe", "secondary": "#4b6076", "inverse-primary": "#aec6ff", "surface-variant": "#d3e4fb", "inverse-on-surface": "#e9f1ff", "on-secondary-fixed-variant": "#34495e", "primary-container": "#0070f2", "error": "#ba1a1a", "background": "#f8f9ff", "inverse-surface": "#223243", "surface-tint": "#005ac4", "error-container": "#ffdad6", "surface-dim": "#cbdcf2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "gutter": "1.25rem", "margin": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-md": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "display-lg-mobile": ["Inter"], "label-sm": ["Inter"], "title-md": ["Inter"], "body-md": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-sm": ["Inter"] }, "fontSize": { "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }], "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#1D2D3E] shadow-[0_2px_6px_rgba(29,45,62,0.12)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">S</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-inverse-on-surface leading-tight">Learning Hub</span><span class="font-label-sm text-label-sm text-surface-container-high opacity-80">for Syed</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-inverse-on-surface hover:bg-surface-container-lowest/10 transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-screen"><div class="flex flex-col w-full pb-24">
+<!-- Top Breadcrumb & Back Header -->
+<section class="px-gutter pt-space-md pb-space-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<a class="inline-flex items-center gap-space-xs text-primary font-label-md text-label-md hover:opacity-80 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to All Modules</span>
+</a>
+<span class="bg-secondary-container text-on-secondary-container px-space-sm py-0.5 rounded-full font-label-sm text-label-sm">
+        SAP MM • Logistics
+      </span>
+</div>
+<!-- Title & High-level Context -->
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight mt-space-xs">
+      SAP MM — Materials Management
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+      Procure-to-Pay (P2P), Master Data &amp; Inventory
+    </p>
+<!-- Badges Row -->
+<div class="flex flex-wrap items-center gap-space-xs mt-space-sm">
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-on-primary-fixed-variant px-space-sm py-1 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">tune</span>
+        Intermediate
+      </span>
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-space-sm py-1 rounded-full">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+        Core Focus
+      </span>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-secondary font-label-sm text-label-sm px-space-sm py-1 rounded-full">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+        28h / 16 Lessons
+      </span>
+</div>
+</section>
+<!-- Progress Overview Card -->
+<section class="px-gutter mt-space-xs">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Ambient Fiori decorative accent -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary-fixed/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center gap-space-md">
+<!-- SVG Circular Ring -->
+<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 44 44">
+<circle class="text-surface-container-high" cx="22" cy="22" fill="transparent" r="18" stroke="currentColor" stroke-width="4.5"></circle>
+<circle class="text-primary-container" cx="22" cy="22" fill="transparent" r="18" stroke="currentColor" stroke-dasharray="113.1" stroke-dashoffset="39.58" stroke-linecap="round" stroke-width="4.5"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center leading-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">65%</span>
+</div>
+</div>
+<!-- Detail Texts -->
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Curriculum Progress</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">10/16 Done</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5 truncate">
+            18.5 hrs logged • 8 Quizzes Passed
+          </p>
+<div class="flex items-center gap-1.5 mt-1.5 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span>4-day learning streak! You're on track.</span>
+</div>
+</div>
+</div>
+<!-- Action Button inside Card -->
+<a class="mt-space-md w-full bg-primary-container hover:bg-primary active:scale-[0.99] transition-all text-on-primary py-2.5 px-space-md rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-sm" href="#lesson-11">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Resume Lesson 11: MIGO Goods Receipt</span>
+</a>
+</div>
+</section>
+<!-- Horizontal Scrollable Segmented Tabs -->
+<section class="mt-space-md bg-surface-container-lowest sticky top-16 z-30 shadow-sm">
+<div class="flex items-center overflow-x-auto no-scrollbar px-gutter space-x-space-md whitespace-nowrap">
+<button class="py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1">
+        Overview
+      </button>
+<button class="py-space-sm font-label-md text-label-md text-primary font-bold relative flex items-center gap-1">
+<span>Topics (16)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+<span class="absolute bottom-0 left-0 right-0 h-[2px] bg-primary rounded-t-full"></span>
+</button>
+<button class="py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1">
+<span>T-codes</span>
+<span class="bg-surface-container-high text-primary px-1.5 py-0.2 rounded-full text-label-sm">24</span>
+</button>
+<button class="py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+        Notes (12)
+      </button>
+<button class="py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+        Practice (5)
+      </button>
+</div>
+</section>
+<!-- Quick T-Codes Horizontal Strip -->
+<section class="px-gutter mt-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">terminal</span>
+<h2 class="font-label-lg text-label-lg text-on-surface">Essential MM T-Codes</h2>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold cursor-pointer">View All 24</span>
+</div>
+<!-- Scrollable Horizontal Chip Grid -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1">
+<!-- MM01 -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'MM01')">
+<div class="bg-surface-container px-1.5 py-0.5 rounded font-label-md text-label-md text-primary font-bold">MM01</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Create Mat</span>
+<span class="text-[10px] text-on-surface-variant">Master Data</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+<!-- BP -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'BP')">
+<div class="bg-surface-container px-1.5 py-0.5 rounded font-label-md text-label-md text-primary font-bold">BP</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Partner</span>
+<span class="text-[10px] text-on-surface-variant">Vendor/Customer</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+<!-- ME21N -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'ME21N')">
+<div class="bg-secondary-container px-1.5 py-0.5 rounded font-label-md text-label-md text-on-secondary-fixed font-bold">ME21N</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Create PO</span>
+<span class="text-[10px] text-on-surface-variant">Procurement</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+<!-- MIGO -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'MIGO')">
+<div class="bg-tertiary-fixed px-1.5 py-0.5 rounded font-label-md text-label-md text-on-tertiary-fixed font-bold">MIGO</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Goods Mvt</span>
+<span class="text-[10px] text-on-surface-variant">GR / GI</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+<!-- MIRO -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'MIRO')">
+<div class="bg-surface-container px-1.5 py-0.5 rounded font-label-md text-label-md text-primary font-bold">MIRO</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Invoice</span>
+<span class="text-[10px] text-on-surface-variant">Logistics Verif</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+<!-- MMBE -->
+<button class="shrink-0 bg-surface-container-lowest hover:bg-surface-container-high/40 active:scale-95 transition-all p-2 rounded-lg flex items-center gap-2 shadow-sm text-left" onclick="copyCode(this, 'MMBE')">
+<div class="bg-surface-container px-1.5 py-0.5 rounded font-label-md text-label-md text-primary font-bold">MMBE</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Stock View</span>
+<span class="text-[10px] text-on-surface-variant">Overview</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+</button>
+</div>
+</section>
+<!-- Interactive Topic Accordions -->
+<section class="px-gutter mt-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Units &amp; Course Syllabus</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 Units total</span>
+</div>
+<!-- Unit 1: Enterprise Structure & Master Data (Completed) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion('unit1')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Unit 1</span>
+<span class="bg-surface-container-high text-primary px-1.5 py-0.2 rounded-full font-label-sm text-label-sm">4/4 Complete</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate font-semibold">Enterprise Structure &amp; Master Data</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="unit1-chevron">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-space-xs flex flex-col gap-2" id="unit1">
+<div class="flex items-center justify-between py-1.5 pl-2 text-on-surface-variant text-body-md font-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="line-through opacity-80">1.1 Plants, Storage Locations &amp; Pur Org</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">35m</span>
+</div>
+<div class="flex items-center justify-between py-1.5 pl-2 text-on-surface-variant text-body-md font-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="line-through opacity-80">1.2 Material Master (MM01/MM02/MM03)</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">55m</span>
+</div>
+<div class="flex items-center justify-between py-1.5 pl-2 text-on-surface-variant text-body-md font-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="line-through opacity-80">1.3 Business Partner &amp; Vendor Integration</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">40m</span>
+</div>
+<div class="flex items-center justify-between py-1.5 pl-2 text-on-surface-variant text-body-md font-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="line-through opacity-80">1.4 Purchasing Info Records &amp; Source Lists</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">45m</span>
+</div>
+</div>
+</div>
+<!-- Unit 2: Procurement & P2P Processes (In Progress) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion('unit2')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">pending</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Unit 2 • In Progress</span>
+<span class="bg-primary-fixed text-primary px-1.5 py-0.2 rounded-full font-label-sm text-label-sm">3/4 Done</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate font-semibold">Procurement &amp; P2P Processes</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-200 rotate-180" id="unit2-chevron">expand_more</span>
+</button>
+<!-- Unit 2 Expanded List -->
+<div class="px-space-md pb-space-md pt-space-xs flex flex-col gap-2" id="unit2">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface truncate">2.1 Purchase Requisition (PR) Creation</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">40m</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface truncate">2.2 RFQ &amp; Vendor Quotation (ME41)</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">50m</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface truncate">2.3 Standard Purchase Order ME21N</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">65m</span>
+</div>
+<!-- 2.4 In Progress Item -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-high/60">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px] animate-pulse">radio_button_checked</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-primary truncate font-bold">2.4 Outline Agreements: Contracts &amp; Scheduling</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 4 of 6 Completed (12m left)</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-md shrink-0 flex items-center gap-1 active:scale-95 transition-all">
+<span>Resume</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Unit 3: Inventory Management & MIGO (Active Unit) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="lesson-11">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion('unit3')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">warehouse</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">Unit 3 • Active Unit</span>
+<span class="bg-tertiary-fixed-dim/40 text-on-tertiary-fixed-variant px-1.5 py-0.2 rounded-full font-label-sm text-label-sm">Lesson 11 Active</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate font-semibold">Inventory Management &amp; MIGO</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-200 rotate-180" id="unit3-chevron">expand_more</span>
+</button>
+<!-- Unit 3 Content -->
+<div class="px-space-md pb-space-md pt-space-xs flex flex-col gap-2" id="unit3">
+<!-- 3.1 Active Lesson -->
+<div class="p-3 rounded-lg bg-primary-fixed/30 flex flex-col gap-2 shadow-sm">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-start gap-2">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold leading-tight">3.1 Movement Types (101, 103, 311 &amp; 501)</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-[13px] mt-0.5">Understanding material documents, accounting doc link &amp; posting</span>
+</div>
+</div>
+<span class="bg-primary text-on-primary px-2 py-0.5 rounded text-label-sm font-label-sm shrink-0">Now</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-secondary">Estimated: 45 min • Interactive Sandbox</span>
+<button class="text-primary font-label-sm text-label-sm font-bold flex items-center gap-0.5 hover:underline">
+<span>Start Sandbox</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- 3.2 Locked -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low opacity-75">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">3.2 Goods Receipt via MIGO &amp; Quality Hold</span>
+<span class="text-[11px] text-on-surface-variant">Prerequisite: Complete Movement Types</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">50m</span>
+</div>
+<!-- 3.3 Locked -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low opacity-75">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">3.3 Stock Transfers &amp; Transfer Postings (Plant-to-Plant)</span>
+<span class="text-[11px] text-on-surface-variant">Prerequisite: Complete 3.2</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">45m</span>
+</div>
+<!-- 3.4 Locked -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low opacity-75">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface truncate">3.4 Physical Inventory Cycle Counting &amp; Differences</span>
+<span class="text-[11px] text-on-surface-variant">Includes MI01, MI04, MI07</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">60m</span>
+</div>
+</div>
+</div>
+<!-- Unit 4: Invoice Verification & Integration (Locked) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden opacity-85">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion('unit4')">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Unit 4 • Locked</span>
+<span class="bg-surface-container text-secondary px-1.5 py-0.2 rounded-full font-label-sm text-label-sm">0/4 Done</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface truncate font-semibold">Logistics Invoice Verification &amp; Integration</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="unit4-chevron">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-space-xs flex flex-col gap-2" id="unit4">
+<div class="flex items-center justify-between py-1 pl-2 text-outline text-body-md font-body-md">
+<span>4.1 MIRO Invoice Entry &amp; 3-Way Matching</span>
+<span class="text-label-sm font-label-sm">50m</span>
+</div>
+<div class="flex items-center justify-between py-1 pl-2 text-outline text-body-md font-body-md">
+<span>4.2 Price Variances &amp; Tolerances</span>
+<span class="text-label-sm font-label-sm">40m</span>
+</div>
+<div class="flex items-center justify-between py-1 pl-2 text-outline text-body-md font-body-md">
+<span>4.3 GR/IR Clearing Account Maintenance (F.13)</span>
+<span class="text-label-sm font-label-sm">45m</span>
+</div>
+<div class="flex items-center justify-between py-1 pl-2 text-outline text-body-md font-body-md">
+<span>4.4 Cross-Module Integration with FI &amp; EWM</span>
+<span class="text-label-sm font-label-sm">60m</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Modules Carousel / Compact Stack -->
+<section class="px-gutter mt-space-lg mb-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Connected Learning Paths</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-[13px]">Cross-module touchpoints in Syed's plan</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs mt-space-xs">
+<!-- Related 1: SAP EWM -->
+<a class="bg-surface-container-lowest p-space-sm rounded-xl flex items-center justify-between shadow-sm hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">SAP EWM Level 1</span>
+<span class="bg-tertiary-fixed/60 text-on-tertiary-fixed text-[10px] px-1.5 py-0.2 rounded font-semibold">Key Link</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-[12px] truncate">Inbound Delivery &amp; Storage Bin Handling</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<span class="font-label-md text-label-md text-tertiary font-bold">75%</span>
+<div class="w-12 h-1.5 bg-surface-container rounded-full mt-0.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">chevron_right</span>
+</div>
+</a>
+<!-- Related 2: SAP FI -->
+<a class="bg-surface-container-lowest p-space-sm rounded-xl flex items-center justify-between shadow-sm hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">SAP FI (Financials)</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-[12px] truncate">General Ledger &amp; Automatic Account Assignment (OBYC)</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary font-bold">50%</span>
+<div class="w-12 h-1.5 bg-surface-container rounded-full mt-0.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">chevron_right</span>
+</div>
+</a>
+<!-- Related 3: SAP SD -->
+<a class="bg-surface-container-lowest p-space-sm rounded-xl flex items-center justify-between shadow-sm hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">SAP SD (Sales &amp; Distribution)</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-[12px] truncate">Intercompany STO, Availability Check &amp; Billing</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-right">
+<span class="font-label-md text-label-md text-secondary font-bold">45%</span>
+<div class="w-12 h-1.5 bg-surface-container rounded-full mt-0.5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">chevron_right</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Sticky Quick Action Bar above Shell Bottom Tab Bar -->
+<div class="fixed bottom-16 left-0 right-0 z-40 px-gutter pb-2 pt-2 bg-surface/90 backdrop-blur-md flex items-center justify-between gap-space-sm shadow-lg max-w-[430px] mx-auto">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Next Topic</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Lesson 11: Movement Types (101/103)</span>
+</div>
+<button class="bg-primary text-on-primary px-space-md py-2.5 rounded-lg font-label-lg text-label-lg flex items-center gap-1.5 shadow-md active:scale-95 transition-all shrink-0">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Continue (18m)</span>
+</button>
+</div>
+</div>
+<script>
+  function toggleAccordion(id) {
+    const el = document.getElementById(id);
+    const chevron = document.getElementById(id + '-chevron');
+    if (!el) return;
+    
+    if (el.classList.contains('hidden')) {
+      el.classList.remove('hidden');
+      if (chevron) chevron.classList.add('rotate-180');
+    } else {
+      el.classList.add('hidden');
+      if (chevron) chevron.classList.remove('rotate-180');
+    }
+  }
+
+  function copyCode(btn, code) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code);
+    }
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (icon) {
+      const orig = icon.textContent;
+      icon.textContent = 'done';
+      icon.classList.add('text-primary');
+      setTimeout(() => {
+        icon.textContent = orig;
+        icon.classList.remove('text-primary');
+      }, 1200);
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_10px_rgba(29,45,62,0.06)]" data-active-classes="text-primary font-label-md font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors" data-path="sap" href="#"><span class="material-symbols-outlined text-[22px]">layers</span><span class="font-label-sm text-label-sm mt-0.5">SAP</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors" data-path="sap-ewm" href="#"><span class="material-symbols-outlined text-[22px]">warehouse</span><span class="font-label-sm text-label-sm mt-0.5">SAP EWM</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors" data-path="practice" href="#"><span class="material-symbols-outlined text-[22px]">assignment_turned_in</span><span class="font-label-sm text-label-sm mt-0.5">Practice</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] text-on-surface-variant transition-colors" data-path="progress" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm text-label-sm mt-0.5">Progress</span></a></div></nav></body></html>
