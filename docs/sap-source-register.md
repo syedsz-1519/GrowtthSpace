@@ -10,6 +10,7 @@
 | SAP Extended Warehouse Management learning | SAP Learning | https://learning.sap.com/ | Official course discovery, learning journeys, and SAP skill resources | Course availability and prerequisites change; do not claim certification eligibility |
 | SAP EWM 9.5 Master Guide | SAP Help document | https://help.sap.com/doc/f4c44d4a6deb46e381bd047eb8bd47eb/9.5.0.2/en-US/EWM950_Master_Guide.pdf | Historical architecture and implementation planning context | Historical 2020-era guide; not a current step-by-step configuration authority |
 | SAP EWM road map topic list | roadmap.sh | https://roadmap.sh/ai/roadmap/sap-ewm-pm9i0 | Broad study-topic discovery | Community-created; validate every topic and implementation statement in SAP Help |
+| Prayer time calculation | AlAdhan Prayer Times API | https://aladhan.com/prayer-times-api | Calculates daily prayer times from coordinates or a city, method, and Asr convention | Independent service; confirm local mosque timetable when precision or local adjustments matter |
 
 ## Verification policy
 

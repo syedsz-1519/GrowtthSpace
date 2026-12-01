@@ -5,36 +5,43 @@ import {
   LayoutGrid,
   Plus,
   Check,
-  Bell,
-  BellOff,
-  Moon,
-  Sun,
-  MapPin,
   Pencil,
   Trash2,
   FileText,
   FolderOpen,
   X,
   CheckCircle2,
-  Cloud,
 } from 'lucide-react';
 import { useLearning } from '../context/LearningContext';
 import {
-  PRAYER_TIMINGS_DATA,
   ScheduleBlock,
   ScheduleTrack,
   WEEKLY_MATRIX_ROWS,
 } from '../data/curriculumData';
+import { PrayerTimetable } from '../components/PrayerTimetable';
 
-const WEEK_DAYS = [
-  { key: 'mon', short: 'MON', date: '15', full: 'Monday, 15 December 2025' },
-  { key: 'tue', short: 'TUE', date: '16', full: 'Tuesday, 16 December 2025' },
-  { key: 'wed', short: 'WED', date: '17', full: 'Wednesday, 17 December 2025' },
-  { key: 'thu', short: 'TODAY', date: '18 THU', full: 'Thursday, 18 December 2025', isToday: true },
-  { key: 'fri', short: 'FRI', date: '19', full: 'Friday, 19 December 2025' },
-  { key: 'sat', short: 'SAT', date: '20', full: 'Saturday, 20 December 2025' },
-  { key: 'sun', short: 'SUN', date: '21', full: 'Sunday, 21 December 2025' },
-];
+const WEEK_DAYS = (() => {
+  const keys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const today = new Date();
+  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
+  return keys.map((key, index) => {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + index);
+    const isToday = date.toDateString() === today.toDateString();
+    return {
+      key,
+      short: isToday ? 'TODAY' : new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(date).toUpperCase(),
+      date: new Intl.DateTimeFormat(undefined, { day: '2-digit' }).format(date),
+      full: new Intl.DateTimeFormat(undefined, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(date),
+      isToday,
+    };
+  });
+})();
 
 const TRACK_META: Record<
   ScheduleTrack,
@@ -120,11 +127,10 @@ export function SchedulePage() {
     showToast,
   } = useLearning();
 
-  const [selectedDayKey, setSelectedDayKey] = useState('thu');
+  const [selectedDayKey, setSelectedDayKey] = useState(
+    () => WEEK_DAYS.find((day) => day.isToday)?.key ?? WEEK_DAYS[0].key
+  );
   const [viewMode, setViewMode] = useState<'day' | 'week'>('day');
-  const [prayerAlertsOn, setPrayerAlertsOn] = useState(false);
-  const [showPrayerSettings, setShowPrayerSettings] = useState(false);
-  const [prayerCity, setPrayerCity] = useState('Secunderabad');
 
   // Modals
   const [showAddModal, setShowAddModal] = useState(false);
@@ -139,7 +145,7 @@ export function SchedulePage() {
   const [subSlotBDraft, setSubSlotBDraft] = useState('');
 
   const activeDay = useMemo(
-    () => WEEK_DAYS.find((d) => d.key === selectedDayKey) || WEEK_DAYS[3],
+    () => WEEK_DAYS.find((d) => d.key === selectedDayKey) || WEEK_DAYS.find((day) => day.isToday) || WEEK_DAYS[0],
     [selectedDayKey]
   );
 
@@ -238,17 +244,6 @@ export function SchedulePage() {
     setNewNotes('');
   };
 
-  const handleTogglePrayerAlert = () => {
-    const next = !prayerAlertsOn;
-    setPrayerAlertsOn(next);
-    showToast(
-      next
-        ? `Adhan reminders enabled for ${prayerCity}`
-        : `Adhan reminders muted for ${prayerCity}`,
-      next ? 'success' : 'info'
-    );
-  };
-
   const focusedSessionCount = scheduleBlocks.filter((b) => b.track !== 'prayer').length;
 
   // SVG stroke offsets for donut ring
@@ -264,32 +259,6 @@ export function SchedulePage() {
       return seg;
     });
   }, [hoursBreakdown.items]);
-
-  const renderPrayerMarker = (
-    time: string,
-    title: string,
-    rightNote: string,
-    icon: 'moon' | 'sun'
-  ) => (
-    <div className="relative py-1">
-      <div className="absolute -left-6 sm:-left-8 top-3 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white shadow-sm flex items-center justify-center">
-        <div className="w-1.5 h-1.5 bg-white rounded-full" />
-      </div>
-      <div className="flex flex-wrap items-center gap-2.5 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200/70 text-emerald-900 text-xs font-semibold">
-        <span className="font-mono font-bold text-emerald-700">{time}</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-        <span className="flex items-center gap-1.5 font-bold">
-          {icon === 'moon' ? (
-            <Moon className="w-3.5 h-3.5 text-emerald-600" />
-          ) : (
-            <Sun className="w-3.5 h-3.5 text-emerald-600" />
-          )}
-          {title}
-        </span>
-        <span className="text-on-surface-variant/75 text-[11px] sm:ml-auto">{rightNote}</span>
-      </div>
-    </div>
-  );
 
   const renderTimelineBlock = (block: ScheduleBlock) => {
     const meta = TRACK_META[block.track];
@@ -646,7 +615,7 @@ export function SchedulePage() {
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-primary-container" />
                   <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
-                    Scheduled Learning Blocks &amp; Daily Prayers
+                    Scheduled Learning Blocks
                   </h2>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-on-surface-variant">
@@ -668,33 +637,12 @@ export function SchedulePage() {
               {/* Vertical Timeline Rail */}
               <div className="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-high">
                 {blockById('sb-1') && renderTimelineBlock(blockById('sb-1')!)}
-                {renderPrayerMarker(
-                  '05:13 AM',
-                  'Fajr Prayer Marker',
-                  `Sunrise at 06:30 AM • ${prayerCity}`,
-                  'moon'
-                )}
                 {blockById('sb-2') && renderTimelineBlock(blockById('sb-2')!)}
                 {blockById('sb-3') && renderTimelineBlock(blockById('sb-3')!)}
                 {blockById('sb-4') && renderTimelineBlock(blockById('sb-4')!)}
                 {blockById('sb-5') && renderTimelineBlock(blockById('sb-5')!)}
                 {blockById('sb-6') && renderTimelineBlock(blockById('sb-6')!)}
-                {renderPrayerMarker('03:17 PM', 'Asr Prayer Marker', 'Afternoon pause & tea', 'sun')}
                 {blockById('sb-7') && renderTimelineBlock(blockById('sb-7')!)}
-                <div className="space-y-2">
-                  {renderPrayerMarker(
-                    '05:40 PM',
-                    'Maghrib Prayer Marker',
-                    'Sunset prayer & reflection',
-                    'sun'
-                  )}
-                  {renderPrayerMarker(
-                    '06:57 PM',
-                    'Isha Prayer Marker',
-                    'Night prayer before evening sprint',
-                    'moon'
-                  )}
-                </div>
                 {blockById('sb-8') && renderTimelineBlock(blockById('sb-8')!)}
                 {customBlocks.map((cb) => renderTimelineBlock(cb))}
               </div>
@@ -806,136 +754,9 @@ export function SchedulePage() {
           )}
         </section>
 
-        {/* Right 4 Columns: Prayer Timings, Study Donut, 90-Day Goal, Shortcuts */}
+        {/* Right 4 Columns: Live Prayer Timetable, Study Donut, 90-Day Goal, Shortcuts */}
         <aside className="lg:col-span-4 flex flex-col gap-5">
-          {/* 1. Prayer Timings Dark Card */}
-          <div className="bg-[#1E1F3A] text-white rounded-[20px] p-5 sm:p-6 shadow-xl relative overflow-hidden border border-indigo-950/40">
-            <div className="flex items-start justify-between gap-3 mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#8CC81E] flex items-center justify-center text-[#1E1F3A] shrink-0">
-                  <Moon className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white leading-snug">Prayer Timings</h3>
-                  <div className="text-[11px] text-[#C4B5FD] font-medium flex items-center gap-1.5 flex-wrap">
-                    <span>20 Jumada II 1448</span>
-                    <span className="text-indigo-400">•</span>
-                    <span className="inline-flex items-center gap-1 text-slate-200">
-                      <MapPin className="w-3 h-3 text-[#8CC81E]" />
-                      {prayerCity}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleTogglePrayerAlert}
-                title="Toggle Adhan Notifications"
-                className={`p-2 rounded-xl transition-colors ${
-                  prayerAlertsOn
-                    ? 'bg-[#8CC81E]/25 text-[#8CC81E]'
-                    : 'bg-white/10 hover:bg-white/15 text-[#C4B5FD]'
-                }`}
-              >
-                {prayerAlertsOn ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {/* Lime-Green Next Prayer Pill */}
-            <div className="bg-[#8CC81E] text-[#1E1F3A] rounded-2xl p-3.5 mb-5 flex items-center justify-between shadow-md">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#1E1F3A]/15 flex items-center justify-center text-[#1E1F3A]">
-                  <Cloud className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1E1F3A]/80 leading-none">
-                    Next Prayer
-                  </div>
-                  <div className="text-sm font-black tracking-tight mt-0.5">DHUHR</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-black font-mono leading-none tracking-tight">
-                  12:05
-                </div>
-                <div className="text-[10px] font-bold text-[#1E1F3A]/80 mt-0.5">in 1h 23m</div>
-              </div>
-            </div>
-
-            {/* Prayer Rows */}
-            <div className="space-y-1 text-xs">
-              {PRAYER_TIMINGS_DATA.map((pt, i) => (
-                <React.Fragment key={pt.id}>
-                  {pt.status === 'next' ? (
-                    <div className="flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#8CC81E]/20 border border-[#8CC81E]/40 font-bold">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#8CC81E]" />
-                        <span className="text-white">{pt.name}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono font-black text-white text-sm">{pt.time}</span>
-                        <span className="text-[10px] bg-[#8CC81E] text-[#1E1F3A] font-extrabold px-1.5 py-0.5 rounded">
-                          Upcoming
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/5 transition-colors text-[#C4B5FD]">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-2 h-2 rounded-full bg-slate-500" />
-                        <span className="font-medium">{pt.name}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono font-semibold text-slate-200">{pt.time}</span>
-                        {pt.status === 'done' && (
-                          <span className="text-[10px] text-emerald-400 font-semibold">Done</span>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {i < PRAYER_TIMINGS_DATA.length - 1 && <div className="border-t border-white/5" />}
-                </React.Fragment>
-              ))}
-            </div>
-
-            {showPrayerSettings && (
-              <div className="mt-3 p-3 rounded-xl bg-white/10 text-xs flex items-center justify-between gap-2">
-                <span className="text-[#C4B5FD]">Location:</span>
-                <div className="flex gap-1.5">
-                  {['Secunderabad', 'Hyderabad', 'Riyadh'].map((city) => (
-                    <button
-                      key={city}
-                      type="button"
-                      onClick={() => {
-                        setPrayerCity(city);
-                        setShowPrayerSettings(false);
-                        showToast(`Prayer location set to ${city}`, 'success');
-                      }}
-                      className={`px-2 py-0.5 rounded font-semibold ${
-                        prayerCity === city
-                          ? 'bg-[#8CC81E] text-[#1E1F3A]'
-                          : 'bg-white/10 text-white hover:bg-white/20'
-                      }`}
-                    >
-                      {city}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-[#C4B5FD]/80">
-              <span>Qibla: 288° WNW</span>
-              <button
-                type="button"
-                onClick={() => setShowPrayerSettings((s) => !s)}
-                className="hover:text-white transition-colors"
-              >
-                Prayer Settings →
-              </button>
-            </div>
-          </div>
+          <PrayerTimetable />
 
           {/* 2. Study Hours Today SVG Donut */}
           <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-5 shadow-sm">

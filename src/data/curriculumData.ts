@@ -2471,22 +2471,6 @@ export interface ScheduleBlock {
   isCustom?: boolean;
 }
 
-export interface PrayerTimingItem {
-  id: string;
-  name: string;
-  time: string;
-  status: 'done' | 'info' | 'next' | 'upcoming';
-}
-
-export const PRAYER_TIMINGS_DATA: PrayerTimingItem[] = [
-  { id: 'pt-fajr', name: 'Fajr', time: '05:13 AM', status: 'done' },
-  { id: 'pt-sunrise', name: 'Sunrise', time: '06:30 AM', status: 'info' },
-  { id: 'pt-dhuhr', name: 'Dhuhr (Next)', time: '12:05 PM', status: 'next' },
-  { id: 'pt-asr', name: 'Asr', time: '03:17 PM', status: 'upcoming' },
-  { id: 'pt-maghrib', name: 'Maghrib', time: '05:40 PM', status: 'upcoming' },
-  { id: 'pt-isha', name: 'Isha', time: '06:57 PM', status: 'upcoming' },
-];
-
 export const INITIAL_SCHEDULE_BLOCKS: ScheduleBlock[] = [
   {
     id: 'sb-1',
@@ -2523,10 +2507,10 @@ export const INITIAL_SCHEDULE_BLOCKS: ScheduleBlock[] = [
   },
   {
     id: 'sb-4',
-    timeRange: '12:00 - 12:30 PM',
+    timeRange: 'Around Dhuhr • follow live timetable',
     durationMins: 30,
     title: 'Dhuhr Prayer Break & Rest',
-    description: 'Congregational prayer at 12:05 PM, mindful break, nutrition & recharge.',
+    description: 'Schedule this break around today’s live Dhuhr time, then take time to rest and recharge.',
     track: 'prayer',
     tagLabel: 'Prayer Block',
     done: false,
@@ -2596,7 +2580,7 @@ export const WEEKLY_MATRIX_ROWS = [
     track: 'sap-ewm' as const,
   },
   {
-    window: '05:13 AM Fajr',
+    window: 'Fajr • live timetable',
     type: 'prayer' as const,
     bannerText: 'Fajr Prayer & Morning Quran Recitation',
   },
@@ -2613,7 +2597,7 @@ export const WEEKLY_MATRIX_ROWS = [
     track: 'sap-ewm' as const,
   },
   {
-    window: '12:00 - 12:30 PM',
+    window: 'Dhuhr • live timetable',
     type: 'prayer' as const,
     bannerText: 'Dhuhr Prayer & Lunch',
   },

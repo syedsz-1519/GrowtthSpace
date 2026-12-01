@@ -4,6 +4,8 @@
 
 The GitHub repository is **public**. Treat every committed file as visible to anyone. The application is primarily client-side; this repository does not establish a production identity provider, backend learner database, or institution-level access controls. The companion's demo sign-in stores an email/name-shaped session value in browser `localStorage`; it is a UI convenience, not authentication or authorization. Browser-local progress is not confidential storage, server backup, or cross-device synchronization.
 
+The Schedule page can request browser location to calculate salah times. When device location is selected, coordinates are sent to the AlAdhan prayer-times API for calculation and are not persisted by the prayer-timetable feature. City mode sends the chosen city and country instead. Browser notification reminders require explicit permission and run only while the page is open; this static client does not schedule background notifications.
+
 Do not commit passwords, API keys, access tokens, private learner notes, exported user data, local databases, personal schedules, or the user's local SAP PDF. Keep `.env` files out of source control; use `.env.example` only for documented, non-secret variable names. Rotate any credential that is accidentally published; deleting a file in a later commit does not erase it from Git history.
 
 ## Data minimization
