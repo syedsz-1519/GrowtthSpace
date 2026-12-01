@@ -7,6 +7,7 @@ This documentation describes the current repository and the intended direction o
 - [Product requirements (PRD)](./prd.md) — audience, goals, scope, requirements, and success measures.
 - [Learning Hub experience](./learning-hub.md) — learner journeys, navigation, lessons, progress, and content model.
 - [Learning roadmap](./roadmap.md) — the EWM-first 12-week study sequence and its source policy.
+- [SAP source register](./sap-source-register.md) — official links, verification dates, and release cautions.
 
 ## Engineering and operations
 

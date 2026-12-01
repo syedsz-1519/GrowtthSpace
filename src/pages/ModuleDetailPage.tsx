@@ -187,7 +187,7 @@ export function ModuleDetailPage() {
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider">
-                  {mod.category} · S/4HANA 2023 Enterprise
+                  {mod.category} · S/4HANA release-specific SAP Help
                 </span>
                 <h1 className="text-[24px] md:text-[28px] font-bold text-on-surface tracking-tight">
                   {mod.fullName}
@@ -213,7 +213,7 @@ export function ModuleDetailPage() {
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{mod.lessonsCount} Lessons</span>
               <span aria-hidden="true">·</span>
-              <span className="text-on-surface">SAP Certified Associate Aligned</span>
+              <span className="text-on-surface">SAP Help Referenced</span>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export function ModuleDetailPage() {
                   <span className="text-primary">8 Quizzes Passed</span>
                 </div>
                 <div className="text-[11px] font-semibold text-secondary truncate">
-                  Next: {mod.code} Level 1 Diagnostic Exam
+                  Next: {mod.code} Level 1 Practice Diagnostic
                 </div>
               </div>
             </div>
@@ -351,7 +351,7 @@ export function ModuleDetailPage() {
             <div className="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-5">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                  Module Scope &amp; Certification Focus
+                  Module Scope &amp; Learning Focus
                 </span>
                 <h2 className="text-[20px] font-bold text-on-surface mt-1">
                   Why {mod.fullName} Matters for Syed

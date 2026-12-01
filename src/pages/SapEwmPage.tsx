@@ -19,6 +19,7 @@ import {
   Copy,
   Package,
   MapPin,
+  ExternalLink,
 } from 'lucide-react';
 import { useLearning } from '../context/LearningContext';
 import {
@@ -106,7 +107,7 @@ const EWM_TAB_CONTENT: Record<
     lessonsCount: '3 Lessons',
     title: 'Replenishment, Ad-Hoc Moves & Physical Inventory',
     description:
-      'Keep forward picking bins stocked with automated replenishment and maintain 99.9% bin accuracy using cycle counting.',
+      'Keep forward picking bins stocked with replenishment and use physical inventory processes to reconcile stock and bin records.',
     keyFlow: 'Reserve (0010) → Fixed Bin (0050)',
     image: IMAGES.ewmHighDensityBins,
     imageAlt: 'High-density warehouse shelving with labeled storage bins and reach truck',
@@ -258,15 +259,44 @@ export function SapEwmPage() {
                 src={IMAGES.ewmWarehouseHero}
                 alt="Modern automated high-bay warehouse interior with sapphire blue and teal lighting"
                 className="w-full h-full object-cover"
-                fallbackTitle="S/4HANA 2023 EWM Environment"
+                fallbackTitle="S/4HANA EWM Learning Environment"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/20 to-transparent flex items-end p-4">
                 <span className="text-[12px] font-semibold text-on-primary">
-                  Live Simulation Environment: S/4HANA 2023 EWM
+                  Concept Simulation: verify release-specific behavior in SAP Help
                 </span>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-xl border border-primary/20 bg-surface-container-lowest p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">Source policy</span>
+          <h2 className="text-[18px] font-bold text-on-surface mt-1">Verify product facts in SAP Help</h2>
+          <p className="text-[13px] text-on-surface-variant mt-1 max-w-3xl">
+            Current S/4HANA release behavior, deployment scope, and available functions should be checked in SAP Help.
+            Community roadmaps and third-party references are learning aids, not official SAP product documentation.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2 shrink-0">
+          <a
+            href="https://help.sap.com/s4_op_ewm"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container text-[12px] font-semibold"
+          >
+            SAP Help <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://learning.sap.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant text-on-surface text-[12px] font-semibold"
+          >
+            SAP Learning <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
       </section>
 

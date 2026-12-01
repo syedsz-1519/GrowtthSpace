@@ -197,7 +197,7 @@ export function HomePage() {
           <div className="min-w-0">
             <span className="block text-[18px] font-bold text-on-surface tabular-nums">100+ Questions</span>
             <span className="block text-[12px] font-semibold text-on-surface-variant truncate">
-              Level 1 Exam Prep
+              Level 1 Practice &amp; Review
             </span>
           </div>
         </div>
@@ -303,10 +303,10 @@ export function HomePage() {
                   <span>Upcoming</span>
                 </span>
                 <h3 className="text-[18px] font-bold text-on-surface">
-                  Month 3: EWM Level 1 + Exams
+                  Month 3: EWM Level 1 + Practice
                 </h3>
                 <p className="text-[14px] text-on-surface-variant">
-                  Extended Warehouse Management, RF framework, picking, and certification test prep.
+                  Extended Warehouse Management, RF framework, picking, and source-grounded practice.
                 </p>
               </div>
               <ProgressRing

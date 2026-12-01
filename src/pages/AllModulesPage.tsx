@@ -167,7 +167,7 @@ export function AllModulesPage() {
           Showing {filteredModules.length} of {modules.length} modules
         </span>
         <span className="text-[11px] font-semibold text-on-surface-variant hidden sm:inline">
-          Level 1 Certification Track
+          Level 1 Learning Track
         </span>
       </div>
 

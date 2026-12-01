@@ -1254,7 +1254,7 @@ export const ROADMAP_WEEKS: RoadmapWeek[] = [
     weekNumber: 4,
     month: 1,
     title: 'Logistics Document Flows & Month 1 Checkpoint',
-    subtitle: 'PR to PO flow, GR to IR, followed by the comprehensive Month 1 certification checkpoint exam.',
+    subtitle: 'PR to PO flow, GR to IR, followed by the Month 1 scenario and process review.',
     dateRange: 'May 26 – Jun 1, 2025',
     moduleFocus: 'Reporting & Month 1 Quiz',
     status: 'upcoming',
@@ -1390,18 +1390,18 @@ export const ROADMAP_WEEKS: RoadmapWeek[] = [
   {
     weekNumber: 12,
     month: 3,
-    title: 'Level 1 Certification Simulation Exam & Final Review',
-    subtitle: '100-Question comprehensive timed mock exam covering full SAP architecture, master data, and EWM workflows.',
+    title: 'Level 1 Practice Simulation & Final Review',
+    subtitle: 'Comprehensive timed practice set covering SAP architecture, master data, and EWM workflows.',
     dateRange: 'Jul 21 – Jul 27, 2025',
-    moduleFocus: 'Final Level 1 Exam',
+    moduleFocus: 'Final Level 1 Practice Review',
     status: 'upcoming',
     hoursLogged: 0,
     hoursTarget: 10.0,
-    badgeText: 'Final Level 1 Exam',
+    badgeText: 'Final Level 1 Practice',
     tasks: [
       { id: 'w12-d1', day: 'Day 1', title: 'Full Architecture & Integration Revision', subtitle: 'MM-FI-SD-EWM end-to-end recap', hours: '3.0 hrs', status: 'pending' },
-      { id: 'w12-d2', day: 'Day 2', title: '100-Question Level 1 Mock Exam #1', subtitle: 'Timed 120-minute simulation', hours: '3.5 hrs', status: 'pending' },
-      { id: 'w12-d3', day: 'Day 3', title: 'Interview Readiness & Final Mock Review', subtitle: 'Target score: 85%+', hours: '3.5 hrs', status: 'pending' },
+      { id: 'w12-d2', day: 'Day 2', title: 'Level 1 Practice Scenario Set #1', subtitle: 'Timed warehouse scenario simulation', hours: '3.5 hrs', status: 'pending' },
+      { id: 'w12-d3', day: 'Day 3', title: 'Interview Practice & Final Scenario Review', subtitle: 'Review explanations and source links', hours: '3.5 hrs', status: 'pending' },
     ],
   },
 ];
@@ -1645,7 +1645,7 @@ export const INTERVIEW_QAS: InterviewQA[] = [
 ];
 
 export const INITIAL_PRACTICE_SCORES: PracticeScoreRow[] = [
-  { id: 'ps-1', title: 'SAP EWM Level 1 Mock Exam #2', mode: 'Scenario Quizzes', date: 'Today, 09:40 AM', score: '88% (44/50)', status: 'Success' },
+  { id: 'ps-1', title: 'SAP EWM Level 1 Practice Scenario Set', mode: 'Scenario Quizzes', date: 'Today, 09:40 AM', score: '88% (44/50)', status: 'Success' },
   { id: 'ps-2', title: 'Warehouse Order & Task T-Codes', mode: 'T-Code Flashcards', date: 'Yesterday', score: '74% (22/30)', status: 'Warning' },
   { id: 'ps-3', title: 'RF Packing & Pick-by-Voice Lab', mode: 'Sandbox Labs', date: '3 days ago', score: '56% (14/25)', status: 'Needs Review' },
   { id: 'ps-4', title: 'Inbound Delivery & Goods Receipt', mode: 'Interview Prep', date: '5 days ago', score: '95% (19/20)', status: 'Success' },
@@ -1666,7 +1666,7 @@ export const EARNED_BADGES = [
   { id: 'b-3', icon: 'package', title: 'Storage Bin Navigator', date: 'May 18', subtitle: 'Mastered LS01N & /SCWM/MON', unlocked: true, accent: 'bg-tertiary-fixed text-on-tertiary-fixed' },
   { id: 'b-4', icon: 'zap', title: 'OBYC Master Apprentice', date: 'May 19', subtitle: 'Passed FI-MM integration quiz 95%', unlocked: true, accent: 'bg-secondary-container text-on-secondary-fixed' },
   { id: 'b-5', icon: 'lock', title: 'RF Terminal Pro', date: 'Target: W6', subtitle: 'Complete /SCWM/RFUI simulation', unlocked: false, accent: 'bg-surface-dim text-on-surface-variant' },
-  { id: 'b-6', icon: 'lock', title: 'EWM Level 1 Certified', date: 'Target: W12', subtitle: 'Score ≥ 70% in 100-Q Final Mock', unlocked: false, accent: 'bg-surface-dim text-on-surface-variant' },
+  { id: 'b-6', icon: 'lock', title: 'EWM Level 1 Foundations Completed', date: 'Target: W12', subtitle: 'Complete the final source-grounded practice set', unlocked: false, accent: 'bg-surface-dim text-on-surface-variant' },
 ];
 
 export const STUDY_HEATMAP_WEEKS = [
@@ -2035,12 +2035,12 @@ export const EWM_EXPLAINER_SCENES: EwmExplainerScene[] = [
     id: 'scene-7',
     sceneNumber: 7,
     label: '07 / 07 · ESSENTIAL T-CODES CHEAT SHEET',
-    pretitle: 'Certification Readiness',
-    title: 'Essential EWM Level 1 T-Codes',
+    pretitle: 'SAP Help Reference',
+    title: 'Essential EWM T-Codes',
     subtitle: "Syed's Daily Operational Command Center",
     caption: 'Critical Commands: /SCWM/MON (Cockpit), /SCWM/PRDI (Inbound), /SCWM/PRDO (Outbound), /SCWM/RFUI (Mobile).',
     narration:
-      'To master SAP EWM Level 1, memorize these core transaction codes. Use SCWM MON as your central warehouse monitor, PRDI for inbound shipments, PRDO for outbound deliveries, and RFUI for mobile execution. You are ready to ace your S/4HANA EWM certification roadmap!',
+      'Use SAP Help to verify the transactions available in the selected S/4HANA release and system role. SCWM MON provides warehouse monitoring, PRDI supports inbound delivery processing, PRDO supports outbound delivery processing, and RFUI supports RF execution.',
     durationSec: 11,
     keyTcodes: ['/SCWM/MON', '/SCWM/PRDI', '/SCWM/PRDO', '/SCWM/RFUI', '/SCWM/LS01', '/SCWM/MAT1'],
   },
@@ -2077,14 +2077,14 @@ export const INITIAL_RESOURCES: CuratedResource[] = [
     id: 'res-1',
     domain: 'help.sap.com',
     provider: 'SAP Help Portal',
-    title: 'SAP S/4HANA 2023 Extended Warehouse Management Documentation',
+    title: 'Extended Warehouse Management: SAP Help Portal',
     description:
-      'The core canonical authority covering Embedded vs. Decentralized EWM architectures, Warehouse Structures, Storage Bin master data, and ERP integration RFC nodes.',
+      'Official SAP documentation for the selected S/4HANA release: deployment options, warehouse structures, stock and warehouse master data, goods movements, RF, monitoring, and ERP integration.',
     category: 'sap-ewm',
     difficulty: 'Beginner',
     accessLabel: 'Free Docs',
     formatLabel: 'Official Documentation',
-    footerTag: 'S/4HANA 2023 Core',
+    footerTag: 'SAP Help • Current release',
     ctaLabel: 'Open Resource',
     url: 'https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a',
     bookmarked: true,
@@ -2094,35 +2094,35 @@ export const INITIAL_RESOURCES: CuratedResource[] = [
     id: 'res-2',
     domain: 'community.sap.com',
     provider: 'SAP Community Wiki',
-    title: 'SAP EWM /SCWM/MON & Storage Bin Configuration Master Cheatsheet',
+    title: 'SAP Community: EWM Monitor and Storage Bin Discussion',
     description:
-      'Field-tested reference tables mapping Warehouse Management Monitor tree views, node customization, storage section indicators, and staging area determination tables.',
+      'Community discussions may explain implementation patterns and troubleshooting. Verify configuration names, nodes, and behavior against SAP Help for the exact release.',
     category: 'sap-ewm',
     difficulty: 'Intermediate',
     accessLabel: 'Free Wiki',
     formatLabel: 'Cheatsheet',
-    footerTag: 'Recommended by Mentor',
+    footerTag: 'Community reference',
     ctaLabel: 'Open Resource',
     url: 'https://community.sap.com/t5/supply-chain-management-blogs-by-sap/bg-p/scm-blogs',
     bookmarked: true,
-    isOfficialDoc: true,
+    isOfficialDoc: false,
   },
   {
     id: 'res-3',
     domain: 'sap-press.com',
     provider: 'Rheinwerk SAP Press',
-    title: 'Inbound Processing with SAP EWM: Architecture & Putaway Rules',
+    title: 'SAP Press: Inbound Processing and Putaway Learning Reference',
     description:
-      'Comprehensive guide delving into Advanced Shipping Notifications (ASN), Inbound Delivery Notifications (IDN), Handling Unit management, and Slotting strategies.',
+      'Third-party reference material that can supplement official documentation. Match its edition and examples to the learner’s EWM release and configuration.',
     category: 'sap-ewm',
     difficulty: 'Intermediate',
     accessLabel: 'Free Chapter',
     formatLabel: 'Guide & Diagrams',
-    footerTag: '64-Page Preview',
+    footerTag: 'Third-party reference',
     ctaLabel: 'Read Guide',
     url: 'https://www.sap-press.com/warehouse-management-with-sap-ewm_5265/',
     bookmarked: false,
-    isOfficialDoc: true,
+    isOfficialDoc: false,
   },
   {
     id: 'res-4',
@@ -2603,7 +2603,7 @@ export const WEEKLY_MATRIX_ROWS = [
   {
     window: '07:00 - 09:00 AM',
     type: 'track' as const,
-    cells: ['SAP EWM', 'SAP EWM', 'SAP EWM', 'SAP EWM', 'SAP EWM', 'Mock Exam', 'Weekly Review'],
+    cells: ['SAP EWM', 'SAP EWM', 'SAP EWM', 'SAP EWM', 'SAP EWM', 'Practice Set', 'Weekly Review'],
     track: 'sap-ewm' as const,
   },
   {
@@ -2636,6 +2636,3 @@ export const WEEKLY_MATRIX_ROWS = [
     track: 'ai-web' as const,
   },
 ];
-
-
-

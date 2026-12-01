@@ -127,7 +127,7 @@ export function SapLearningPage() {
         keyPoints: [
           `Core track focus: ${card.level} level S/4HANA foundational competency`,
           `Essential transaction codes covered: ${card.tCodes}`,
-          'Aligned with SAP Certified Associate & EWM Level 1 prerequisites',
+          'Aligned with a foundational SAP EWM learning path',
         ],
         workflowSteps: card.tCodes.split(',').map((s) => s.trim()),
       },

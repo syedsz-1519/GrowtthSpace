@@ -1005,7 +1005,7 @@ export function SchedulePage() {
               <div>
                 <h3 className="text-sm font-bold text-on-surface">3-Month Fast-Track Goal</h3>
                 <p className="text-[11px] text-on-surface-variant">
-                  Target: S/4HANA EWM Level 1 Certified
+                  Target: Complete the S/4HANA EWM Level 1 learning roadmap
                 </p>
               </div>
               <div className="text-right">

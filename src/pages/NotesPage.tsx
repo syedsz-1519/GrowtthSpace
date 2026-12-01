@@ -370,7 +370,7 @@ export function NotesPage() {
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Local Vault Active</span>
               <span className="text-on-surface-variant hidden sm:inline font-normal">
-                · S/4HANA 2023 Repo
+                · S/4HANA SAP Help Reference
               </span>
             </div>
           </div>

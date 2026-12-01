@@ -233,16 +233,15 @@ export function PracticePage() {
         <div className="flex flex-col gap-2 max-w-2xl">
           <div className="flex items-center gap-2 text-[12px] font-semibold">
             <span className="uppercase tracking-wider text-primary bg-primary-fixed px-2.5 py-1 rounded-md text-[11px]">
-              Level 1 Certification Prep
+              Level 1 Practice &amp; Review
             </span>
-            <span className="text-on-surface-variant">SAP S/4HANA · EWM 2023</span>
+            <span className="text-on-surface-variant">SAP S/4HANA · EWM • verify the release</span>
           </div>
           <h1 className="text-[28px] md:text-[34px] font-bold text-on-surface tracking-tight leading-tight">
-            Practice Labs, T-Code Drills &amp; Level 1 Mock Exams
+            Practice Labs, T-Code Drills &amp; Level 1 Scenarios
           </h1>
           <p className="text-[14px] text-on-surface-variant">
-            Sharpen your transaction-code recall, test real-world warehouse scenarios, and track
-            your exam readiness.
+            Sharpen transaction-code recall, test warehouse scenarios, and review areas for further study.
           </p>
         </div>
 
@@ -258,7 +257,7 @@ export function PracticePage() {
           />
           <div className="flex flex-col min-w-0">
             <span className="text-[11px] font-semibold uppercase text-on-surface-variant">
-              Mock Readiness
+              Practice Review
             </span>
             <span className="text-[16px] font-bold text-on-surface truncate tabular-nums">
               {masteredTotal} T-Codes Mastered
@@ -1068,7 +1067,7 @@ export function PracticePage() {
           <div>
             <h2 className="text-[18px] font-bold text-on-surface">Recent Practice Scores</h2>
             <p className="text-[13px] text-on-surface-variant">
-              Your latest mock exams, T-Code drills, and sandbox evaluations.
+              Your latest practice scenarios, T-Code drills, and sandbox evaluations.
             </p>
           </div>
           <span className="text-[12px] font-semibold text-primary bg-primary-fixed px-3 py-1.5 rounded-lg w-fit tabular-nums">

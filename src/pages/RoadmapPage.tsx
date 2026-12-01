@@ -108,7 +108,7 @@ export function RoadmapPage() {
     {
       month: 3,
       badge: 'M3',
-      title: 'Month 3: SAP EWM Level 1 Specialization & Exams',
+      title: 'Month 3: SAP EWM Level 1 Specialization & Practice',
       subtitle: 'Weeks 9 – 12 · PRDI Inbound, ODO Outbound, RF Framework & Final Cert Exam',
       statusText: 'Capstone Phase',
       badgeBg: 'bg-tertiary text-on-tertiary',
@@ -151,7 +151,7 @@ export function RoadmapPage() {
             </h1>
             <p className="text-[16px] text-on-surface-variant mt-2 leading-relaxed">
               A structured 12-week sequential milestone tracker. Track daily tasks, logged study
-              hours, and weekly competencies toward Level 1 certification.
+              hours, and weekly competencies toward a practical EWM foundation.
             </p>
           </div>
 
@@ -678,7 +678,7 @@ export function RoadmapPage() {
                 <div>
                   <h4 className="text-[16px] font-bold text-on-surface">EWM Level 1 Competencies</h4>
                   <p className="text-[12px] text-on-surface-variant">
-                    Checklist for certification readiness
+                    Checklist for source-grounded practice
                   </p>
                 </div>
               </div>

@@ -314,8 +314,8 @@ export function EwmExplainerPlayer() {
                   /SCWM/REPL &amp; Cycle Count
                 </h4>
                 <p className="text-[12px] text-on-surface-variant mt-1 leading-relaxed">
-                  Restocks forward pick bins automatically before stockouts and keeps bin accuracy
-                  above 99.9%.
+                  Restocks forward pick bins according to replenishment configuration and supports
+                  physical inventory reconciliation.
                 </p>
               </div>
             </div>
@@ -364,7 +364,7 @@ export function EwmExplainerPlayer() {
             </div>
             <div className="rounded-xl bg-tertiary-fixed/50 px-4 py-2.5 flex items-center justify-center gap-2 text-[12px] font-semibold text-on-tertiary-fixed">
               <CheckCircle2 className="w-4 h-4 text-tertiary" />
-              <span>90-Day Target: SAP EWM Level 1 Certification Ready</span>
+              <span>12-Week Target: SAP EWM Foundations &amp; Practice</span>
             </div>
           </div>
         );

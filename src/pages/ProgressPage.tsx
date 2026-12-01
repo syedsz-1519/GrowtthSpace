@@ -85,7 +85,7 @@ export function ProgressPage() {
       `Overall Completion: ${overallPct}% (${overallLessonsDone}/52 lessons)`,
       `Time Invested: ${totalHoursInvested} hrs / 135 hrs goal`,
       `Consistency Streak: 14 Days`,
-      `Exam Readiness Index: 68% (SAP EWM Level 1 Track)`,
+      `Practice Review Index: ${overallPct}% (SAP EWM Level 1 Track)`,
       ``,
       `MODULE BREAKDOWN:`,
       ...trackedModules.map(
@@ -107,7 +107,7 @@ export function ProgressPage() {
 
   const handleShareCertificateStatus = () => {
     copyToClipboard(
-      `Syed — SAP & SAP EWM Level 1 Progress: ${overallPct}% complete, ${totalHoursInvested} hrs invested, 14-day streak, 68% Exam Readiness.`,
+      `Syed — SAP & SAP EWM Level 1 Progress: ${overallPct}% complete, ${totalHoursInvested} hrs invested, 14-day streak.`,
       'certificate summary'
     );
   };
@@ -326,11 +326,11 @@ export function ProgressPage() {
             </div>
           </div>
 
-          {/* Exam Readiness */}
+          {/* Practice Review */}
           <div className="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wide">
-                Exam Readiness
+                Practice Review
               </span>
               <span className="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-semibold">
                 On Track
@@ -339,18 +339,18 @@ export function ProgressPage() {
             <div className="mt-2">
               <div className="flex items-baseline gap-1.5">
                 <span className="text-[32px] font-bold text-tertiary-container tabular-nums leading-none">
-                  68%
+                  Practice
                 </span>
                 <span className="text-[14px] font-semibold text-on-surface-variant">
-                  score index
+                  review index
                 </span>
               </div>
               <span className="text-[12px] font-semibold text-on-surface block mt-2">
-                EWM Level 1 Ready
+                EWM Foundation In Progress
               </span>
               <div className="flex items-center gap-1 text-on-surface-variant text-[11px] mt-0.5">
                 <BadgeCheck className="w-3.5 h-3.5 text-primary" />
-                <span>Target Exam: 100 Qs Mock Test</span>
+                <span>Practice target: scenario and source review</span>
               </div>
             </div>
           </div>
