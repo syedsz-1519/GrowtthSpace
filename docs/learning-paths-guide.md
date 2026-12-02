@@ -348,34 +348,7 @@ After completing a path:
 
 ---
 
-## Frequently Asked Questions
 
-**Q: Can I skip steps?**  
-A: Not recommended. Each step builds on previous knowledge. If you're confident in earlier concepts, review them quickly rather than skipping entirely.
-
-**Q: How long does each step typically take?**  
-A: Estimates in the guide are for independent learners. With workplace mentoring or formal training, pace may vary.
-
-**Q: Can I go at my own pace?**  
-A: Yes! The guide suggests weekly progression, but you can adjust based on your availability and learning speed.
-
-**Q: What if I fail a success criteria check?**  
-A: Review the resources, practice the lab again, and ask for clarification before moving on. No judgment—this is learning!
-
-**Q: Can I combine paths?**  
-A: Yes! Many learners do Foundation + Quick Start + deeper topics. Customize based on your goals.
-
-**Q: Where do I get hands-on sandbox access?**  
-A: Coordinate with your organization's SAP admin or training coordinator.
-
----
-
-## Resources & References
-
-- **SAP Help:** https://help.sap.com/s4_op_ewm
-- **SAP Learning:** https://learning.sap.com/
-- **Roadmap.sh SAP EWM:** https://roadmap.sh/ai/roadmap/sap-ewm (community guide, not official)
-- **SAP Community:** https://community.sap.com/
 
 ---
 
@@ -383,5 +356,5 @@ A: Coordinate with your organization's SAP admin or training coordinator.
 
 - **Version:** 1.0
 - **Last Updated:** 2024
-- **For:** Learning Hub for Syed
-- **Path Descriptions:** Based on structured 12-week EWM curriculum
+- **For:** Syed's Personal Learning Hub
+- **Purpose:** Personal SAP EWM Learning Curriculum
