@@ -9,7 +9,8 @@ export type PageRoute =
   | 'notes'
   | 'resources'
   | 'schedule'
-  | 'progress';
+  | 'progress'
+  | 'learning-paths';
 
 export interface LessonItem {
   id: string;

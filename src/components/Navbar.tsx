@@ -5,6 +5,7 @@ import { PageRoute } from '../data/curriculumData';
 
 const NAV_ITEMS: { path: PageRoute; label: string }[] = [
   { path: 'home', label: 'Home' },
+  { path: 'learning-paths', label: 'Learning Paths' },
   { path: 'roadmap', label: 'Roadmap' },
   { path: 'sap-learning', label: 'SAP Learning' },
   { path: 'sap-ewm', label: 'SAP EWM' },

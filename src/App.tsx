@@ -15,6 +15,7 @@ import { ProgressPage } from './pages/ProgressPage';
 import { NotesPage } from './pages/NotesPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { SchedulePage } from './pages/SchedulePage';
+import { LearningPathsPage } from './pages/LearningPathsPage';
 import { AuthPortalModal } from './components/AuthPortalModal';
 
 function HubShell() {
@@ -44,6 +45,8 @@ function HubShell() {
         return <ResourcesPage />;
       case 'progress':
         return <ProgressPage />;
+      case 'learning-paths':
+        return <LearningPathsPage />;
       default:
         return <HomePage />;
     }
