@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { BookOpen } from 'lucide-react';
+import { Github, Chrome } from 'lucide-react';
+import { loginWithGithub, loginWithGoogle, loginWithEmail } from '../lib/auth-providers';
 
 export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const [oauthLoading, setOauthLoading] = useState<'github' | 'google' | null>(null);
   const navigate = useNavigate();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -17,7 +17,7 @@ export function LoginPage() {
     try {
       setError('');
       setLoading(true);
-      await login(email, password);
+      await loginWithEmail(email, password);
       navigate('/app/dashboard');
     } catch (err: any) {
       setError(err.message || 'Failed to log in');
@@ -26,14 +26,43 @@ export function LoginPage() {
     }
   }
 
+  async function handleGithubLogin() {
+    try {
+      setError('');
+      setOauthLoading('github');
+      await loginWithGithub();
+      navigate('/app/dashboard');
+    } catch (err: any) {
+      setError(err.message || 'GitHub login failed');
+    } finally {
+      setOauthLoading(null);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    try {
+      setError('');
+      setOauthLoading('google');
+      await loginWithGoogle();
+      navigate('/app/dashboard');
+    } catch (err: any) {
+      setError(err.message || 'Google login failed');
+    } finally {
+      setOauthLoading(null);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center space-x-2">
-            <BookOpen className="h-10 w-10 text-indigo-400" />
-            <span className="text-3xl font-bold text-white">Learning Hub</span>
+          <Link to="/" className="inline-flex items-center space-x-3">
+            <img src="/logo.png" alt="GrowthSpace" className="h-10 w-auto" />
+            <div>
+              <span className="text-3xl font-bold text-white">GrowthSpace</span>
+              <p className="text-xs text-indigo-400">Personal Learning Platform</p>
+            </div>
           </Link>
         </div>
 
@@ -47,6 +76,38 @@ export function LoginPage() {
             </div>
           )}
 
+          {/* OAuth Options */}
+          <div className="space-y-3 mb-6">
+            <button
+              onClick={handleGithubLogin}
+              disabled={oauthLoading === 'github'}
+              className="w-full py-3 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-lg transition flex items-center justify-center space-x-2 disabled:opacity-50"
+            >
+              <Github className="h-5 w-5" />
+              <span>{oauthLoading === 'github' ? 'Logging in...' : 'Log in with GitHub'}</span>
+            </button>
+
+            <button
+              onClick={handleGoogleLogin}
+              disabled={oauthLoading === 'google'}
+              className="w-full py-3 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-lg transition flex items-center justify-center space-x-2 disabled:opacity-50"
+            >
+              <Chrome className="h-5 w-5" />
+              <span>{oauthLoading === 'google' ? 'Logging in...' : 'Log in with Google'}</span>
+            </button>
+          </div>
+
+          {/* Divider */}
+          <div className="relative mb-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-white/20"></div>
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-2 bg-white/5 text-gray-400">Or continue with email</span>
+            </div>
+          </div>
+
+          {/* Email Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-2">
