@@ -16,6 +16,9 @@ import { NotesPage } from './pages/NotesPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { SchedulePage } from './pages/SchedulePage';
 import { LearningPathsPage } from './pages/LearningPathsPage';
+import { AiMlPage } from './pages/AiMlPage';
+import { ArabicPage } from './pages/ArabicPage';
+import { GermanPage } from './pages/GermanPage';
 import { AuthPortalModal } from './components/AuthPortalModal';
 
 function HubShell() {
@@ -47,6 +50,12 @@ function HubShell() {
         return <ProgressPage />;
       case 'learning-paths':
         return <LearningPathsPage />;
+      case 'ai-ml':
+        return <AiMlPage />;
+      case 'arabic':
+        return <ArabicPage />;
+      case 'german':
+        return <GermanPage />;
       default:
         return <HomePage />;
     }

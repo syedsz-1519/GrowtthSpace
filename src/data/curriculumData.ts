@@ -10,7 +10,10 @@ export type PageRoute =
   | 'resources'
   | 'schedule'
   | 'progress'
-  | 'learning-paths';
+  | 'learning-paths'
+  | 'ai-ml'
+  | 'arabic'
+  | 'german';
 
 export interface LessonItem {
   id: string;
