@@ -28,7 +28,7 @@ export function setSEOMeta(config: SEOConfig) {
   const finalConfig = { ...DEFAULT_CONFIG, ...config };
 
   // Update title
-  document.title = finalConfig.title || 'Learning Hub';
+  document.title = finalConfig.title || 'GrowthSpace - Personal Learning Platform';
 
   // Helper to set or update meta tags
   const setMeta = (name: string, content: string, property?: boolean) => {
