@@ -61,11 +61,14 @@ export function DashboardPage() {
       <header className="border-b border-white/10 backdrop-blur-sm bg-black/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-white">
-                Welcome back, {user?.displayName?.split(' ')[0] || 'Learner'}! 👋
-              </h1>
-              <p className="text-gray-300 mt-1">Ready to continue your learning journey?</p>
+            <div className="flex items-center space-x-4">
+              <img src="/logo.png" alt="GrowthSpace" className="h-10 w-auto" />
+              <div>
+                <h1 className="text-3xl font-bold text-white">
+                  Welcome back, {user?.displayName?.split(' ')[0] || 'Learner'}! 👋
+                </h1>
+                <p className="text-gray-300 mt-1">Ready to continue your learning journey with GrowthSpace?</p>
+              </div>
             </div>
           </div>
         </div>

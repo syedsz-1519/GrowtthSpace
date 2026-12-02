@@ -7,12 +7,12 @@ export function LandingPage() {
   useEffect(() => {
     // Set SEO meta tags for landing page
     setSEOMeta({
-      title: 'Learning Hub — Master SAP EWM, AI/ML, Arabic & German',
+      title: 'GrowthSpace — Master SAP EWM, AI/ML, Arabic & German',
       description: 'Professional learning platform with 950+ flashcards. Master SAP EWM warehouse management, AI/ML, Arabic, and German with interactive flashcards, spaced repetition, and progress tracking.',
-      keywords: ['SAP EWM', 'Learning', 'Flashcards', 'Arabic', 'German', 'AI/ML', 'Warehouse Management'],
+      keywords: ['SAP EWM', 'Learning', 'Flashcards', 'Arabic', 'German', 'AI/ML', 'Warehouse Management', 'GrowthSpace'],
       type: 'website',
     });
-    setCanonicalUrl('https://learning-hub-syed.web.app/');
+    setCanonicalUrl('https://growthspace-syed.web.app/');
   }, []);
   const subjects = [
     {
@@ -69,9 +69,12 @@ export function LandingPage() {
       <nav className="border-b border-white/10 backdrop-blur-sm bg-black/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <BookOpen className="h-8 w-8 text-indigo-400" />
-              <span className="text-2xl font-bold text-white">Learning Hub</span>
+            <div className="flex items-center space-x-3">
+              <img src="/logo.png" alt="GrowthSpace" className="h-10 w-auto" />
+              <div>
+                <span className="text-2xl font-bold text-white">GrowthSpace</span>
+                <p className="text-xs text-indigo-400">Personal Learning Platform</p>
+              </div>
             </div>
             <div className="flex space-x-4">
               <Link
@@ -187,7 +190,7 @@ export function LandingPage() {
       <footer className="border-t border-white/10 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-gray-400">
-            © 2024 Learning Hub. Built for continuous learning.
+            © 2024 GrowthSpace. Your personal learning platform for professional growth.
           </p>
         </div>
       </footer>
