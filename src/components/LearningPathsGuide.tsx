@@ -23,6 +23,14 @@ export function LearningPathsGuide() {
         return <Zap className="w-5 h-5 text-primary" />;
       case 'sap-foundation':
         return <BookOpen className="w-5 h-5 text-primary" />;
+      case 'aiml-learning':
+        return <Zap className="w-5 h-5 text-secondary" />;
+      case 'arabic-learning':
+        return <BookOpen className="w-5 h-5 text-orange-600" />;
+      case 'german-learning':
+        return <BookOpen className="w-5 h-5 text-indigo-600" />;
+      case 'complete-90-day':
+        return <Award className="w-5 h-5 text-purple-600" />;
       default:
         return <Target className="w-5 h-5 text-primary" />;
     }

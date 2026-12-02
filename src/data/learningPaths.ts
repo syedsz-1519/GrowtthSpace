@@ -634,12 +634,455 @@ export const SAP_FOUNDATION_PATH: LearningPath = {
 };
 
 /**
+ * AI & ML Learning Path
+ * Duration: 8 weeks (25% of 90-day plan)
+ */
+export const AIML_LEARNING_PATH: LearningPath = {
+  id: 'aiml-learning',
+  name: 'AI & Machine Learning Fundamentals',
+  description: 'Master machine learning from zero to building production models. 8 weeks, 10 hands-on labs, no math required.',
+  icon: 'smart_toy',
+  level: 'beginner',
+  totalHours: 45,
+  modules: ['Python', 'scikit-learn', 'TensorFlow', 'Pandas', 'NumPy'],
+  prerequisites: [],
+  targetRole: 'AI/ML Practitioner',
+  estimatedCompletionDays: 56,
+  progressPercentage: 0,
+  completedSteps: 0,
+  keyOutcomes: [
+    'Understand AI/ML fundamentals and real-world applications',
+    'Know supervised, unsupervised, and reinforcement learning',
+    'Build and evaluate ML models with scikit-learn',
+    'Deploy models for real predictions',
+    'Handle real datasets and train production models',
+  ],
+  steps: [
+    {
+      id: 'aiml-step-1',
+      stepNumber: 1,
+      title: 'Week 1-2: AI/ML Fundamentals',
+      description: 'Learn what AI/ML is with Netflix, Gmail, Google Translate examples.',
+      learningStyle: 'conceptual',
+      estimatedHours: 6,
+      keyObjectives: [
+        'Understand AI vs ML vs Deep Learning',
+        'Learn key ML terminology (training, features, labels)',
+        'Know ML workflow (data → training → evaluation)',
+        'Understand overfitting and underfitting',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'AI/ML Complete Guide - Part 1' },
+        { type: 'video', link: 'https://youtube.com', label: 'Andrew Ng ML Course' },
+      ],
+      successCriteria: [
+        'Explain what machine learning is',
+        'Know 3 real-world ML applications',
+      ],
+    },
+    {
+      id: 'aiml-step-2',
+      stepNumber: 2,
+      title: 'Week 3-4: Core ML Concepts & Algorithms',
+      description: 'Learn Decision Trees, Random Forest, Neural Networks.',
+      learningStyle: 'hands-on',
+      estimatedHours: 8,
+      keyObjectives: [
+        'Understand Decision Trees and Random Forest',
+        'Know when to use which algorithm',
+        'Build first models with scikit-learn',
+        'Evaluate model performance',
+      ],
+      resources: [
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 1: House Price Prediction' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 2: Email Spam Classifier' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 3: Algorithm Comparison' },
+      ],
+      successCriteria: [
+        'Build decision tree model',
+        'Create Random Forest classifier',
+        'Compare algorithm performance',
+      ],
+    },
+    {
+      id: 'aiml-step-3',
+      stepNumber: 3,
+      title: 'Week 5-6: Hands-on Model Building',
+      description: 'Build real models on actual datasets.',
+      learningStyle: 'hands-on',
+      estimatedHours: 10,
+      keyObjectives: [
+        'Handle real datasets with pandas',
+        'Create regression and classification models',
+        'Train and evaluate on test data',
+        'Avoid overfitting through proper validation',
+      ],
+      resources: [
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 4: Complete Spam Detector' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 5: Regression Model' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 6: Image Classification' },
+      ],
+      successCriteria: [
+        'Build complete ML project end-to-end',
+        'Achieve 90%+ accuracy on test data',
+      ],
+    },
+    {
+      id: 'aiml-step-4',
+      stepNumber: 4,
+      title: 'Week 7-8: Advanced Applications',
+      description: 'Build real-world applications: recommendations, NLP, anomaly detection.',
+      learningStyle: 'scenario-based',
+      estimatedHours: 15,
+      keyObjectives: [
+        'Build recommendation systems',
+        'Perform sentiment analysis and NLP',
+        'Detect anomalies in data',
+        'Deploy models for predictions',
+      ],
+      resources: [
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 7: Anomaly Detection' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 8: Time Series' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 9: NLP' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'Lab 10: Ensemble Models' },
+      ],
+      successCriteria: [
+        'Build 3+ advanced ML applications',
+        'Deploy model for real predictions',
+      ],
+    },
+  ],
+};
+
+/**
+ * Arabic Learning Path
+ * Duration: 8 days (8% of 90-day plan)
+ */
+export const ARABIC_LEARNING_PATH: LearningPath = {
+  id: 'arabic-learning',
+  name: 'Arabic for Beginners',
+  description: 'From zero to conversational Arabic in 8 days. Urdu-speaker optimized with 50+ words and 3 complete conversations.',
+  icon: 'language',
+  level: 'beginner',
+  totalHours: 15,
+  modules: ['Arabic', 'Quranic Basics', 'Conversational'],
+  prerequisites: [],
+  targetRole: 'Arabic Learner',
+  estimatedCompletionDays: 8,
+  progressPercentage: 0,
+  completedSteps: 0,
+  keyOutcomes: [
+    'Read and write Arabic alphabet (28 letters)',
+    'Speak 50+ Arabic words correctly',
+    'Have 3 real-world conversations',
+    'Understand Quranic phrases',
+    'Be confident in Arab countries',
+  ],
+  steps: [
+    {
+      id: 'arabic-step-1',
+      stepNumber: 1,
+      title: 'Day 1-2: Arabic Alphabet',
+      description: 'Learn 28-letter Arabic alphabet with pronunciation.',
+      learningStyle: 'hands-on',
+      estimatedHours: 2,
+      keyObjectives: [
+        'Learn all 28 Arabic letters',
+        'Understand letter forms (standalone, beginning, middle, end)',
+        'Practice pronunciation',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/ARABIC-BEGINNER-COMPLETE.md', label: 'Part 1: Alphabet' },
+        { type: 'video', link: 'https://youtube.com/watch?v=arabic', label: 'Arabic Alphabet Video' },
+      ],
+      successCriteria: [
+        'Write your name in Arabic',
+        'Read 10 words correctly',
+      ],
+    },
+    {
+      id: 'arabic-step-2',
+      stepNumber: 2,
+      title: 'Day 3-4: Vocabulary & Greetings',
+      description: 'Build 50-word vocabulary with numbers, colors, food, family.',
+      learningStyle: 'hands-on',
+      estimatedHours: 3,
+      keyObjectives: [
+        'Learn greetings and polite phrases',
+        'Master numbers 0-20',
+        'Learn family, food, and color words',
+        'Practice pronunciation',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/ARABIC-BEGINNER-COMPLETE.md', label: 'Part 2: Vocabulary' },
+      ],
+      successCriteria: [
+        'Recognize 50+ Arabic words',
+        'Count to 20 in Arabic',
+      ],
+    },
+    {
+      id: 'arabic-step-3',
+      stepNumber: 3,
+      title: 'Day 5-6: Conversations',
+      description: 'Practice 3 real-world conversations.',
+      learningStyle: 'scenario-based',
+      estimatedHours: 4,
+      keyObjectives: [
+        'Understand real dialogues',
+        'Practice speaking conversational Arabic',
+        'Handle meeting, café, and market scenarios',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/ARABIC-BEGINNER-COMPLETE.md', label: 'Part 3: Conversations' },
+      ],
+      successCriteria: [
+        'Have 3 complete conversations',
+        'Introduce yourself in Arabic',
+      ],
+    },
+    {
+      id: 'arabic-step-4',
+      stepNumber: 4,
+      title: 'Day 7-8: Reading & Quranic Basics',
+      description: 'Read simple Arabic text and learn Quranic phrases.',
+      learningStyle: 'conceptual',
+      estimatedHours: 6,
+      keyObjectives: [
+        'Read simple Arabic stories',
+        'Understand Al-Fatihah',
+        'Learn Islamic religious phrases',
+        'Complete final introduction video',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/ARABIC-BEGINNER-COMPLETE.md', label: 'Part 4: Reading & Quranic' },
+      ],
+      successCriteria: [
+        'Read simple Arabic text aloud',
+        'Recite Al-Fatihah',
+      ],
+    },
+  ],
+};
+
+/**
+ * German Learning Path
+ * Duration: 7 days (7% of 90-day plan)
+ */
+export const GERMAN_LEARNING_PATH: LearningPath = {
+  id: 'german-learning',
+  name: 'German for Beginners',
+  description: 'From complete beginner to conversational German in 7 days. Pronunciation, 50+ words, 3 conversations, grammar basics.',
+  icon: 'language',
+  level: 'beginner',
+  totalHours: 12,
+  modules: ['German', 'Grammar', 'Conversational'],
+  prerequisites: [],
+  targetRole: 'German Learner',
+  estimatedCompletionDays: 7,
+  progressPercentage: 0,
+  completedSteps: 0,
+  keyOutcomes: [
+    'Master German pronunciation and special letters (Ä Ö Ü ß)',
+    'Learn 50+ essential German words',
+    'Have 3 real-world conversations',
+    'Understand basic German grammar (der/die/das)',
+    'Ready for Germany trip',
+  ],
+  steps: [
+    {
+      id: 'german-step-1',
+      stepNumber: 1,
+      title: 'Day 1-2: Pronunciation & Alphabet',
+      description: 'Learn German sounds and 4 special letters.',
+      learningStyle: 'hands-on',
+      estimatedHours: 2,
+      keyObjectives: [
+        'Pronounce German correctly',
+        'Understand Ä, Ö, Ü, ß letters',
+        'Learn pronunciation rules',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/GERMAN-BEGINNER-COMPLETE.md', label: 'Part 1: Pronunciation' },
+      ],
+      successCriteria: [
+        'Pronounce 10 German words correctly',
+        'Understand all special letters',
+      ],
+    },
+    {
+      id: 'german-step-2',
+      stepNumber: 2,
+      title: 'Day 3-4: Vocabulary & Basics',
+      description: 'Build 50-word vocabulary and understand basic grammar.',
+      learningStyle: 'hands-on',
+      estimatedHours: 2,
+      keyObjectives: [
+        'Learn essential German vocabulary',
+        'Understand der/die/das (gender)',
+        'Know numbers and days',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/GERMAN-BEGINNER-COMPLETE.md', label: 'Part 2: Vocabulary' },
+      ],
+      successCriteria: [
+        'Recognize 50+ German words',
+        'Know gender of nouns',
+      ],
+    },
+    {
+      id: 'german-step-3',
+      stepNumber: 3,
+      title: 'Day 5-6: Conversations',
+      description: 'Practice 3 real-world conversations.',
+      learningStyle: 'scenario-based',
+      estimatedHours: 4,
+      keyObjectives: [
+        'Understand and practice real dialogues',
+        'Handle meeting, café, and train station scenarios',
+        'Build confidence speaking German',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/GERMAN-BEGINNER-COMPLETE.md', label: 'Part 3: Conversations' },
+      ],
+      successCriteria: [
+        'Have 3 complete conversations',
+        'Order food in German',
+      ],
+    },
+    {
+      id: 'german-step-4',
+      stepNumber: 4,
+      title: 'Day 7: Review & Cultural Facts',
+      description: 'Review everything and learn interesting German facts.',
+      learningStyle: 'mixed',
+      estimatedHours: 4,
+      keyObjectives: [
+        'Review all material',
+        'Learn German culture and facts',
+        'Complete final introduction video',
+        'Feel confident for Germany trip',
+      ],
+      resources: [
+        { type: 'lesson', link: 'docs/GERMAN-BEGINNER-COMPLETE.md', label: 'Part 4: Grammar & Culture' },
+      ],
+      successCriteria: [
+        'Know 20+ German cultural facts',
+        'Feel confident in German-speaking countries',
+      ],
+    },
+  ],
+};
+
+/**
+ * Complete 90-Day Learning Path
+ * Duration: 90 days (all 4 subjects combined)
+ */
+export const COMPLETE_90_DAY_PATH: LearningPath = {
+  id: 'complete-90-day',
+  name: '90-Day Complete Mastery',
+  description: 'Master all 4 subjects: SAP/EWM (60%) + AI/ML (25%) + Arabic (8%) + German (7%). Complete transformation in 90 days.',
+  icon: 'trending_up',
+  level: 'expert',
+  totalHours: 180,
+  modules: ['SAP', 'EWM', 'AI/ML', 'Arabic', 'German'],
+  prerequisites: [],
+  targetRole: 'Complete Learner - Multi-Disciplinary',
+  estimatedCompletionDays: 90,
+  progressPercentage: 0,
+  completedSteps: 0,
+  keyOutcomes: [
+    'Become SAP EWM specialist - ready for consultant role',
+    'Master AI/ML fundamentals and build production models',
+    'Speak conversational Arabic confidently',
+    'Speak conversational German fluently',
+    'Transform yourself in just 90 days',
+  ],
+  steps: [
+    {
+      id: 'complete-step-1',
+      stepNumber: 1,
+      title: 'Weeks 1-4: SAP Foundations + Language Basics',
+      description: 'Build strong SAP foundation while learning Arabic & German basics.',
+      learningStyle: 'mixed',
+      estimatedHours: 60,
+      keyObjectives: [
+        'Master SAP architecture and navigation',
+        'Understand warehouse organization',
+        'Learn Arabic alphabet and 50 words',
+        'Learn German pronunciation and basics',
+      ],
+      prerequisites: [],
+      resources: [
+        { type: 'lesson', link: 'docs/EWM-BEGINNER-COMPLETE.md', label: 'EWM Part 1-3' },
+        { type: 'lesson', link: 'docs/ARABIC-BEGINNER-COMPLETE.md', label: 'Arabic Part 1-2' },
+        { type: 'lesson', link: 'docs/GERMAN-BEGINNER-COMPLETE.md', label: 'German Part 1-2' },
+      ],
+      successCriteria: [
+        'Understand SAP basics completely',
+        'Have conversational Arabic/German basics',
+      ],
+    },
+    {
+      id: 'complete-step-2',
+      stepNumber: 2,
+      title: 'Weeks 5-8: Warehouse Logistics + AI/ML Intro',
+      description: 'Deep dive into warehouse operations while starting AI/ML and practicing languages.',
+      learningStyle: 'mixed',
+      estimatedHours: 60,
+      keyObjectives: [
+        'Execute inbound/outbound warehouse processes',
+        'Learn ML fundamentals and build first models',
+        'Practice Arabic and German conversations',
+      ],
+      prerequisites: ['complete-step-1'],
+      resources: [
+        { type: 'lesson', link: 'docs/EWM-BEGINNER-COMPLETE.md', label: 'EWM Part 4-6' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'AI/ML Week 1-2' },
+      ],
+      successCriteria: [
+        'Execute complete warehouse cycle',
+        'Build 3+ ML models',
+        'Have Arabic and German conversations',
+      ],
+    },
+    {
+      id: 'complete-step-3',
+      stepNumber: 3,
+      title: 'Weeks 9-12: EWM Mastery + AI/ML Advanced',
+      description: 'Master EWM completely, build advanced ML models, achieve language fluency.',
+      learningStyle: 'mixed',
+      estimatedHours: 60,
+      keyObjectives: [
+        'Handle complex warehouse scenarios',
+        'Deploy production ML models',
+        'Become fluent in Arabic and German',
+      ],
+      prerequisites: ['complete-step-2'],
+      resources: [
+        { type: 'lesson', link: 'docs/EWM-BEGINNER-COMPLETE.md', label: 'EWM Part 7-8 Labs' },
+        { type: 'lab', link: 'docs/AI-ML-BEGINNER-COMPLETE.md', label: 'AI/ML Week 7-8 Advanced' },
+      ],
+      successCriteria: [
+        'Be ready as SAP EWM consultant',
+        'Build and deploy real ML application',
+        'Converse fluently in Arabic and German',
+      ],
+    },
+  ],
+};
+
+/**
  * All available learning paths
  */
 export const ALL_LEARNING_PATHS: LearningPath[] = [
   EWM_SPECIALIST_PATH,
   EWM_QUICK_START_PATH,
   SAP_FOUNDATION_PATH,
+  AIML_LEARNING_PATH,
+  ARABIC_LEARNING_PATH,
+  GERMAN_LEARNING_PATH,
+  COMPLETE_90_DAY_PATH,
 ];
 
 /**
