@@ -1,7 +1,19 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Brain, Languages, Award, ChartBar, Zap } from 'lucide-react';
+import { setSEOMeta, setCanonicalUrl } from '../lib/seo';
 
 export function LandingPage() {
+  useEffect(() => {
+    // Set SEO meta tags for landing page
+    setSEOMeta({
+      title: 'Learning Hub — Master SAP EWM, AI/ML, Arabic & German',
+      description: 'Professional learning platform with 950+ flashcards. Master SAP EWM warehouse management, AI/ML, Arabic, and German with interactive flashcards, spaced repetition, and progress tracking.',
+      keywords: ['SAP EWM', 'Learning', 'Flashcards', 'Arabic', 'German', 'AI/ML', 'Warehouse Management'],
+      type: 'website',
+    });
+    setCanonicalUrl('https://learning-hub-syed.web.app/');
+  }, []);
   const subjects = [
     {
       title: 'SAP EWM',
